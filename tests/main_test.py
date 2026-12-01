@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import warnings
+from unittest import mock
 
 from elastic_transport import SecurityWarning
 from urllib3.exceptions import HTTPWarning
@@ -73,8 +74,11 @@ def test_the_terminal_width_is_not_overridden(monkeypatch):
 
 
 def help_text() -> str:
+    # Uncolored: Python >= 3.14 colors the help when FORCE_COLOR is set
+    with mock.patch.dict(os.environ, {"NO_COLOR": "1"}):
+        help_ = Esctl().parser.format_help()
     # Unwrapped: argparse wraps help to the terminal width
-    return " ".join(Esctl().parser.format_help().split())
+    return " ".join(help_.split())
 
 
 def test_unused_es_version_option_is_gone():
