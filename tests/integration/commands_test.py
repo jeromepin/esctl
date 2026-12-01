@@ -20,7 +20,6 @@ READ_COMMANDS = [
     ("index", "list"),
     ("index", "settings", "list"),
     ("logging", "get", "org.elasticsearch.discovery"),
-    ("migration", "deprecations"),
     ("node", "exclude"),
     ("node", "hot-threads"),
     ("node", "list"),
@@ -40,6 +39,24 @@ def test_read_commands_succeed(run_esctl, index_name, argv):
 
     assert result.code == 0, result.err
     assert result.out
+
+
+def test_migration_deprecations_need_elasticsearch(run_esctl, distribution):
+    result = run_esctl("migration", "deprecations")
+
+    if distribution == "opensearch":
+        assert result.code == 1
+        assert "This command needs Elasticsearch: the server has no /_migration/deprecations API" in result.err
+    else:
+        assert result.code == 0, result.err
+
+
+def test_node_list_shows_the_master(run_esctl):
+    # OpenSearch names the column `cluster_manager`
+    result = run_esctl("node", "list", "-f", "json", "-c", "Master")
+
+    assert result.code == 0, result.err
+    assert result.json() == [{"Master": "*"}]
 
 
 def test_index_lifecycle(run_esctl, index_name, tmp_path):
@@ -73,7 +90,8 @@ def test_index_lifecycle(run_esctl, index_name, tmp_path):
     assert run_esctl("raw", f"/{copy}/_count").json()["count"] == 1
 
     assert run_esctl("index", "delete", copy).code == 0
-    assert run_esctl("cat", "shards", copy, "-f", "json").code != 0
+    # Not `cat shards <copy>`: OpenSearch 3 answers an empty list instead of a 404 for a missing index
+    assert copy not in [index["Index"] for index in run_esctl("index", "list", "-f", "json").json()]
 
 
 @pytest.mark.parametrize("persistency", ["--transient", "--persistent"])
