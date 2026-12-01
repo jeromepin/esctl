@@ -46,4 +46,4 @@ repos:
         args:
           - --force-scope
           # Command groups, internals (cli: main.py and commands.py), then the project. deps and deps-dev are Dependabot's.
-          - --scopes=alias,cat,cluster,config,document,index,logging,migration,node,raw,repository,roles,settings,snapshot,task,users,cli,client,formatter,interactive,ci,deps,deps-dev,docs,lint,release,tests
+          - --scopes=alias,cat,cluster,config,dangling,data-stream,document,index,logging,migration,node,pipeline,raw,repository,roles,script,settings,snapshot,task,template,users,cli,client,formatter,interactive,ci,deps,deps-dev,docs,lint,release,tests

@@ -1,25 +1,32 @@
 import argparse
+import json
 import logging
 import sys
+import warnings
 from collections.abc import Generator, Iterable, Mapping, Sequence
 from contextlib import contextmanager
+from http import HTTPStatus
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import jmespath
 from cliff.app import App
 from cliff.command import Command
+from cliff.formatters.json_format import JSONFormatter
 from cliff.formatters.table import TableFormatter
+from cliff.formatters.yaml_format import YAMLFormatter
 from cliff.lister import Lister
 from cliff.show import ShowOne
 from elastic_transport import ObjectApiResponse, TextApiResponse
-from elasticsearch import BadRequestError, Elasticsearch
+from elasticsearch import ApiError, Elasticsearch
+from elasticsearch.exceptions import GeneralAvailabilityWarning
 from typing_extensions import override
 
 from esctl.elasticsearch import Client
 from esctl.exceptions import UnsupportedApiError
+from esctl.formatter import JSONToCliffFormatter, TableKey
 from esctl.settings import ClusterSettings, IndexSettings, Persistency
-from esctl.utils import Color
+from esctl.utils import Color, flatten_dict
 
 # What cliff's Lister.take_action() returns: column names, then one sequence of values per row
 ListerResult = tuple[tuple[str, ...], Iterable[Sequence[Any]]]
@@ -69,6 +76,10 @@ class EsctlCommon:
     def uses_table_formatter(self) -> bool:
         return isinstance(self.formatter, TableFormatter)
 
+    def uses_nested_formatter(self) -> bool:
+        """Whether the output format shows nested values (JSON, YAML), instead of one value per field."""
+        return isinstance(self.formatter, JSONFormatter | YAMLFormatter)
+
     @staticmethod
     def rows(response: ObjectApiResponse[Any] | TextApiResponse) -> list[dict[str, Any]]:
         """Rows of a `cat` API response requested with `format="json"`."""
@@ -85,15 +96,43 @@ class EsctlCommon:
         # typeshed types sys.stdin as possibly missing (`TextIO | Any`)
         return str(sys.stdin.read())
 
+    def read_body(self, parsed_args: argparse.Namespace, *, required: bool = True) -> Any:  # noqa: ANN401 - any JSON value
+        """The JSON request body given with `--body` (see `add_body_argument()`), or None when it is optional and not given."""
+        if parsed_args.body is None and not required:
+            return None
+        raw = self.read_from_file_or_stdin(parsed_args.body)
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError as err:
+            msg = f"The request body is not valid JSON: {err}"
+            raise ValueError(msg) from err
+
+    @staticmethod
     @contextmanager
-    def elasticsearch_only(self, api: str) -> Generator[None]:
-        """Explain the error of an API that OpenSearch doesn't have, instead of its `no handler found for uri`."""
+    def preview_api() -> Generator[None]:
+        """Call an API the client warns about on every call (technical preview, experimental): not actionable for esctl users."""
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", GeneralAvailabilityWarning)
+            yield
+
+    @contextmanager
+    def elasticsearch_only(self, api: str, requirement: str = "Elasticsearch") -> Generator[None]:
+        """Explain the error of an API the server doesn't have (OpenSearch lacks some Elasticsearch APIs).
+
+        Instead of `no handler found for uri` (400), or `Incorrect HTTP method for uri` (405) when the path matches another route,
+        like `/_data_stream/_modify` matching `/_data_stream/{name}`.
+        """
         try:
             yield
-        except BadRequestError as err:
-            if "no handler found for uri" not in str(err):
+        except ApiError as err:
+            status, message = err.meta.status, str(err)
+            if not (
+                (status == HTTPStatus.BAD_REQUEST and "no handler found for uri" in message)
+                or (status == HTTPStatus.METHOD_NOT_ALLOWED and "Incorrect HTTP method for uri" in message)
+            ):
                 raise
-            msg = f"This command needs Elasticsearch: the server has no {api} API (OpenSearch doesn't have it)"
+            detail = " (OpenSearch doesn't have it)" if requirement == "Elasticsearch" else ""
+            msg = f"This command needs {requirement}: the server has no {api} API{detail}"
             raise UnsupportedApiError(msg) from err
 
     def request(
@@ -310,3 +349,113 @@ class EsctlShowOne(ShowOne, EsctlCommon):
             ),
         )
         return parser
+
+
+def add_body_argument(parser: argparse.ArgumentParser, *, required: bool) -> argparse.ArgumentParser:
+    """Add `--body PATH`: the JSON request body, read from a file or from stdin (`-`)."""
+    default = "`-` or none for stdin" if required else "`-` for stdin (default: no body)"
+    parser.add_argument("--body", metavar="PATH", help=f"Path to the JSON request body, {default}")
+    return parser
+
+
+class EsctlCat(EsctlLister):
+    """A `_cat` API, displaying the columns it returns.
+
+    Subclasses set `api`, the method of `es.cat` to call, and optionally `target`, an optional positional argument passed to the API
+    under the same name (like `index`), described by `target_help`.
+    """
+
+    api: ClassVar[str]
+    target: ClassVar[str | None] = None
+    target_help: ClassVar[str] = ""
+
+    def call_api(self, **kwargs: object) -> ObjectApiResponse[Any] | TextApiResponse:
+        return getattr(self.es.cat, self.api)(**kwargs)
+
+    @override
+    def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
+        kwargs: dict[str, Any] = {"format": "json"}
+        if parsed_args.headers:
+            kwargs["h"] = parsed_args.headers
+        if parsed_args.sort:
+            kwargs["s"] = parsed_args.sort
+        if self.target is not None and getattr(parsed_args, self.target) is not None:
+            kwargs[self.target] = getattr(parsed_args, self.target)
+
+        rows = self.rows(self.call_api(**kwargs))
+        # Every column of every row, in the order Elasticsearch returns them
+        columns = list(dict.fromkeys(column for row in rows for column in row))
+
+        return JSONToCliffFormatter(rows).format_for_lister(columns=columns)
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = super().get_parser(prog_name)
+        if self.target is not None:
+            parser.add_argument(self.target, nargs="?", default=None, help=self.target_help)
+        parser.add_argument(
+            "--headers",
+            metavar="COLUMNS",
+            help="Comma-separated list of the columns to display, from the API's `h` parameter (`*` for all of them)",
+        )
+        parser.add_argument(
+            "--sort",
+            metavar="COLUMNS",
+            help="Comma-separated list of the columns to sort by (`column:desc` to reverse)",
+        )
+        return parser
+
+
+class EsctlShowJson(EsctlShowOne):
+    """Display a JSON API response: as is in JSON or YAML, flattened into `key.sub_key` lines in the other formats.
+
+    Subclasses implement `fetch()`. They set `leading_id` when the top-level keys are identifiers (node IDs, index or template
+    names...): those are kept as-is in the field names, even when they contain dots (`.ds-logs-000001`).
+    """
+
+    leading_id: ClassVar[bool] = False
+
+    def fetch(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        raise NotImplementedError
+
+    @override
+    def take_action(self, parsed_args: argparse.Namespace) -> ShowOneResult:
+        self.response = self.fetch(parsed_args).body
+        if self.leading_id:
+            return self._by_identifier(self.response)
+
+        data = self.response if self.uses_nested_formatter() else flatten_dict(self.response)
+        return JSONToCliffFormatter(data, pretty_key=self.pretty_keys).to_show_one(lines=list(data))
+
+    def _by_identifier(self, response: Mapping[str, Any]) -> ShowOneResult:
+        data: dict[str, Any] = {}
+        lines: list[tuple[str, str]] = []
+        for identifier, value in response.items():
+            # One field per identifier in JSON or YAML, one per flattened field of its value otherwise
+            fields = (
+                flatten_dict(value)
+                if isinstance(value, dict) and value and not self.uses_nested_formatter()
+                else {"": value}
+            )
+            for key, field_value in fields.items():
+                full_key = f"{identifier}.{key}" if key else identifier
+                # The key is given with its name: the formatter would split the identifier at its dots
+                name = f"{identifier} {TableKey(key).name}" if key and self.pretty_keys else full_key
+                data[full_key] = field_value
+                lines.append((full_key, name))
+
+        return JSONToCliffFormatter(data).to_show_one(lines=lines)
+
+
+class EsctlAction(EsctlCommand):
+    """Call an API changing the cluster, and print its JSON response.
+
+    Subclasses implement `perform()`, reading the request body given with `--body` with `read_body()`.
+    """
+
+    def perform(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        raise NotImplementedError
+
+    @override
+    def take_action(self, parsed_args: argparse.Namespace) -> None:
+        self.print_output(json.dumps(self.perform(parsed_args).body, indent=2))

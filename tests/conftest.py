@@ -12,7 +12,7 @@ import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, NamedTuple
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import pytest
 import yaml
@@ -65,6 +65,7 @@ class Response:
     body: Any
     status: int = 200
     content_type: str = "application/json"
+    headers: dict[str, str] = field(default_factory=dict)
 
     def encode(self) -> bytes:
         if isinstance(self.body, bytes):
@@ -83,8 +84,10 @@ class FakeElasticsearch:
     # requests with a body (observed on OpenSearch 2.19 and 3.10)
     opensearch: bool = False
 
-    def on(self, method: str, path: str, body: Any = None, status: int = 200, content_type="application/json"):
-        self.routes[(method.upper(), path)] = Response(copy.deepcopy(body), status, content_type)
+    def on(
+        self, method: str, path: str, body: Any = None, status: int = 200, content_type="application/json", headers=None
+    ):
+        self.routes[(method.upper(), path)] = Response(copy.deepcopy(body), status, content_type, dict(headers or {}))
 
     def last(self, method: str, path: str) -> Request:
         matching = [r for r in self.requests if r.method == method.upper() and r.path == path]
@@ -95,7 +98,8 @@ class FakeElasticsearch:
         url = urlsplit(target)
         request = Request(
             method=method,
-            path=url.path,
+            # Decoded: routes are declared as written, like `/_tasks/node:1`
+            path=unquote(url.path),
             query=parse_qs(url.query),
             headers={k.lower(): v for k, v in (headers or {}).items()},
             raw_body=body,
@@ -103,7 +107,7 @@ class FakeElasticsearch:
         self.requests.append(request)
 
         content_type = request.headers.get("content-type", "")
-        response = self.routes.get((method, url.path))
+        response = self.routes.get((method, request.path))
         if self.opensearch and body is not None and content_type.startswith("application/vnd.elasticsearch+json"):
             response = Response(
                 {"error": f"Content-Type header [{content_type}] is not supported", "status": 406}, status=406
@@ -112,7 +116,7 @@ class FakeElasticsearch:
             self.unexpected.append(request)
             response = Response({"error": f"no fake route for {method} {url.path}"}, status=404)
 
-        headers = {"content-type": response.content_type}
+        headers = {"content-type": response.content_type, **response.headers}
         if not self.opensearch:
             headers["x-elastic-product"] = "Elasticsearch"
 
@@ -146,6 +150,18 @@ def write_config(tmp_path: Path):
         path = tmp_path / name
         path.write_text(yaml.safe_dump(DEFAULT_CONFIG if config is None else config))
         return path
+
+    return write
+
+
+@pytest.fixture
+def body_file(tmp_path: Path):
+    """Write a JSON request body to a file, and return its path for `--body`."""
+
+    def write(body: Any, name: str = "body.json") -> str:
+        path = tmp_path / name
+        path.write_text(json.dumps(body))
+        return str(path)
 
     return write
 

@@ -22,6 +22,11 @@ uv run pytest tests/cmd/node_test.py -k stats   # One test
 - **Commands** are classes in `esctl/cmd/*.py`, registered as entry points in `[project.entry-points.esctl]` of `pyproject.toml`.
   A new command needs an entry there, then `uv sync` to be found.
 - **Base classes** (`esctl/commands.py`): `EsctlCommand` prints free text, `EsctlLister` returns rows, `EsctlShowOne` returns key/values.
+  Most commands only call one API: use the generic ones, a few lines each:
+  - `EsctlCat`: a `_cat` API (`api = "health"`, optional `target` argument), with every returned column, `--headers` and `--sort`.
+  - `EsctlShowJson`: a JSON response from `fetch()`, flattened in tables (`leading_id` when top-level keys are IDs), as is in JSON/YAML.
+  - `EsctlAction`: an API changing the cluster, from `perform()`, printing its JSON response. `add_body_argument()` and `read_body()`
+    read the request body from `--body FILE` or stdin.
   Set `requires_cluster = False` on commands that don't call Elasticsearch: they skip credentials and pre-commands.
 - **Elasticsearch client**: `Client.get()` (`esctl/elasticsearch.py`), or `self.es` in commands. It is configured after the configuration
   is loaded: never use it at import time.
@@ -47,7 +52,7 @@ uv run pytest tests/cmd/node_test.py -k stats   # One test
 - Commit messages are scoped [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <imperative sentence>`,
   then a body explaining why. Example: `fix(config): reject contexts without a cluster`.
   - Types: `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `chore`, `style`, `revert`. `feat(node)!:` marks a breaking change.
-  - Scopes: the command group (`config`, `node`, `index`...), an internal part (`cli`, `client`, `formatter`, `interactive`),
+  - Scopes: the command group (`config`, `node`, `index`, `template`, `data-stream`...), an internal part (`cli`, `client`, `formatter`, `interactive`),
     or a project area (`ci`, `deps`, `docs`, `lint`, `release`, `tests`). The list is in `.pre-commit-config.yaml`: extend it there.
   - A `commit-msg` hook and CI reject other messages. The release notes group the commits by type and show the scope:
     `make release-notes` previews the next ones and the version they call for.
