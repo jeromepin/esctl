@@ -24,6 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The commits of the pull request, to check their messages
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Install uv
@@ -40,6 +42,25 @@ jobs:
         run: uv run pre-commit run --all-files --show-diff-on-failure
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Check the commit messages
+        # Each commit lands on master and in the release notes: same hook as on `git commit` (.pre-commit-config.yaml)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # On its own line: if git fails, the step fails (bash -e) instead of checking no commit
+          commits="$(git rev-list --no-merges "$BASE..$HEAD")"
+          failed=0
+          for commit in $commits; do
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/message"
+            if ! uv run pre-commit run conventional-pre-commit --hook-stage commit-msg --commit-msg-filename "$RUNNER_TEMP/message"; then
+              echo "::error::Commit $commit: $(head -1 "$RUNNER_TEMP/message")"
+              failed=1
+            fi
+          done
+          exit "$failed"
 
       - name: Type check
         run: uv run ty check

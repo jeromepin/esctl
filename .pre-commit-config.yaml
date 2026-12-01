@@ -1,3 +1,6 @@
+# `pre-commit install` installs the hooks checking the changes and the commit messages
+default_install_hook_types: [pre-commit, commit-msg]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -32,3 +35,15 @@ repos:
     rev: v1.33.1
     hooks:
       - id: zizmor
+
+  # Commit messages are scoped Conventional Commits, like `fix(config): reject contexts without a cluster`:
+  # the release notes are grouped by type and show the scope. CI checks the commits of pull requests with this hook too.
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args:
+          - --force-scope
+          # Command groups, internals (cli: main.py and commands.py), then the project. deps and deps-dev are Dependabot's.
+          - --scopes=alias,cat,cluster,config,document,index,logging,migration,node,raw,repository,roles,settings,snapshot,task,users,cli,client,formatter,interactive,ci,deps,deps-dev,docs,lint,release,tests
