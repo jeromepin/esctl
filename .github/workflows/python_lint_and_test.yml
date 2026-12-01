@@ -69,3 +69,47 @@ jobs:
 
       - name: Test with pytest
         run: uv run pytest --cov
+
+  integration:
+    name: Integration (Elasticsearch ${{ matrix.elasticsearch }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The latest 8.x and 9.x: keep them in sync with ES_VERSION in the Makefile
+        elasticsearch: ["8.19.26", "9.4.10"]
+    services:
+      elasticsearch:
+        image: docker.elastic.co/elasticsearch/elasticsearch:${{ matrix.elasticsearch }}
+        env:
+          discovery.type: single-node
+          xpack.security.enabled: "false"
+          # For the snapshot tests
+          path.repo: /tmp/snapshots
+          # Don't block writes when the runner's disk is almost full
+          cluster.routing.allocation.disk.threshold_enabled: "false"
+          ES_JAVA_OPTS: -Xms1g -Xmx1g
+        ports:
+          - 9200:9200
+        options: >-
+          --health-cmd "curl -fs http://localhost:9200/_cluster/health"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+
+      - name: Install the project
+        run: uv sync --locked
+
+      - name: Test against Elasticsearch
+        run: uv run pytest -m integration
+        env:
+          ESCTL_TEST_ELASTICSEARCH_URL: http://localhost:9200
