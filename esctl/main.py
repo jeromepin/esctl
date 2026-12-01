@@ -317,6 +317,8 @@ class Esctl(App):
         parser = argparse.ArgumentParser(
             description=description,
             add_help=False,
+            # Otherwise a command option that is a prefix of a global one (`--q` of `--quiet`) is taken by the global one
+            allow_abbrev=False,
             **argparse_kwargs,
         )
         parser.add_argument(
