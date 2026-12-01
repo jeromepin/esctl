@@ -1,13 +1,17 @@
 # esctl
 
-CLI to administer Elasticsearch, built on [cliff](https://docs.openstack.org/cliff/). Python 3.11 to 3.14, managed with uv.
-Supports Elasticsearch 8 and 9, with the elasticsearch-py 8 client (it talks to 9 with its compatibility header).
+CLI to administer Elasticsearch and OpenSearch, built on [cliff](https://docs.openstack.org/cliff/). Python 3.11 to 3.14, managed with uv.
+Supports Elasticsearch 8 and 9, and OpenSearch 2 and 3, with the elasticsearch-py 8 client:
+- it talks to Elasticsearch 9 with its compatibility header;
+- it talks to OpenSearch through `OpenSearchCompatibleNode` (`esctl/elasticsearch.py`), which gets around the client's checks
+  that the server is Elasticsearch. Commands calling an API OpenSearch doesn't have wrap the call in `self.elasticsearch_only(api)`.
 
 ## Commands
 
 ```bash
 make test               # Unit tests with coverage (90% minimum)
-make test-integration   # Integration tests against Elasticsearch in Docker (ES_VERSION=8.19.26 for 8.x)
+make test-integration              # Integration tests against Elasticsearch in Docker (ES_VERSION=8.19.26 for 8.x)
+make test-integration-opensearch   # Same against OpenSearch (OPENSEARCH_VERSION=2.19.8 for 2.x)
 make lint               # pre-commit hooks (ruff, typos, uv-lock, zizmor), ty, deptry: same as CI
 make format
 uv run pytest tests/cmd/node_test.py -k stats   # One test
@@ -31,8 +35,9 @@ uv run pytest tests/cmd/node_test.py -k stats   # One test
 
 - **Unit tests** (`tests/`) run esctl end to end with the `run_esctl` fixture. Only the HTTP node is faked: declare the responses with
   `fake_es.on("GET", "/_cluster/health", {...})`. A request without a declared response fails the test.
-- **Integration tests** (`tests/integration/`) run against the Elasticsearch at `ESCTL_TEST_ELASTICSEARCH_URL`, skipped when it is not set.
-  CI runs them against the latest 8.x and 9.x.
+- **Integration tests** (`tests/integration/`) run against the Elasticsearch or OpenSearch at `ESCTL_TEST_URL`, skipped when it is not set.
+  CI runs them against the latest Elasticsearch 8.x and 9.x, and OpenSearch 2.x and 3.x. The `distribution` fixture tells which one runs.
+- `fake_es.opensearch = True` makes the unit tests' fake answer like OpenSearch.
 - Every warning fails the tests, deprecation warnings from Elasticsearch included.
 
 ## Conventions

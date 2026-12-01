@@ -7,8 +7,8 @@ build-backend = "setuptools.build_meta"
 name = "esctl"
 # From the git tag, by setuptools-scm: 1.13.0 on the tag, 1.13.1.devN+g<commit> after it
 dynamic = ["version"]
-description = "Easy to use CLI tool to manage Elasticsearch, preventing long curl commands"
-keywords = ["elasticsearch", "es", "cli"]
+description = "Easy to use CLI tool to manage Elasticsearch and OpenSearch, preventing long curl commands"
+keywords = ["elasticsearch", "opensearch", "es", "cli"]
 readme = "README.md"
 license = "GPL-3.0-only"
 license-files = ["LICENSE"]
@@ -175,7 +175,7 @@ strict = true
 testpaths = ["tests"]
 addopts = ["-ra"]
 markers = [
-  "integration: runs esctl against a real Elasticsearch, set by ESCTL_TEST_ELASTICSEARCH_URL (see `make test-integration`)",
+  "integration: runs esctl against a real Elasticsearch, set by ESCTL_TEST_URL (see `make test-integration`)",
 ]
 filterwarnings = [
   # Fail on every warning: deprecations from Elasticsearch or the Python libraries show up before they break esctl
