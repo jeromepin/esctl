@@ -132,3 +132,32 @@ def test_commands_do_not_load_the_interactive_shell(write_config):
     assert result.returncode == 0, result.stderr
     assert result.stdout.splitlines()[-1] == "False"
     assert "readline" not in result.stderr.lower()
+
+
+def test_interactive_shell_runs_multi_word_commands_without_replaying_esctl_options(write_config):
+    # cmd2 runs the process arguments as shell commands: `--config <path>` must not be run as commands
+    result = subprocess.run(
+        [sys.executable, "-m", "esctl.main", "--config", str(write_config()), "-q"],
+        input="config cluster list -f value\n",
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    # cliff exits with 1 after an interactive session, whatever its commands returned
+    assert result.stderr == ""
+    assert result.stdout.split() == ["local", "https://localhost:9200"]
+
+
+def test_interactive_prompt_shows_the_context(write_config, monkeypatch):
+    from esctl.interactive import InteractiveApp  # noqa: PLC0415 - loads cmd2, slow to import
+
+    app = Esctl()
+    app.run(["--config", str(write_config()), "config", "show"])
+    monkeypatch.setattr(sys, "stdin", io.StringIO())
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+
+    shell = InteractiveApp(app, app.command_manager, io.StringIO(), io.StringIO())
+
+    # NAME comes from the executable name: `esctl` when installed, `pytest` here
+    assert shell.prompt == f"({Esctl.NAME} local) "

@@ -1,6 +1,6 @@
 SHELL:=bash
-# Same uv as CI (.github/workflows): uv >= 0.13 cannot extract the prettytable sdist required by cliff 3.2
-UV_VERSION = 0.9.30
+# Same uv as CI (.github/workflows)
+UV_VERSION = 0.13.10
 ESCTL_VERSION = $(shell \grep version pyproject.toml | \egrep -oh "[.0-9]+")
 
 install:
