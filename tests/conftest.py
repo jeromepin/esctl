@@ -11,13 +11,12 @@ import json
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
 import yaml
 from elastic_transport import ApiResponseMeta, HttpHeaders, Urllib3HttpNode
-from elastic_transport._node._base import NodeApiResponse
 
 from esctl.commands import EsctlCommon
 from esctl.elasticsearch import Client
@@ -31,6 +30,16 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "default-context": "local",
     "settings": {"max_retries": 0},
 }
+
+
+class NodeResponse(NamedTuple):
+    """What an HTTP node returns to the transport, which only reads `meta` and `body`.
+
+    elastic-transport's own `NodeApiResponse` is private.
+    """
+
+    meta: ApiResponseMeta
+    body: bytes
 
 
 @dataclass
@@ -104,7 +113,7 @@ class FakeElasticsearch:
             duration=0.0,
             node=node_config,
         )
-        return NodeApiResponse(meta, response.encode())
+        return NodeResponse(meta, response.encode())
 
 
 @pytest.fixture
