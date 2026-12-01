@@ -12,11 +12,9 @@ class SecurityUsersGet(EsctlLister):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
-        users = self.transform(
-            self._sort_and_order_dict(
-                self.es.security.get_user(username=parsed_args.username).body,
-            ),
-        )
+        with self.elasticsearch_only("/_security/user"):
+            response = self.es.security.get_user(username=parsed_args.username)
+        users = self.transform(self._sort_and_order_dict(response.body))
 
         return JSONToCliffFormatter(users).format_for_lister(
             columns=[

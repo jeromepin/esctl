@@ -12,11 +12,9 @@ class SecurityRolesGet(EsctlLister):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
-        roles = self.transform(
-            self._sort_and_order_dict(
-                self.es.security.get_role(name=parsed_args.roles).body,
-            ),
-        )
+        with self.elasticsearch_only("/_security/role"):
+            response = self.es.security.get_role(name=parsed_args.roles)
+        roles = self.transform(self._sort_and_order_dict(response.body))
 
         return JSONToCliffFormatter(roles).format_for_lister(
             columns=[
