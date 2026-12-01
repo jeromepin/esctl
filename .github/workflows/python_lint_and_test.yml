@@ -2,47 +2,42 @@ name: Lint and test
 
 on:
   push:
-    # Tags are tested by the publish workflow, before publishing
-    branches: ["**"]
+    branches: [master]
+  pull_request:
+  # Run by the publish workflow before publishing
   workflow_call:
 
 permissions:
   contents: read
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      max-parallel: 4
-      matrix:
-        python-version:
-        - "3.11"
-        - "3.12"
-        - "3.13"
-        - "3.14"
+concurrency:
+  # A new push to a pull request cancels the runs of its previous pushes
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4.2.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           # Pinned for reproducible builds
           version: "0.13.10"
 
-      - name: Set up Python ${{ matrix.python-version }}
-        run: uv python install ${{ matrix.python-version }}
-
       - name: Install the project
-        run: uv sync --all-extras --dev
+        run: uv sync --locked
 
-      - name: Lint
-        run: uv run ruff check --select I --diff && uv run ruff check --diff
-
-      - name: Format
-        run: uv run ruff format --diff
+      - name: Run the pre-commit hooks
+        # ruff, typos, uv.lock and zizmor (which uses the token for its online audits)
+        run: uv run pre-commit run --all-files --show-diff-on-failure
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Type check
         run: uv run ty check
@@ -51,5 +46,26 @@ jobs:
         # Imported packages must be declared, declared packages must be imported
         run: uv run deptry .
 
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the project
+        run: uv sync --locked
+
       - name: Test with pytest
-        run: uv run pytest
+        run: uv run pytest --cov
