@@ -46,15 +46,6 @@ class ColoredLevelFormatter(logging.Formatter):
         return super().format(record)
 
 
-def interactive_app(*args: object, **kwargs: object) -> object:
-    """Create the interactive shell, started when esctl runs without a command."""
-    # Imported on demand, as cliff does: cmd2 is slow to import, and prints a readline warning
-    # on import when it can't enable tab completion
-    from esctl.interactive import InteractiveApp  # noqa: PLC0415
-
-    return InteractiveApp(*args, **kwargs)
-
-
 # Seconds a pre-command gets to exit after SIGTERM before being killed
 PRE_COMMAND_STOP_TIMEOUT = 5
 # Lines of a background pre-command's stderr kept to explain its failure
@@ -70,7 +61,6 @@ class Esctl(App):
             version=importlib.metadata.version(DISTRIBUTION_NAME),
             command_manager=CommandManager("esctl"),
             deferred_help=True,
-            interactive_app_factory=interactive_app,
         )
         self.interactive_mode = False
         self.config_file_parser = ConfigFileParser()
@@ -126,6 +116,16 @@ class Esctl(App):
             self.options.config_file,
         )
         self.context = self.config_file_parser.create_context(self.options.context)
+
+    @override
+    def interact(self) -> None:
+        """Start the interactive shell, when esctl runs without a command."""
+        # Imported on demand, as cliff does: cmd2 is slow to import, and prints a readline warning
+        # on import when it can't enable tab completion
+        from esctl.interactive import InteractiveApp  # noqa: PLC0415
+
+        self.interactive_app_factory = InteractiveApp
+        super().interact()
 
     @staticmethod
     def _requires_cluster(cmd: Command) -> bool:
@@ -312,7 +312,7 @@ class Esctl(App):
 
     @override
     def build_option_parser(
-        self, description: str, version: str, argparse_kwargs: dict[str, Any] | None = None
+        self, description: str | None, version: str | None, argparse_kwargs: dict[str, Any] | None = None
     ) -> argparse.ArgumentParser:
         """Return an argparse option parser for this application."""
         argparse_kwargs = argparse_kwargs or {}

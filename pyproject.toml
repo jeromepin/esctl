@@ -33,11 +33,9 @@ maintainers = [
 dependencies = [
     "cerberus>=1.3.5",
     "certifi>=2024.8.30",
-    "cliff==3.2",
+    "cliff>=4.14",
     "elasticsearch==8.*",
     "jmespath>=1.0.1",
-    # cliff 3.2 imports pkg_resources: setuptools 81 removed it and 80.9 warns on every run. Drop this pin when cliff is upgraded.
-    "setuptools<80.9",
     "typing-extensions>=4.4",
 ]
 
@@ -102,10 +100,6 @@ esctl = "esctl.main:main"
 [tool.ruff]
 # Allow lines to be as long as 120.
 line-length = 120
-extend-exclude = [
-  # Copied from cliff for cmd2 0.8: to be replaced when upgrading cliff and cmd2
-  "esctl/interactive.py",
-]
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -128,8 +122,6 @@ max-doc-length = 200
 [tool.ty.environment]
 # Check against the oldest supported Python
 python-version = "3.10"
-# Type stubs for untyped dependencies
-extra-paths = ["stubs"]
 
 [tool.ty.rules]
 # Strict: every rule, including the opt-in ones, is an error
@@ -137,10 +129,6 @@ all = "error"
 
 [tool.ty.src]
 include = ["esctl", "tests"]
-exclude = [
-  # Copied from cliff for cmd2 0.8: to be replaced when upgrading cliff and cmd2
-  "esctl/interactive.py",
-]
 
 [dependency-groups]
 dev = [
