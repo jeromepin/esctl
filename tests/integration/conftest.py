@@ -65,6 +65,14 @@ def index_name(request, run_esctl):
 
 
 @pytest.fixture
+def server_version(run_esctl) -> tuple[int, ...]:
+    """The version of the server, like (3, 10, 1)."""
+    number = run_esctl("raw", "/").json()["version"]["number"]
+    assert isinstance(number, str), number
+    return tuple(int(part) for part in number.split("-")[0].split("."))
+
+
+@pytest.fixture
 def distribution(run_esctl) -> str:
     """`elasticsearch` or `opensearch`."""
     distribution = run_esctl("raw", "/").json()["version"].get("distribution", "elasticsearch")
