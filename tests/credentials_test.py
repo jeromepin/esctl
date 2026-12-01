@@ -57,7 +57,7 @@ def test_external_password_requires_a_command(run_esctl, fake_es, default_config
     result = run_esctl("cluster", "health", config=default_config)
 
     assert result.code == 1
-    assert "users.admin.external_password.command': required field" in result.err
+    assert "users.admin.external_password.command': Field required" in result.err
     assert fake_es.requests == []
 
 

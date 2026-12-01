@@ -15,7 +15,7 @@ from cliff.commandmanager import CommandManager
 from typing_extensions import override
 
 from esctl import utils
-from esctl.config import ConfigFileParser
+from esctl.config import Config, ConfigFileParser, User
 from esctl.elasticsearch import Client
 from esctl.exceptions import ExternalCommandError
 
@@ -65,7 +65,7 @@ class Esctl(App):
         self.interactive_mode = False
         self.config_file_parser = ConfigFileParser()
         # Loaded by initialize_app(), before any command runs
-        self.config: dict[str, Any] = {}
+        self.config = Config(clusters={}, contexts={})
         self._connected = False
         self._pre_command_processes: list[subprocess.Popen[bytes]] = []
         self._pre_command_drains: list[threading.Thread] = []
@@ -100,15 +100,14 @@ class Esctl(App):
         console.setFormatter(formatter)
         root_logger.addHandler(console)
 
-    def resolve_external_credentials(self, user: dict[str, Any]) -> None:
-        """Replace `external_username`/`external_password` by the output of their command."""
-        for field in ("username", "password"):
-            definition = user.pop(f"external_{field}", None)
-            if definition is not None:
-                user[field] = self._run_os_system_command(
-                    definition["command"]["run"],
-                    purpose=field,
-                )
+    def resolve_credentials(self, user: User) -> tuple[str | None, str | None]:
+        """The username and the password, read from the output of their command when they have one."""
+        username, password = user.username, user.password
+        if user.external_username is not None:
+            username = self._run_os_system_command(user.external_username.command.run, purpose="username")
+        if user.external_password is not None:
+            password = self._run_os_system_command(user.external_password.command.run, purpose="password")
+        return username, password
 
     @override
     def initialize_app(self, argv: list[str]) -> None:
@@ -140,11 +139,10 @@ class Esctl(App):
         http_auth: tuple[str, str] | None = None
 
         if self.context.user is not None:
-            self.resolve_external_credentials(self.context.user)
-
-            username, password = self.context.user.get("username"), self.context.user.get("password")
-            if username and password:
-                http_auth = (str(username), str(password))
+            username, password = self.resolve_credentials(self.context.user)
+            # An empty username or password means no authentication, like a missing one
+            if bool(username) and bool(password):
+                http_auth = (username, password)
 
         Client.configure(self.context, http_auth)
         self._connected = True
@@ -192,12 +190,12 @@ class Esctl(App):
 
         self.connect()
 
-        for command_block in self.context.pre_commands:
-            command = str(command_block["command"])
+        for pre_command in self.context.pre_commands:
+            command = pre_command.command
             process = self._run_shell_subcommand(command)
             self._pre_command_processes.append(process)
 
-            if command_block.get("wait_for_exit"):
+            if pre_command.wait_for_exit:
                 _, stderr = process.communicate()
 
                 if process.returncode != 0:
@@ -212,11 +210,11 @@ class Esctl(App):
                 # fill up, the command blocks on its next write.
                 stderr_drain, stderr_tail = self._drain(process.stderr, command)
 
-                if command_block.get("wait_for_output"):
+                if pre_command.wait_for_output:
                     self._wait_for_output(
                         process,
                         command,
-                        command_block["wait_for_output"],
+                        pre_command.wait_for_output,
                         stderr_drain,
                         stderr_tail,
                     )
@@ -352,8 +350,8 @@ class Esctl(App):
         parser.add_argument(
             "--config",
             action="store",
-            default="~/.esctlrc",
-            help="Path to the config file",
+            default=None,
+            help="Path to the config file. Default: ~/.esctlrc",
             dest="config_file",
         )
         if self.deferred_help:

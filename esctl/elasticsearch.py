@@ -50,7 +50,7 @@ class Client:
             "basic_auth": http_auth,
         }
 
-        if context.settings.get("no_check_certificate"):
+        if context.settings.no_check_certificate:
             ssl_context = ssl.create_default_context()
             ssl_context.check_hostname = False
             ssl_context.verify_mode = ssl.CERT_NONE
@@ -59,16 +59,14 @@ class Client:
             # Verification was explicitly disabled: don't warn on every request
             elasticsearch_client_kwargs["ssl_show_warn"] = False
 
-        if "max_retries" in context.settings:
-            elasticsearch_client_kwargs["max_retries"] = context.settings.get(
-                "max_retries",
-            )
+        if context.settings.max_retries is not None:
+            elasticsearch_client_kwargs["max_retries"] = context.settings.max_retries
 
-        if "timeout" in context.settings:
-            elasticsearch_client_kwargs["request_timeout"] = context.settings.get("timeout")
+        if context.settings.timeout is not None:
+            elasticsearch_client_kwargs["request_timeout"] = context.settings.timeout
 
         return Elasticsearch(
             # The client spreads requests over every node and retries on another one when a node fails
-            context.cluster["servers"],
+            context.cluster.servers,
             **elasticsearch_client_kwargs,
         )

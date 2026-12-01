@@ -161,5 +161,5 @@ def test_pre_commands_require_a_command(run_esctl, fake_es, default_config, monk
     result = run_esctl("cluster", "health", config=config)
 
     assert result.code == 1
-    assert "contexts.local.pre_commands.0.command': required field" in result.err
+    assert "contexts.local.pre_commands.0.command': Field required" in result.err
     assert fake_es.requests == []
