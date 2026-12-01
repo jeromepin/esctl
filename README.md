@@ -87,7 +87,14 @@ uv tool install git+https://github.com/jeromepin/esctl.git
 
 ## How To Use
 
-Esctl relies on a `~/.esctlrc` file containing its config. This file is automatically created on the first start if it doesn't exists :
+Esctl reads its configuration from `$XDG_CONFIG_HOME/esctl/config.yml` (`~/.config/esctl/config.yml` by default).
+esctl creates this file on the first start if it doesn't exist. Select another file with `--config`.
+
+> [!NOTE]
+> Before esctl 1.13, the configuration was in `~/.esctlrc`. esctl still reads it when `~/.config/esctl/config.yml` doesn't exist.
+> To move it: `mkdir -p ~/.config/esctl && mv ~/.esctlrc ~/.config/esctl/config.yml`
+
+An example configuration:
 
 ```yaml
 clusters:
@@ -111,6 +118,22 @@ default-context: foo
 ```
 
 Instead of storing them in clear text, `username` and `password` can be retrieved from the output of a shell command with `external_username` and `external_password`. esctl stops if the command fails or prints nothing.
+
+### Validating the configuration in your editor
+
+`esctl config schema` prints the [JSON Schema](https://json-schema.org/) of the configuration file. Editors that use
+[yaml-language-server](https://github.com/redhat-developer/yaml-language-server) (VS Code, Neovim, Zed, Helix...) can
+then validate and complete the file:
+
+```bash
+esctl config schema > ~/.config/esctl/schema.json
+```
+
+Then add this line at the top of `config.yml`:
+
+```yaml
+# yaml-language-server: $schema=schema.json
+```
 
 ### Running pre-commands
 

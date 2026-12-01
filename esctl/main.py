@@ -351,7 +351,7 @@ class Esctl(App):
             "--config",
             action="store",
             default=None,
-            help="Path to the config file. Default: ~/.esctlrc",
+            help="Path to the config file. Default: $XDG_CONFIG_HOME/esctl/config.yml, or ~/.esctlrc when only this one exists.",
             dest="config_file",
         )
         if self.deferred_help:
