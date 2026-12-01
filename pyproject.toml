@@ -1,11 +1,12 @@
 [build-system]
-# 77 is the first version to support license expressions (PEP 639)
-requires = ["setuptools>=77"]
+# setuptools 77 is the first version to support license expressions (PEP 639)
+requires = ["setuptools>=77", "setuptools-scm>=9"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "esctl"
-version = "1.12.0"
+# From the git tag, by setuptools-scm: 1.13.0 on the tag, 1.13.1.devN+g<commit> after it
+dynamic = ["version"]
 description = "Easy to use CLI tool to manage Elasticsearch, preventing long curl commands"
 keywords = ["elasticsearch", "es", "cli"]
 readme = "README.md"
@@ -40,6 +41,8 @@ dependencies = [
     "pyyaml>=6.0",
     "typing-extensions>=4.4",
 ]
+
+[tool.setuptools_scm]
 
 [tool.setuptools.packages.find]
 include = ["esctl*"]
@@ -149,6 +152,8 @@ dev = [
 # Enforced on the uv running the project (uv is not a dependency: install it on your system).
 # 0.5.14 is the first version that reads this setting.
 required-version = ">=0.5.14"
+# Rebuild esctl when its version changes: on a new commit or tag
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
 
 [[tool.uv.index]]
 name = "testpypi"
@@ -187,25 +192,14 @@ skip_covered = true
 # Unit tests only: raise it when the coverage goes up
 fail_under = 90
 
-# `make changelog` regenerates CHANGELOG.md from the commit messages
+# The notes of the GitHub Releases, from the commit messages: the publish workflow creates them, `make release-notes` previews the next one
 [tool.git-cliff.changelog]
-header = """
-# Changelog
-
-Generated from the commit messages by [git-cliff](https://git-cliff.org): run `make changelog`, don't edit it."""
-# Each release starts with a blank line
 body = """
-
-{% if version %}\
-## {{ version }} ({{ timestamp | date(format="%Y-%m-%d") }})
-{% else %}\
-## Unreleased
-{% endif %}\
 {% for commit in commits %}
 - {{ commit.message | split(pat="\n") | first | trim }}\
 {% endfor %}
 """
-trim = false
+trim = true
 
 [tool.git-cliff.git]
 # The commit messages are plain sentences, not conventional commits

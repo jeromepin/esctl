@@ -3,10 +3,15 @@ name: Publish 📦
 on:
   push:
     tags:
-      # Versions only, like 1.11.2 (see `make tag`)
+      # Versions only, like 1.13.0: the package version comes from this tag (setuptools-scm)
       - "[0-9]+.[0-9]+.[0-9]+"
 
 permissions: {}
+
+concurrency:
+  # One publication per tag at a time; never cancel one halfway
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   test:
@@ -24,6 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # setuptools-scm reads the version from the tags
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Install uv
@@ -34,19 +41,16 @@ jobs:
           # Release artifacts must not depend on a cache other workflows can write to
           enable-cache: false
 
-      - name: Check that the tag is the project version
-        run: |
-          version="$(uv version --short --color never)"
-          if [ "$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME doesn't match the version in pyproject.toml ($version)"
-            exit 1
-          fi
-
       - name: Build a binary wheel and a source tarball
         run: uv build
 
-      - name: Check that the wheel installs and runs
-        run: uv run --isolated --no-project --with dist/*.whl esctl --version
+      - name: Check that the wheel installs, runs, and has the version of the tag
+        run: |
+          version="$(uv run --isolated --no-project --with dist/*.whl esctl --version)"
+          if [ "$version" != "esctl $GITHUB_REF_NAME" ]; then
+            echo "::error::Built '$version' instead of 'esctl $GITHUB_REF_NAME'"
+            exit 1
+          fi
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -62,9 +66,42 @@ jobs:
       name: pypi
       url: https://pypi.org/project/esctl/${{ github.ref_name }}/
     permissions:
-      # Trusted publishing: PyPI authenticates the workflow with its OIDC token, no API token needed
-      id-token: write
+      id-token: write # Trusted publishing: PyPI authenticates the job with its OIDC token, no API token needed
+      attestations: write # Build provenance attestations, also signed with the OIDC token
     steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - name: Attest the build provenance
+        # Anyone can check that a file was built by this workflow: `gh attestation verify <file> --repo jeromepin/esctl`
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+          enable-cache: false
+
+      - name: Publish to PyPI
+        run: uv publish --trusted-publishing always
+
+  release:
+    name: Create the GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Create the release and upload its files
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # git-cliff lists the commits since the previous tag
+          fetch-depth: 0
+          persist-credentials: false
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist
@@ -76,5 +113,11 @@ jobs:
           version: "0.13.10"
           enable-cache: false
 
-      - name: Publish to PyPI
-        run: uv publish --trusted-publishing always
+      - name: Write the release notes from the commit messages
+        # Configuration: [tool.git-cliff] in pyproject.toml
+        run: uvx git-cliff@2.14.2 --current --strip all --output "$RUNNER_TEMP/notes.md"
+
+      - name: Create the release, with the wheel and the sdist
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+        env:
+          GH_TOKEN: ${{ github.token }}

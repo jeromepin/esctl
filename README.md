@@ -194,8 +194,14 @@ make lint     # Same checks as CI: pre-commit hooks, ty and deptry
 
 ### Release
 
-1. Set the version and regenerate the changelog: `uv version <version>`, then `make changelog`
-2. Commit both as `Release <version>`, and merge it
-3. On master, tag and push: `make tag`, then `git push origin <version>`. The publish workflow tests, builds and publishes to PyPI.
+Tag a commit of master with the version, then push the tag:
 
-See [CHANGELOG.md](CHANGELOG.md) for the changes of each version, and [SECURITY.md](SECURITY.md) to report a vulnerability.
+```bash
+make release-notes                 # Preview the release notes: the commits since the last tag
+git tag 1.13.0 && git push origin 1.13.0
+```
+
+The version of the package comes from the tag. The publish workflow runs the tests, builds the package, publishes it to PyPI,
+and creates the GitHub Release with the commit messages since the previous tag as notes.
+
+See the [releases](https://github.com/jeromepin/esctl/releases) for the changes of each version, and [SECURITY.md](SECURITY.md) to report a vulnerability.
