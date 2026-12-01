@@ -7,19 +7,14 @@
 <h4 align="center">A Command-Line Interface designed to ease Elasticsearch administration.</h4>
 
 <p align="center">
-  <a href="https://github.com/jeromepin/esctl/actions?query=workflow%3A%22Lint+and+test%22+branch%3Amaster">
-    <img src="https://github.com/jeromepin/esctl/workflows/Lint%20and%20test/badge.svg" alt="Test status">
+  <a href="https://github.com/jeromepin/esctl/actions/workflows/python_lint_and_test.yml?query=branch%3Amaster">
+    <img src="https://github.com/jeromepin/esctl/actions/workflows/python_lint_and_test.yml/badge.svg?branch=master" alt="Lint and test status">
   </a>
-  <a href="https://github.com/jeromepin/esctl/actions?query=workflow%3A%22Publish+%F0%9F%93%A6%22+branch%3Amaster">
-    <img src="https://github.com/jeromepin/esctl/workflows/Publish%20%F0%9F%93%A6/badge.svg" alt="Publish status">
+  <a href="https://github.com/jeromepin/esctl/actions/workflows/publish-to-pypi.yml">
+    <img src="https://github.com/jeromepin/esctl/actions/workflows/publish-to-pypi.yml/badge.svg" alt="Publish status">
   </a>
-
-  <a href="https://www.codefactor.io/repository/github/jeromepin/esctl">
-      <img src="https://www.codefactor.io/repository/github/jeromepin/esctl/badge" alt="Codefactor grade">
-  </a>
-
-  <a href="https://sonarcloud.io/dashboard?id=jeromepin_esctl">
-    <img src="https://sonarcloud.io/api/project_badges/measure?project=jeromepin_esctl&metric=alert_status" alt="Code quality status">
+  <a href="https://pypi.org/project/esctl/">
+    <img src="https://img.shields.io/pypi/v/esctl" alt="PyPI version">
   </a>
 </p>
 
@@ -157,7 +152,7 @@ contexts:
 
 Along with `command`, you can pass two options :
 * `wait_for_exit` (_default_: `true`) : wait for the command to exit before continuing. Usually set to `false` when the command is running in the foreground.
-* `wait_for_output` : if `wait_for_exit` is `false`, look for a specific output in the command's stdout. The string to look-for is interpreted as a regular expression passed to Python's [re.compile()](https://docs.python.org/3.7/library/re.html).
+* `wait_for_output` : if `wait_for_exit` is `false`, look for a specific output in the command's stdout. The string to look-for is interpreted as a regular expression passed to Python's [re.compile()](https://docs.python.org/3/library/re.html#re.compile).
 
 esctl stops before sending any request if a pre-command waited for exits with a non-zero code, or exits before printing a line matching `wait_for_output`.
 
@@ -171,24 +166,36 @@ esctl stops before sending any request if a pre-command waited for exits with a 
 
 ## License
 
-`esctl` is licensed under the GNU GPLv3. See [LICENCE](https://github.com/jeromepin/esctl/blob/master/LICENSE) file.
+`esctl` is licensed under the GNU GPLv3. See the [LICENSE](LICENSE) file.
 
 ## Developing
 
-### Install
+Install [uv](https://docs.astral.sh/uv/), then:
 
 ```bash
-make install
+uv sync                    # Create the virtual environment
+uv run pre-commit install  # Run the checks on each commit
+make install               # Install the working copy as the `esctl` uv tool
 ```
 
 ### Run tests
 
 ```bash
-make test
+make test               # Unit tests, against a faked Elasticsearch, with the coverage
+make test-integration   # Integration tests, against a real Elasticsearch in Docker (ES_VERSION=8.19.26 for 8.x)
 ```
 
 ### Format and lint code
 
 ```bash
-make lint
+make format
+make lint     # Same checks as CI: pre-commit hooks, ty and deptry
 ```
+
+### Release
+
+1. Set the version and regenerate the changelog: `uv version <version>`, then `make changelog`
+2. Commit both as `Release <version>`, and merge it
+3. On master, tag and push: `make tag`, then `git push origin <version>`. The publish workflow tests, builds and publishes to PyPI.
+
+See [CHANGELOG.md](CHANGELOG.md) for the changes of each version, and [SECURITY.md](SECURITY.md) to report a vulnerability.
