@@ -174,9 +174,12 @@ Install [uv](https://docs.astral.sh/uv/), then:
 
 ```bash
 uv sync                    # Create the virtual environment
-uv run pre-commit install  # Run the checks on each commit
+uv run pre-commit install  # Check the changes and the commit message on each commit
 make install               # Install the working copy as the `esctl` uv tool
 ```
+
+Commit messages are scoped [Conventional Commits](https://www.conventionalcommits.org/), like `fix(config): reject contexts without a cluster`:
+the release notes are grouped by type and show the scope. See [CLAUDE.md](CLAUDE.md#conventions) for the types and the scopes.
 
 ### Run tests
 
@@ -197,7 +200,7 @@ make lint     # Same checks as CI: pre-commit hooks, ty and deptry
 Tag a commit of master with the version, then push the tag:
 
 ```bash
-make release-notes                 # Preview the release notes: the commits since the last tag
+make release-notes                 # Preview the release notes, and the version the commits call for
 git tag 1.13.0 && git push origin 1.13.0
 ```
 

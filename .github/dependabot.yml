@@ -8,6 +8,10 @@ updates:
     # Let a release settle for a week before updating to it: compromised and broken releases are usually yanked by then
     cooldown:
       default-days: 7
+    # Scoped Conventional Commits: `build(deps): …` and `build(deps-dev): …`
+    commit-message:
+      prefix: build
+      include: scope
     groups:
       runtime:
         dependency-type: production
@@ -20,6 +24,10 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # Scoped Conventional Commits: `ci(deps): …`
+    commit-message:
+      prefix: ci
+      include: scope
     groups:
       actions:
         patterns: ["*"]

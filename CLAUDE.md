@@ -39,7 +39,12 @@ uv run pytest tests/cmd/node_test.py -k stats   # One test
 
 - ruff with every rule and ty with every rule as an error: fix the code instead of suppressing. A `noqa` needs a comment explaining why.
 - Code lines up to 120 columns, comments and docstrings up to 200.
-- Commit messages: an imperative sentence without conventional-commit prefix, and a body explaining why.
-  Their first lines become the notes of the GitHub Releases (`make release-notes` previews the next ones).
+- Commit messages are scoped [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <imperative sentence>`,
+  then a body explaining why. Example: `fix(config): reject contexts without a cluster`.
+  - Types: `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `chore`, `style`, `revert`. `feat(node)!:` marks a breaking change.
+  - Scopes: the command group (`config`, `node`, `index`...), an internal part (`cli`, `client`, `formatter`, `interactive`),
+    or a project area (`ci`, `deps`, `docs`, `lint`, `release`, `tests`). The list is in `.pre-commit-config.yaml`: extend it there.
+  - A `commit-msg` hook and CI reject other messages. The release notes group the commits by type and show the scope:
+    `make release-notes` previews the next ones and the version they call for.
 - Releasing is pushing a version tag (`1.13.0`, no `v`): the version comes from the tag (setuptools-scm), never edit it in `pyproject.toml`.
 - Mark typos false positives (random IDs) with a trailing `# spellchecker:disable-line`.
