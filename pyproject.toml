@@ -33,10 +33,11 @@ maintainers = [
 ]
 dependencies = [
     "cerberus>=1.3.8",
-    "certifi>=2024.8.30",
     "cliff>=4.14",
+    "elastic-transport==8.*",
     "elasticsearch==8.*",
     "jmespath>=1.0.1",
+    "pyyaml>=6.0",
     "typing-extensions>=4.4",
 ]
 
@@ -133,6 +134,7 @@ include = ["esctl", "tests"]
 
 [dependency-groups]
 dev = [
+    "deptry>=0.25.1",
     "pre-commit>=4.0.1",
     "pytest-clarity>=1.0.1",
     "pytest-icdiff>=0.9",

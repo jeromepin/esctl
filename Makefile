@@ -24,6 +24,7 @@ lint:
 	uv run ruff check
 	uv run ruff format --check
 	uv run ty check
+	uv run deptry .
 
 tag:
 	git tag $(ESCTL_VERSION)

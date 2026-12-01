@@ -38,5 +38,9 @@ jobs:
       - name: Type check
         run: uv run ty check
 
+      - name: Check dependencies
+        # Imported packages must be declared, declared packages must be imported
+        run: uv run deptry .
+
       - name: Test with pytest
         run: uv run pytest
