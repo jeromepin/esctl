@@ -47,6 +47,7 @@ esctl cluster routing allocation enable none
 
 ## Key Features
 
+* Works with **Elasticsearch** 8 and 9, and **OpenSearch** 2 and 3. On OpenSearch, `migration deprecations`, `users get` and `roles get` are not available.
 * **Easy to use CLI** rather than long curl commands (thanks to [cliff](https://github.com/openstack/cliff))
 * Cluster-level information : **stats**, **info**, **health**, **allocation explanation**
 * Node-level information : **list**, **hot threads**, **exclusion**, **stats**
@@ -185,7 +186,8 @@ the release notes are grouped by type and show the scope. See [CLAUDE.md](CLAUDE
 
 ```bash
 make test               # Unit tests, against a faked Elasticsearch, with the coverage
-make test-integration   # Integration tests, against a real Elasticsearch in Docker (ES_VERSION=8.19.26 for 8.x)
+make test-integration              # Integration tests, against a real Elasticsearch in Docker (ES_VERSION=8.19.26 for 8.x)
+make test-integration-opensearch   # Same against OpenSearch (OPENSEARCH_VERSION=2.19.8 for 2.x)
 ```
 
 ### Format and lint code
