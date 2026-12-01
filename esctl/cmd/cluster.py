@@ -2,10 +2,22 @@ import argparse
 from typing import Any
 
 import elasticsearch
+from elastic_transport import ObjectApiResponse
 from typing_extensions import override
 
 from esctl.cmd.settings import AbstractClusterSettings
-from esctl.commands import EsctlShowOne, ShowOneResult, add_persistency_arguments, selected_persistency
+from esctl.commands import (
+    EsctlAction,
+    EsctlLister,
+    EsctlShowJson,
+    EsctlShowOne,
+    ListerResult,
+    ShowOneResult,
+    add_body_argument,
+    add_persistency_arguments,
+    selected_persistency,
+)
+from esctl.formatter import JSONToCliffFormatter
 from esctl.utils import Color, flatten_dict
 
 
@@ -130,4 +142,122 @@ class ClusterRoutingAllocationEnable(AbstractClusterSettings):
             choices=["all", "primaries", "new_primaries", "none"],
         )
 
+        return parser
+
+
+class ClusterState(EsctlShowJson):
+    """Show the cluster state: metadata, routing table, nodes, blocks... Big on large clusters: filter it with --metric and --index."""
+
+    @override
+    def fetch(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        return self.es.cluster.state(metric=parsed_args.metric, index=parsed_args.index)
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = super().get_parser(prog_name)
+        parser.add_argument(
+            "--metric",
+            help="Comma-separated list of the parts to return: blocks, metadata, nodes, routing_table, routing_nodes, master_node, version",
+        )
+        parser.add_argument("--index", help="Comma-separated list or wildcard expression of the indices to return")
+        return parser
+
+
+class ClusterPendingTasks(EsctlLister):
+    """List the cluster-level changes not executed yet, like index creations or shard allocations, with their priority."""
+
+    @override
+    def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
+        tasks = self.es.cluster.pending_tasks().body.get("tasks", [])
+
+        return JSONToCliffFormatter(tasks).format_for_lister(
+            columns=[("insert_order",), ("priority",), ("source",), ("time_in_queue",), ("executing",)],
+        )
+
+
+class ClusterRemoteInfo(EsctlShowJson):
+    """Show the remote clusters configured for cross-cluster search and replication, and whether they are connected."""
+
+    # Top-level keys are the aliases of the remote clusters
+    leading_id = True
+
+    @override
+    def fetch(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        return self.es.cluster.remote_info()
+
+
+class ClusterReroute(EsctlAction):
+    """Move, cancel or allocate shards with the commands of --body, or retry the allocations that failed too many times."""
+
+    @override
+    def perform(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        return self.es.cluster.reroute(
+            body=self.read_body(parsed_args, required=False),
+            dry_run=parsed_args.dry_run or None,
+            explain=parsed_args.explain or None,
+            retry_failed=parsed_args.retry_failed or None,
+            metric=parsed_args.metric,
+        )
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = add_body_argument(super().get_parser(prog_name), required=False)
+        parser.add_argument(
+            "--dry-run", action="store_true", help="Simulate the commands and show the resulting cluster state"
+        )
+        parser.add_argument("--explain", action="store_true", help="Explain why each command can or can't run")
+        parser.add_argument(
+            "--retry-failed",
+            action="store_true",
+            help="Retry allocating the shards whose allocation failed too many times (index.allocation.max_retries)",
+        )
+        parser.add_argument(
+            "--metric",
+            help="Comma-separated list of the parts of the cluster state to return, like `none` (default: all of them)",
+        )
+        return parser
+
+
+class ClusterVotingExclusionsAdd(EsctlAction):
+    """Exclude master-eligible nodes from the voting configuration, before removing them from the cluster."""
+
+    @override
+    def perform(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        return self.es.cluster.post_voting_config_exclusions(
+            node_names=parsed_args.node_names,
+            node_ids=parsed_args.node_ids,
+            timeout=parsed_args.timeout,
+        )
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = super().get_parser(prog_name)
+        nodes = parser.add_mutually_exclusive_group(required=True)
+        nodes.add_argument(
+            "--node-names", metavar="NAMES", help="Comma-separated list of the names of the nodes to exclude"
+        )
+        nodes.add_argument("--node-ids", metavar="IDS", help="Comma-separated list of the IDs of the nodes to exclude")
+        parser.add_argument(
+            "--timeout", help="How long to wait for the nodes to leave the voting configuration, like `30s`"
+        )
+        return parser
+
+
+class ClusterVotingExclusionsClear(EsctlAction):
+    """Clear the voting configuration exclusions, once the excluded nodes left the cluster."""
+
+    @override
+    def perform(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        return self.es.cluster.delete_voting_config_exclusions(
+            wait_for_removal=False if parsed_args.no_wait_for_removal else None,
+        )
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = super().get_parser(prog_name)
+        parser.add_argument(
+            "--no-wait-for-removal",
+            action="store_true",
+            help="Clear the exclusions even if the excluded nodes are still in the cluster",
+        )
         return parser

@@ -1,9 +1,12 @@
 import argparse
 from typing import Any
 
+from elastic_transport import ObjectApiResponse, TextApiResponse
+from elasticsearch import BadRequestError
 from typing_extensions import override
 
-from esctl.commands import EsctlLister, ListerResult
+from esctl.commands import EsctlCat, EsctlLister, ListerResult
+from esctl.exceptions import UnsupportedApiError
 from esctl.formatter import JSONToCliffFormatter
 from esctl.utils import Color
 
@@ -219,3 +222,134 @@ class CatTemplates(EsctlLister):
             nargs="?",
         )
         return parser
+
+
+class CatHealth(EsctlCat):
+    """Show the cluster health in one line."""
+
+    api = "health"
+
+
+class CatAliases(EsctlCat):
+    """List the aliases, with their indices, filters and routing."""
+
+    api = "aliases"
+    target = "name"
+    target_help = "Comma-separated list or wildcard expression of the aliases to list"
+
+
+class CatComponentTemplates(EsctlCat):
+    """List the component templates. Elasticsearch only."""
+
+    api = "component_templates"
+    target = "name"
+    target_help = "Wildcard expression of the component templates to list"
+
+    @override
+    def call_api(self, **kwargs: object) -> ObjectApiResponse[Any] | TextApiResponse:
+        with self.elasticsearch_only("/_cat/component_templates"):
+            return super().call_api(**kwargs)
+
+
+class CatCount(EsctlCat):
+    """Show the number of documents of the cluster, or of some indices."""
+
+    api = "count"
+    target = "index"
+    target_help = (
+        "Comma-separated list or wildcard expression of the indices, data streams or aliases to count the documents of"
+    )
+
+
+class CatFielddata(EsctlCat):
+    """Show the heap memory used by the fielddata cache of each field, on each node."""
+
+    api = "fielddata"
+    target = "fields"
+    target_help = "Comma-separated list of the fields to show"
+
+
+class CatIndices(EsctlCat):
+    """List the indices with their health, status, documents count and size, as returned by the `_cat/indices` API."""
+
+    api = "indices"
+    target = "index"
+    target_help = "Comma-separated list or wildcard expression of the indices to list"
+
+
+class CatMaster(EsctlCat):
+    """Show the elected master node (cluster manager on OpenSearch)."""
+
+    api = "master"
+
+
+class CatNodeattrs(EsctlCat):
+    """List the custom attributes of the nodes."""
+
+    api = "nodeattrs"
+
+
+class CatNodes(EsctlCat):
+    """List the nodes with their roles and resources usage, as returned by the `_cat/nodes` API."""
+
+    api = "nodes"
+
+
+class CatPendingTasks(EsctlCat):
+    """List the cluster-level changes not executed yet, like index creations or shard allocations."""
+
+    api = "pending_tasks"
+
+
+class CatRecovery(EsctlCat):
+    """List the ongoing and completed shard recoveries."""
+
+    api = "recovery"
+    target = "index"
+    target_help = "Comma-separated list or wildcard expression of the indices to show the recoveries of"
+
+
+class CatRepositories(EsctlCat):
+    """List the snapshot repositories."""
+
+    api = "repositories"
+
+
+class CatSegments(EsctlCat):
+    """List the Lucene segments of the shards."""
+
+    api = "segments"
+    target = "index"
+    target_help = "Comma-separated list or wildcard expression of the indices to list the segments of"
+
+
+class CatSnapshots(EsctlCat):
+    """List the snapshots of a repository, or of every repository (Elasticsearch only)."""
+
+    api = "snapshots"
+    target = "repository"
+    target_help = (
+        "Comma-separated list or wildcard expression of the repositories to list the snapshots of "
+        "(default: all of them, on Elasticsearch only)"
+    )
+
+    @override
+    def call_api(self, **kwargs: object) -> ObjectApiResponse[Any] | TextApiResponse:
+        try:
+            return super().call_api(**kwargs)
+        except BadRequestError as err:
+            if "repository is missing" not in str(err):
+                raise
+            msg = "OpenSearch lists the snapshots of one repository at a time: pass its name (`esctl repository list` lists them)"
+            raise UnsupportedApiError(msg) from err
+
+
+class CatTasks(EsctlCat):
+    """List the tasks running on the nodes."""
+
+    api = "tasks"
+
+    @override
+    def call_api(self, **kwargs: object) -> ObjectApiResponse[Any] | TextApiResponse:
+        with self.preview_api():
+            return super().call_api(**kwargs)
