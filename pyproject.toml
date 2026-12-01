@@ -192,22 +192,42 @@ skip_covered = true
 # Unit tests only: raise it when the coverage goes up
 fail_under = 90
 
-# The notes of the GitHub Releases, from the commit messages: the publish workflow creates them, `make release-notes` previews the next one
+# The notes of the GitHub Releases, from the commit messages: the publish workflow creates them, `make release-notes` previews the next one.
+# Commits are grouped by type, in the order of the `<!-- n -->` prefixes (removed by `striptags`), and show their scope.
 [tool.git-cliff.changelog]
 body = """
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim }}
 {% for commit in commits %}
-- {{ commit.message | split(pat="\n") | first | trim }}\
+- {% if commit.scope %}**{{ commit.scope }}**: {% endif %}{% if commit.breaking %}**[breaking]** {% endif %}\
+{{ commit.message | split(pat="\n") | first | trim }}\
+{% endfor %}
 {% endfor %}
 """
 trim = true
 
 [tool.git-cliff.git]
-# The commit messages are plain sentences, not conventional commits
-conventional_commits = false
+# Scoped Conventional Commits (see .pre-commit-config.yaml). Older commits are plain sentences: listed under "Other".
+conventional_commits = true
 filter_unconventional = false
 tag_pattern = "^[0-9]+\\.[0-9]+\\.[0-9]+$"
 sort_commits = "oldest"
 commit_parsers = [
   { message = "^Merge ", skip = true },
   { message = "^Release [0-9]", skip = true },
+  { message = "^feat", group = "<!-- 0 -->Features" },
+  { message = "^fix", group = "<!-- 1 -->Bug fixes" },
+  { message = "^perf", group = "<!-- 2 -->Performance" },
+  { message = "^refactor", group = "<!-- 3 -->Refactoring" },
+  { message = "^docs", group = "<!-- 4 -->Documentation" },
+  { message = "^test", group = "<!-- 5 -->Tests" },
+  { message = "^build", group = "<!-- 6 -->Build and dependencies" },
+  { message = "^ci", group = "<!-- 7 -->CI" },
+  { message = "^(chore|style|revert)", group = "<!-- 8 -->Miscellaneous" },
+  { message = ".*", group = "<!-- 9 -->Other" },
 ]
+
+[tool.git-cliff.bump]
+# Before 2.0.0 too: a feature bumps the minor version, a breaking change the major one
+features_always_bump_minor = true
+breaking_always_bump_major = true

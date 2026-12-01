@@ -41,6 +41,8 @@ lint:
 	uv run ty check
 	uv run deptry .
 
-# Preview the notes of the next GitHub Release: the commits since the last tag (see [tool.git-cliff] in pyproject.toml)
+# Preview the notes of the next GitHub Release: the commits since the last tag (see [tool.git-cliff] in pyproject.toml),
+# and the version they call for: a breaking change bumps the major version, a feature the minor one, anything else the patch one
 release-notes:
-	uvx git-cliff@2.14.2 --unreleased --strip all
+	@echo "Next version: $$(uvx git-cliff@2.14.2 --bumped-version 2>/dev/null)"
+	@uvx git-cliff@2.14.2 --unreleased --strip all
