@@ -71,16 +71,21 @@ jobs:
         run: uv run pytest --cov
 
   integration:
-    name: Integration (Elasticsearch ${{ matrix.elasticsearch }})
+    name: Integration (Elasticsearch ${{ matrix.elasticsearch.version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # The latest 8.x and 9.x: keep them in sync with ES_VERSION in the Makefile
-        elasticsearch: ["8.19.26", "9.4.10"]
+        # The latest 8.x and 9.x, pinned by digest: keep them in sync with ES_VERSION in the Makefile.
+        # Digest of a version: `docker buildx imagetools inspect docker.elastic.co/elasticsearch/elasticsearch:<version>`
+        elasticsearch:
+          - version: "8.19.26"
+            digest: "sha256:d71769f4e1145dca3794a04ddcd67e12f1299048b3232025e55feda799904a5d"
+          - version: "9.4.10"
+            digest: "sha256:401a04e427e2e12465fd2f2ef9cd0f75f42418a9455ad5214602d7b66f187a0c"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch:${{ matrix.elasticsearch }}
+        image: docker.elastic.co/elasticsearch/elasticsearch:${{ matrix.elasticsearch.version }}@${{ matrix.elasticsearch.digest }}
         env:
           discovery.type: single-node
           xpack.security.enabled: "false"
