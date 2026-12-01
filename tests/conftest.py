@@ -79,6 +79,9 @@ class FakeElasticsearch:
     routes: dict[tuple[str, str], Response] = field(default_factory=dict)
     requests: list[Request] = field(default_factory=list)
     unexpected: list[Request] = field(default_factory=list)
+    # Answer like OpenSearch: without the `X-Elastic-Product` header, and refusing Elasticsearch's compatibility media types on
+    # requests with a body (observed on OpenSearch 2.19 and 3.10)
+    opensearch: bool = False
 
     def on(self, method: str, path: str, body: Any = None, status: int = 200, content_type="application/json"):
         self.routes[(method.upper(), path)] = Response(copy.deepcopy(body), status, content_type)
@@ -99,17 +102,24 @@ class FakeElasticsearch:
         )
         self.requests.append(request)
 
+        content_type = request.headers.get("content-type", "")
         response = self.routes.get((method, url.path))
-        if response is None:
+        if self.opensearch and body is not None and content_type.startswith("application/vnd.elasticsearch+json"):
+            response = Response(
+                {"error": f"Content-Type header [{content_type}] is not supported", "status": 406}, status=406
+            )
+        elif response is None:
             self.unexpected.append(request)
             response = Response({"error": f"no fake route for {method} {url.path}"}, status=404)
+
+        headers = {"content-type": response.content_type}
+        if not self.opensearch:
+            headers["x-elastic-product"] = "Elasticsearch"
 
         meta = ApiResponseMeta(
             status=response.status,
             http_version="1.1",
-            headers=HttpHeaders(
-                {"content-type": response.content_type, "x-elastic-product": "Elasticsearch"},
-            ),
+            headers=HttpHeaders(headers),
             duration=0.0,
             node=node_config,
         )
