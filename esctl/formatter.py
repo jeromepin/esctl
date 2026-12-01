@@ -5,8 +5,10 @@ from typing_extensions import override
 
 
 class TableKey:
-    def __init__(self, key: str, name: str | None = None, *, pretty_key: bool = True) -> None:
+    def __init__(self, key: str, name: str | None = None, *, pretty_key: bool = True, leading_id: bool = False) -> None:
+        """`leading_id`: the first part of the key is an identifier (like a node ID), kept as-is in the pretty name."""
         self.key = key
+        self.leading_id = leading_id
         if name is None:
             self.name = self._create_name_from_key(pretty_key=pretty_key)
         else:
@@ -48,7 +50,12 @@ class TableKey:
         if not pretty_key:
             return self.key
 
-        name = self._split_string(self.key)
+        key = self.key
+        leading_id = None
+        if self.leading_id:
+            leading_id, _, key = key.partition(".")
+
+        name = self._split_string(key) if key else []
 
         for idx in range(len(name)):
             # Format some special words like "percent" -> %
@@ -64,6 +71,9 @@ class TableKey:
             else:
                 name[idx] = name[idx][0].upper() + name[idx][1:]
 
+        if leading_id is not None:
+            name.insert(0, leading_id)
+
         return " ".join(name)
 
     @override
@@ -74,9 +84,17 @@ class TableKey:
 class JSONToCliffFormatter:
     """Format a JSON object to one of the cliff's class expected inputs."""
 
-    def __init__(self, json: Mapping[str, Any] | Iterable[Mapping[str, Any]], *, pretty_key: bool = True) -> None:
+    def __init__(
+        self,
+        json: Mapping[str, Any] | Iterable[Mapping[str, Any]],
+        *,
+        pretty_key: bool = True,
+        leading_id: bool = False,
+    ) -> None:
+        """`leading_id`: keys start with an identifier (like a node ID), kept as-is in pretty names."""
         self.json = json
         self.pretty_key = pretty_key
+        self.leading_id = leading_id
 
     def _format_columns(self, columns: Iterable[str | tuple[str, ...]]) -> list[TableKey]:
         """Ensure all elements given as column names are formatted as needed.
@@ -107,7 +125,11 @@ class JSONToCliffFormatter:
         :rtype: list
         """
         return [
-            TableKey(*((column,) if isinstance(column, str) else column), pretty_key=self.pretty_key)
+            TableKey(
+                *((column,) if isinstance(column, str) else column),
+                pretty_key=self.pretty_key,
+                leading_id=self.leading_id,
+            )
             for column in columns
         ]
 
