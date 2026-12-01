@@ -47,13 +47,17 @@ esctl cluster routing allocation enable none
 
 ## Key Features
 
-* Works with **Elasticsearch** 8 and 9, and **OpenSearch** 2 and 3. On OpenSearch, `migration deprecations`, `users get` and `roles get` are not available.
+* Works with **Elasticsearch** 8 and 9, and **OpenSearch** 2 and 3 (see [OpenSearch](#opensearch) for the differences)
 * **Easy to use CLI** rather than long curl commands (thanks to [cliff](https://github.com/openstack/cliff))
-* Cluster-level information : **stats**, **info**, **health**, **allocation explanation**
-* Node-level information : **list**, **hot threads**, **exclusion**, **stats**
-* Cluster-level and index-level **settings**
-* `_cat` API for **allocation**, **plugins** and **thread pools**
-* **Index management** : open, close, create, delete, list
+* **Cluster**: health, info, stats, state, settings, allocation explanation, reroute, pending tasks, voting exclusions, remote clusters
+* **Nodes**: list, info, stats, usage, hot threads, allocation exclusion, secure settings reload
+* **Indices**: create, delete, open, close, list, show, stats, settings, mappings, refresh, flush, force merge, cache clearing, blocks,
+  rollover, shrink, split, clone, reindex, segments, recovery, shard stores, analyze, query validation
+* **Aliases**, **index templates** (composable, component and legacy), **data streams** and **dangling indices**
+* **Snapshots and repositories**: create, restore, clone, status, delete, cleanup
+* **Ingest pipelines** and **stored scripts**
+* **Tasks**: list, show, cancel
+* Every **`_cat` API**
 * `raw` command to perform raw HTTP calls when esctl doesn't provide a nice interface for a given route.
 * Per-module **log configuration**
 * X-Pack APIs : **users** and **roles**
@@ -63,6 +67,23 @@ esctl cluster routing allocation enable none
 * Run arbitrary pre-commands before issuing the call to Elasticsearch (like running `kubectl port-forward` for example)
 * Fetch cluster's credentials from external commands instead of having them shown in cleartext in the config file
 
+Commands changing the cluster from a JSON document (templates, pipelines, mappings...) read it from a file with `--body PATH`, or from stdin:
+
+```bash
+esctl pipeline set logs --body pipeline.json
+echo '{"index_patterns": ["logs-*"], "data_stream": {}}' | esctl template index set logs
+```
+
+### OpenSearch
+
+OpenSearch lacks some Elasticsearch APIs: on OpenSearch, these commands stop and explain it.
+
+* `migration deprecations`, `users get`, `roles get`
+* `cat component-templates`, `index disk-usage`, `index field-usage`
+* `data-stream lifecycle get|set|delete|explain`, `data-stream promote`, `data-stream migrate`
+* `data-stream modify` before OpenSearch 3.8
+
+`cat snapshots` needs a repository name on OpenSearch.
 
 ## Installation
 
