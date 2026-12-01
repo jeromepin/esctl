@@ -3,23 +3,77 @@ name: Publish 📦
 on:
   push:
     tags:
-      - '*'
+      # Versions only, like 1.11.2 (see `make tag`)
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions: {}
 
 jobs:
-  build-and-publish:
-    name: Build and publish 📦 to PyPI
+  test:
+    name: Lint and test
+    uses: ./.github/workflows/python_lint_and_test.yml
+    permissions:
+      contents: read
+
+  build:
+    name: Build 📦
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v4
+        uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4.2.0
         with:
           # Pinned for reproducible builds
           version: "0.13.10"
+          # Release artifacts must not depend on a cache other workflows can write to
+          enable-cache: false
 
-      - name: Set up Python
-        run: uv python install 3.12
+      - name: Check that the tag is the project version
+        run: |
+          version="$(uv version --short --color never)"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match the version in pyproject.toml ($version)"
+            exit 1
+          fi
 
       - name: Build a binary wheel and a source tarball
-        run: uv publish --index=testpypi
+        run: uv build
+
+      - name: Check that the wheel installs and runs
+        run: uv run --isolated --no-project --with dist/*.whl esctl --version
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish 📦 to PyPI
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/esctl/${{ github.ref_name }}/
+    permissions:
+      # Trusted publishing: PyPI authenticates the workflow with its OIDC token, no API token needed
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist
+          path: dist/
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4.2.0
+        with:
+          version: "0.13.10"
+          enable-cache: false
+
+      - name: Publish to PyPI
+        run: uv publish --trusted-publishing always
