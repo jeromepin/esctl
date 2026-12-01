@@ -141,7 +141,6 @@ dev = [
     "pytest>=8.3.4",
     "pyupgrade>=3.19.0",
     "ruff>=0.17.6",
-    "setuptools>=75.6.0",
     "ty==0.0.108",
 ]
 
