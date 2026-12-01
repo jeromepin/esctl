@@ -11,8 +11,10 @@ permissions:
   contents: read
 
 concurrency:
-  # A new push to a pull request cancels the runs of its previous pushes
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # A new push to a pull request cancels the runs of its previous pushes.
+  # A literal name, not `github.workflow`: when the publish workflow calls this one, `github.workflow` is the caller's name,
+  # so both would share a group and GitHub would cancel the call as a deadlock.
+  group: lint-and-test-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

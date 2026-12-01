@@ -9,8 +9,9 @@ on:
 permissions: {}
 
 concurrency:
-  # One publication per tag at a time; never cancel one halfway
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # One publication per tag at a time; never cancel one halfway.
+  # Must differ from the group of the called test workflow, or GitHub cancels the call as a deadlock.
+  group: publish-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
