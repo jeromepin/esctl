@@ -1,8 +1,18 @@
 import argparse
+from typing import Any
 
+from elastic_transport import ObjectApiResponse
 from typing_extensions import override
 
-from esctl.commands import EsctlCommand, EsctlLister, EsctlShowOne, ListerResult, ShowOneResult
+from esctl.commands import (
+    EsctlAction,
+    EsctlCommand,
+    EsctlLister,
+    EsctlShowOne,
+    ListerResult,
+    ShowOneResult,
+    add_body_argument,
+)
 from esctl.formatter import JSONToCliffFormatter
 
 
@@ -57,4 +67,58 @@ class RepositoryVerify(EsctlCommand):
     def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
         parser = super().get_parser(prog_name)
         parser.add_argument("repository", help=("A repository name"))
+        return parser
+
+
+class RepositoryCreate(EsctlAction):
+    """Register or update a snapshot repository: the body gives its `type` and `settings`."""
+
+    @override
+    def perform(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        return self.es.snapshot.create_repository(
+            name=parsed_args.repository,
+            body=self.read_body(parsed_args),
+            verify=not parsed_args.no_verify,
+        )
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = super().get_parser(prog_name)
+        parser.add_argument("repository", help="The repository name")
+        parser.add_argument(
+            "--no-verify",
+            action="store_true",
+            help="Don't check that every node can access the repository before registering it",
+        )
+        # Like `{"type": "fs", "settings": {"location": "/mnt/backups"}}`
+        return add_body_argument(parser, required=True)
+
+
+class RepositoryDelete(EsctlAction):
+    """Unregister snapshot repositories. Their snapshots stay in the storage."""
+
+    @override
+    def perform(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        return self.es.snapshot.delete_repository(name=parsed_args.repository)
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = super().get_parser(prog_name)
+        parser.add_argument(
+            "repository", help="Comma-separated list or wildcard expression of the repositories to unregister"
+        )
+        return parser
+
+
+class RepositoryCleanup(EsctlAction):
+    """Delete the data of a repository that no snapshot references anymore."""
+
+    @override
+    def perform(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        return self.es.snapshot.cleanup_repository(name=parsed_args.repository)
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = super().get_parser(prog_name)
+        parser.add_argument("repository", help="The repository name")
         return parser
