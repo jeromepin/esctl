@@ -109,7 +109,10 @@ class NodeStats(EsctlShowOne):
 
         stats = self.transform(stats)
 
-        return JSONToCliffFormatter(stats, pretty_key=self.pretty_keys).to_show_one(lines=list(stats.keys()))
+        # Keys start with a node ID, which must not be split and title-cased like the rest of the key
+        return JSONToCliffFormatter(stats, pretty_key=self.pretty_keys, leading_id=True).to_show_one(
+            lines=list(stats.keys())
+        )
 
     def transform(self, raw_stats: dict[str, Any]) -> dict[str, Any]:
         if self.uses_table_formatter():

@@ -23,7 +23,8 @@ PRETTY_NAMES = [
 NODE_ID_KEYS = [
     ("b4XevSayQNCx_-1mrroUzw.index.uuid", "b4XevSayQNCx_-1mrroUzw Index UUID"),
     ("BfTa0i_sQQmyFsVzjOtApQ.index.uuid", "BfTa0i_sQQmyFsVzjOtApQ Index UUID"),  # spellchecker:disable-line
-    ("Xggkx0fORHO_vgJ-WBp0bw.index.uuid", "Xggkx0fORHO_vgJ-WBp0bw Index UUID"),
+    ("Xggkx0fORHO_vgJ-WBp0bw.jvm.gc.collectors", "Xggkx0fORHO_vgJ-WBp0bw Jvm GC Collectors"),
+    ("Xggkx0fORHO_vgJ-WBp0bw", "Xggkx0fORHO_vgJ-WBp0bw"),
 ]
 
 
@@ -32,10 +33,9 @@ def test_pretty_name(key, expected):
     assert TableKey(key).name == expected
 
 
-@pytest.mark.xfail(reason="node IDs are split on underscores and title-cased", strict=True)
 @pytest.mark.parametrize(("key", "expected"), NODE_ID_KEYS)
-def test_pretty_name_keeps_node_ids(key, expected):
-    assert TableKey(key).name == expected
+def test_pretty_name_keeps_leading_ids(key, expected):
+    assert TableKey(key, leading_id=True).name == expected
 
 
 @pytest.mark.parametrize("key", [key for key, _ in PRETTY_NAMES + NODE_ID_KEYS])

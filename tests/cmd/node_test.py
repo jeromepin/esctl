@@ -27,3 +27,14 @@ def test_node_exclude_sets_the_selected_persistency(run_esctl, fake_es, flags, p
     assert fake_es.last("PUT", "/_cluster/settings").body == {
         persistency: {"cluster.routing.allocation.exclude._name": "node-1,node-2"},
     }
+
+
+def test_node_stats_keeps_node_ids_in_pretty_keys(run_esctl, fake_es):
+    node_id = "Xggkx0fORHO_vgJ-WBp0bw"
+    fake_es.on("GET", "/_nodes/stats", {"nodes": {node_id: {"jvm": {"mem": {"heap_used_percent": 42}}}}})
+
+    # Only tables flatten the stats into keys starting with the node ID
+    result = run_esctl("node", "stats", "-f", "table")
+
+    assert result.code == 0, result.err
+    assert f"| {node_id} Jvm Mem Heap Used % | 42 " in result.out
