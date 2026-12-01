@@ -42,5 +42,10 @@ lint:
 	uv run ty check
 	uv run deptry .
 
+# Regenerate CHANGELOG.md from the commit messages (see [tool.git-cliff] in pyproject.toml).
+# Run it after `uv version <version>`: the commits since the last tag are listed under this version.
+changelog:
+	uvx git-cliff@2.14.2 --tag $(ESCTL_VERSION) --output CHANGELOG.md
+
 tag:
 	git tag $(ESCTL_VERSION)
