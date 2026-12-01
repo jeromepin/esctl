@@ -40,5 +40,6 @@ uv run pytest tests/cmd/node_test.py -k stats   # One test
 - ruff with every rule and ty with every rule as an error: fix the code instead of suppressing. A `noqa` needs a comment explaining why.
 - Code lines up to 120 columns, comments and docstrings up to 200.
 - Commit messages: an imperative sentence without conventional-commit prefix, and a body explaining why.
-  They become `CHANGELOG.md` (`make changelog`).
+  Their first lines become the notes of the GitHub Releases (`make release-notes` previews the next ones).
+- Releasing is pushing a version tag (`1.13.0`, no `v`): the version comes from the tag (setuptools-scm), never edit it in `pyproject.toml`.
 - Mark typos false positives (random IDs) with a trailing `# spellchecker:disable-line`.

@@ -1,7 +1,6 @@
 SHELL:=bash
 # Same uv as CI (.github/workflows)
 UV_VERSION = 0.13.10
-ESCTL_VERSION = $(shell uv version --short --color never)
 # Elasticsearch of `make test-integration`: CI tests the latest 8.x and 9.x (.github/workflows/python_lint_and_test.yml)
 ES_VERSION = 9.4.10
 ES_CONTAINER = esctl-test-elasticsearch
@@ -42,10 +41,6 @@ lint:
 	uv run ty check
 	uv run deptry .
 
-# Regenerate CHANGELOG.md from the commit messages (see [tool.git-cliff] in pyproject.toml).
-# Run it after `uv version <version>`: the commits since the last tag are listed under this version.
-changelog:
-	uvx git-cliff@2.14.2 --tag $(ESCTL_VERSION) --output CHANGELOG.md
-
-tag:
-	git tag $(ESCTL_VERSION)
+# Preview the notes of the next GitHub Release: the commits since the last tag (see [tool.git-cliff] in pyproject.toml)
+release-notes:
+	uvx git-cliff@2.14.2 --unreleased --strip all

@@ -279,7 +279,6 @@ wheels = [
 
 [[package]]
 name = "esctl"
-version = "1.12.0"
 source = { editable = "." }
 dependencies = [
     { name = "cliff" },
