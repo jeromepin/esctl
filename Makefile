@@ -30,7 +30,7 @@ test-integration:
 
 # The uv image puts tool executables in /usr/local/bin: no PATH setup needed
 test-install:
-	docker run --entrypoint=/bin/bash -v `pwd`:/tmp/esctl:ro ghcr.io/astral-sh/uv:$(UV_VERSION)-python$(shell cat .python-version)-bookworm -c "cp -r /tmp/esctl /opt && cd /opt/esctl && uv build && uv tool install dist/esctl-*-py3-none-any.whl && esctl config context list && cat ~/.esctlrc && esctl cluster health"
+	docker run --entrypoint=/bin/bash -v `pwd`:/tmp/esctl:ro ghcr.io/astral-sh/uv:$(UV_VERSION)-python$(shell cat .python-version)-bookworm -c "cp -r /tmp/esctl /opt && cd /opt/esctl && uv build && uv tool install dist/esctl-*-py3-none-any.whl && esctl config context list && esctl config show && esctl cluster health"
 
 format:
 	uv run ruff check --fix

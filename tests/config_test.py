@@ -1,7 +1,7 @@
 import pytest
 import yaml
 
-from esctl.config import ConfigFileParser, Settings
+from esctl.config import ConfigFileParser, Settings, default_configuration_path
 from esctl.exceptions import ConfigurationError
 
 
@@ -109,6 +109,50 @@ def test_clusters_need_at_least_one_server(tmp_path, caplog, cluster, expected):
         ConfigFileParser().load_configuration(str(path))
 
     assert expected in caplog.text
+
+
+@pytest.fixture
+def home(tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
+    return home
+
+
+def test_the_default_config_is_created_in_the_xdg_config_directory(home):
+    parser = ConfigFileParser()
+    parser.load_configuration()
+
+    assert parser.path == home / ".config" / "esctl" / "config.yml"
+    assert parser.path.is_file()
+    assert parser.config.default_context == "localhost"
+
+
+@pytest.mark.usefixtures("home")
+def test_xdg_config_home_is_followed(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
+
+    assert default_configuration_path() == tmp_path / "xdg" / "esctl" / "config.yml"
+
+
+def test_a_relative_xdg_config_home_is_ignored(home, monkeypatch):
+    # The XDG specification requires an absolute path
+    monkeypatch.setenv("XDG_CONFIG_HOME", "relative")
+
+    assert default_configuration_path() == home / ".config" / "esctl" / "config.yml"
+
+
+def test_the_legacy_esctlrc_is_read_when_only_it_exists(home):
+    (home / ".esctlrc").write_text(BASE + "contexts:\n  a:\n    cluster: c\n")
+
+    assert default_configuration_path() == home / ".esctlrc"
+
+    xdg = home / ".config" / "esctl" / "config.yml"
+    xdg.parent.mkdir(parents=True)
+    xdg.write_text(BASE + "contexts:\n  b:\n    cluster: c\n")
+
+    assert default_configuration_path() == xdg
 
 
 def test_contexts_require_a_cluster(tmp_path, caplog):

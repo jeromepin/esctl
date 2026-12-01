@@ -1,4 +1,5 @@
 import logging
+import os
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,11 +11,21 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from esctl.exceptions import ConfigurationError
 
-DEFAULT_CONFIGURATION_PATH = Path("~/.esctlrc")
+# Read when the configuration file doesn't exist at the XDG location
+LEGACY_CONFIGURATION_PATH = Path("~/.esctlrc")
 
 
 def default_configuration_path() -> Path:
-    return DEFAULT_CONFIGURATION_PATH.expanduser()
+    """`$XDG_CONFIG_HOME/esctl/config.yml`, or `~/.esctlrc` when only this one exists."""
+    xdg_config_home = os.environ.get("XDG_CONFIG_HOME", "")
+    # The XDG specification requires an absolute path: ignore relative ones
+    config_home = Path(xdg_config_home) if Path(xdg_config_home).is_absolute() else Path("~/.config").expanduser()
+    path = config_home / "esctl" / "config.yml"
+
+    legacy_path = LEGACY_CONFIGURATION_PATH.expanduser()
+    if not path.exists() and legacy_path.exists():
+        return legacy_path
+    return path
 
 
 class Model(BaseModel):
