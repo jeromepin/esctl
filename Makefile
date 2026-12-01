@@ -1,10 +1,12 @@
 SHELL:=bash
 # Same uv as CI (.github/workflows)
 UV_VERSION = 0.13.10
-# Elasticsearch of `make test-integration`: CI tests the latest 8.x and 9.x (.github/workflows/python_lint_and_test.yml)
+# Servers of the integration tests. CI tests the latest Elasticsearch 8.x and 9.x, and OpenSearch 2.x and 3.x
+# (.github/workflows/python_lint_and_test.yml)
 ES_VERSION = 9.4.10
-ES_CONTAINER = esctl-test-elasticsearch
-ES_PORT = 9201
+OPENSEARCH_VERSION = 3.10.1
+TEST_CONTAINER = esctl-test-server
+TEST_PORT = 9201
 
 install:
 	@rm -rf dist/*
@@ -14,18 +16,28 @@ install:
 test:
 	uv run pytest --cov
 
-# Start a disposable Elasticsearch in Docker, run the integration tests against it, then remove it
-test-integration:
-	docker run --detach --rm --name $(ES_CONTAINER) --publish $(ES_PORT):9200 \
+# Start a disposable server in Docker, run the integration tests against it, then remove it.
+# $(1): the image, $(2): the options disabling its security (TLS and authentication)
+define run-integration-tests
+	@# A container of a previous run may still be being removed
+	docker rm --force $(TEST_CONTAINER) >/dev/null 2>&1 || true
+	docker run --detach --rm --name $(TEST_CONTAINER) --publish $(TEST_PORT):9200 \
 		--env discovery.type=single-node \
-		--env xpack.security.enabled=false \
 		--env path.repo=/tmp/snapshots \
 		--env cluster.routing.allocation.disk.threshold_enabled=false \
 		--env "ES_JAVA_OPTS=-Xms1g -Xmx1g" \
-		docker.elastic.co/elasticsearch/elasticsearch:$(ES_VERSION)
-	trap 'docker stop $(ES_CONTAINER) >/dev/null' EXIT; \
-	for _ in {1..60}; do curl -fs http://localhost:$(ES_PORT)/_cluster/health >/dev/null && break; sleep 2; done; \
-	ESCTL_TEST_ELASTICSEARCH_URL=http://localhost:$(ES_PORT) uv run pytest -m integration
+		--env "OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g" \
+		$(2) $(1)
+	trap 'docker stop $(TEST_CONTAINER) >/dev/null' EXIT; \
+	for _ in {1..90}; do curl -fs http://localhost:$(TEST_PORT)/_cluster/health >/dev/null && break; sleep 2; done; \
+	ESCTL_TEST_URL=http://localhost:$(TEST_PORT) uv run pytest -m integration
+endef
+
+test-integration:
+	$(call run-integration-tests,docker.elastic.co/elasticsearch/elasticsearch:$(ES_VERSION),--env xpack.security.enabled=false)
+
+test-integration-opensearch:
+	$(call run-integration-tests,opensearchproject/opensearch:$(OPENSEARCH_VERSION),--env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true)
 
 # The uv image puts tool executables in /usr/local/bin: no PATH setup needed
 test-install:

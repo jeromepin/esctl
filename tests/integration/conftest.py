@@ -1,6 +1,7 @@
-"""Run esctl against a real Elasticsearch, at ESCTL_TEST_ELASTICSEARCH_URL.
+"""Run esctl against a real Elasticsearch or OpenSearch, at ESCTL_TEST_URL.
 
-The tests are skipped when the variable is not set. `make test-integration` starts Elasticsearch in Docker and sets it.
+The tests are skipped when the variable is not set. `make test-integration` and `make test-integration-opensearch` start the server
+in Docker and set it.
 """
 
 import os
@@ -14,7 +15,7 @@ import yaml
 from esctl.main import Esctl
 from tests.conftest import Result
 
-ELASTICSEARCH_URL_VARIABLE = "ESCTL_TEST_ELASTICSEARCH_URL"
+URL_VARIABLE = "ESCTL_TEST_URL"
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
@@ -24,18 +25,18 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
 
 
 @pytest.fixture
-def elasticsearch_url() -> str:
-    url = os.environ.get(ELASTICSEARCH_URL_VARIABLE, "")
+def server_url() -> str:
+    url = os.environ.get(URL_VARIABLE, "")
     if not url:
-        pytest.skip(f"{ELASTICSEARCH_URL_VARIABLE} is not set")
+        pytest.skip(f"{URL_VARIABLE} is not set")
     return url
 
 
 @pytest.fixture
-def run_esctl(elasticsearch_url, tmp_path, capsys):
-    """Run `esctl <argv>` against the real Elasticsearch: overrides the root fixture, which fakes it."""
+def run_esctl(server_url, tmp_path, capsys):
+    """Run `esctl <argv>` against the real server: overrides the root fixture, which fakes it."""
     config: dict[str, Any] = {
-        "clusters": {"test": {"servers": [elasticsearch_url]}},
+        "clusters": {"test": {"servers": [server_url]}},
         "contexts": {"test": {"cluster": "test"}},
         "default-context": "test",
         "settings": {"max_retries": 0, "timeout": 30},
@@ -61,3 +62,12 @@ def index_name(request, run_esctl):
     yield name
     # Elasticsearch refuses to delete indices by wildcard
     run_esctl("raw", "-X", "DELETE", f"/{name},{name}-copy?ignore_unavailable=true")
+
+
+@pytest.fixture
+def distribution(run_esctl) -> str:
+    """`elasticsearch` or `opensearch`."""
+    distribution = run_esctl("raw", "/").json()["version"].get("distribution", "elasticsearch")
+    assert isinstance(distribution, str), distribution
+    assert distribution in {"elasticsearch", "opensearch"}, distribution
+    return distribution

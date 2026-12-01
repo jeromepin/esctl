@@ -94,32 +94,43 @@ jobs:
         run: uv run pytest --cov
 
   integration:
-    name: Integration (Elasticsearch ${{ matrix.elasticsearch.version }})
+    name: Integration (${{ matrix.server.name }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # The latest 8.x and 9.x, pinned by digest: keep them in sync with ES_VERSION in the Makefile.
-        # Digest of a version: `docker buildx imagetools inspect docker.elastic.co/elasticsearch/elasticsearch:<version>`
-        elasticsearch:
-          - version: "8.19.26"
-            digest: "sha256:d71769f4e1145dca3794a04ddcd67e12f1299048b3232025e55feda799904a5d"
-          - version: "9.4.10"
-            digest: "sha256:401a04e427e2e12465fd2f2ef9cd0f75f42418a9455ad5214602d7b66f187a0c"
+        # The latest Elasticsearch 8.x and 9.x, and OpenSearch 2.x and 3.x, pinned by digest.
+        # Keep them in sync with ES_VERSION and OPENSEARCH_VERSION in the Makefile.
+        # Digest of an image: `docker buildx imagetools inspect <image>:<version>`
+        server:
+          - name: Elasticsearch 8.19.26
+            image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26@sha256:d71769f4e1145dca3794a04ddcd67e12f1299048b3232025e55feda799904a5d
+            security: --env xpack.security.enabled=false
+          - name: Elasticsearch 9.4.10
+            image: docker.elastic.co/elasticsearch/elasticsearch:9.4.10@sha256:401a04e427e2e12465fd2f2ef9cd0f75f42418a9455ad5214602d7b66f187a0c
+            security: --env xpack.security.enabled=false
+          - name: OpenSearch 2.19.8
+            image: opensearchproject/opensearch:2.19.8@sha256:0171f36eee4c50f5251e858458216612c4b86bbf4cba4eb28e3b0708944266cf
+            security: --env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true
+          - name: OpenSearch 3.10.1
+            image: opensearchproject/opensearch:3.10.1@sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464
+            security: --env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true
     services:
-      elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch:${{ matrix.elasticsearch.version }}@${{ matrix.elasticsearch.digest }}
+      server:
+        image: ${{ matrix.server.image }}
         env:
           discovery.type: single-node
-          xpack.security.enabled: "false"
           # For the snapshot tests
           path.repo: /tmp/snapshots
           # Don't block writes when the runner's disk is almost full
           cluster.routing.allocation.disk.threshold_enabled: "false"
           ES_JAVA_OPTS: -Xms1g -Xmx1g
+          OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
         ports:
           - 9200:9200
+        # The security settings differ: an Elasticsearch setting given to OpenSearch prevents it from starting
         options: >-
+          ${{ matrix.server.security }}
           --health-cmd "curl -fs http://localhost:9200/_cluster/health"
           --health-interval 5s
           --health-timeout 5s
@@ -137,7 +148,7 @@ jobs:
       - name: Install the project
         run: uv sync --locked
 
-      - name: Test against Elasticsearch
+      - name: Test against ${{ matrix.server.name }}
         run: uv run pytest -m integration
         env:
-          ESCTL_TEST_ELASTICSEARCH_URL: http://localhost:9200
+          ESCTL_TEST_URL: http://localhost:9200
