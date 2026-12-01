@@ -17,13 +17,12 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Utilities",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
   {name = "Jérôme Pin", email = "jeromepin@users.noreply.github.com"}
 ]
@@ -121,7 +120,7 @@ max-doc-length = 200
 
 [tool.ty.environment]
 # Check against the oldest supported Python
-python-version = "3.10"
+python-version = "3.11"
 
 [tool.ty.rules]
 # Strict: every rule, including the opt-in ones, is an error

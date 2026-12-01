@@ -45,7 +45,7 @@ class TaskList(EsctlLister):
     def convert_timestamp_in_ms_to_human_readable(self, time_in_ms: int) -> str:
         # Integer arithmetic: going through float seconds loses milliseconds
         seconds, milliseconds = divmod(time_in_ms, 1000)
-        start = dt.datetime.fromtimestamp(seconds, tz=dt.timezone.utc)
+        start = dt.datetime.fromtimestamp(seconds, tz=dt.UTC)
         return f"{start:%Y-%m-%d %H:%M:%S}.{milliseconds:03d}"
 
     def transform(self, nodes: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
