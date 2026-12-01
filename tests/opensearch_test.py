@@ -64,3 +64,12 @@ def test_elasticsearch_only_commands_explain_why_they_fail_on_opensearch(run_esc
 
     assert result.code == 1
     assert f"This command needs Elasticsearch: the server has no {path} API" in result.err
+
+
+def test_node_list_shows_the_opensearch_cluster_manager(run_esctl, opensearch):
+    opensearch.on("GET", "/_cat/nodes", [{"ip": "10.0.0.1", "name": "n1", "cluster_manager": "*"}])
+
+    result = run_esctl("node", "list", "-f", "json", "-c", "Name", "-c", "Master")
+
+    assert result.code == 0, result.err
+    assert result.json() == [{"Name": "n1", "Master": "*"}]

@@ -78,7 +78,12 @@ class NodeList(EsctlLister):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
-        return JSONToCliffFormatter(self.rows(self.es.cat.nodes(format="json"))).format_for_lister(
+        nodes = self.rows(self.es.cat.nodes(format="json"))
+        for node in nodes:
+            # OpenSearch renamed the column
+            if "master" not in node and "cluster_manager" in node:
+                node["master"] = node.pop("cluster_manager")
+        return JSONToCliffFormatter(nodes).format_for_lister(
             columns=[
                 ("ip", "IP"),
                 ("heap.percent",),
