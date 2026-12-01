@@ -9,7 +9,7 @@ install:
 	uv tool install --force --reinstall dist/esctl-*-py3-none-any.whl
 
 test:
-	uv run pytest
+	uv run pytest --cov
 
 # The uv image puts tool executables in /usr/local/bin: no PATH setup needed
 test-install:

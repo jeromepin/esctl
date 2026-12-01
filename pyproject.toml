@@ -136,9 +136,9 @@ include = ["esctl", "tests"]
 dev = [
     "deptry>=0.25.1",
     "pre-commit>=4.0.1",
-    "pytest-clarity>=1.0.1",
+    "pytest-cov>=7",
     "pytest-icdiff>=0.9",
-    "pytest>=8.3.4",
+    "pytest>=9.2",
     "pyupgrade>=3.19.0",
     "ruff>=0.17.6",
     "ty==0.0.108",
@@ -161,3 +161,27 @@ extend-exclude = ["*.png"]
 [tool.typos.default]
 # Opt a line out with a trailing `# spellchecker:disable-line` (random node IDs, misspellings on purpose)
 extend-ignore-re = ["(?Rm)^.*#\\s*spellchecker:disable-line$"]
+
+[tool.pytest]
+minversion = "9.0"
+# strict_config, strict_markers, strict_xfail and strict_parametrization_ids
+strict = true
+testpaths = ["tests"]
+addopts = ["-ra"]
+markers = [
+  "integration: runs esctl against a real Elasticsearch, set by ESCTL_TEST_ELASTICSEARCH_URL (see `make test-integration`)",
+]
+filterwarnings = [
+  # Fail on every warning: deprecations from Elasticsearch or the Python libraries show up before they break esctl
+  "error",
+]
+
+[tool.coverage.run]
+source = ["esctl"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+# Unit tests only: raise it when the coverage goes up
+fail_under = 90
