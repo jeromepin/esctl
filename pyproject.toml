@@ -1,5 +1,6 @@
 [build-system]
-requires = ["setuptools"]
+# 77 is the first version to support license expressions (PEP 639)
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,13 +9,13 @@ version = "1.11.2"
 description = "Easy to use CLI tool to manage Elasticsearch, preventing long curl commands"
 keywords = ["elasticsearch", "es", "cli"]
 readme = "README.md"
-license = {text = "GNU-GPLv3"}
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",
-    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3.11",
