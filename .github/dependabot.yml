@@ -12,6 +12,13 @@ updates:
     commit-message:
       prefix: build
       include: scope
+    # esctl needs the 8.x client: the 9.x one doesn't talk to Elasticsearch 8, and esctl talks to OpenSearch through the
+    # `compatible-with=8` media types of the 8.x one (OpenSearchCompatibleNode). elastic-transport follows the client's major version.
+    ignore:
+      - dependency-name: elasticsearch
+        update-types: ["version-update:semver-major"]
+      - dependency-name: elastic-transport
+        update-types: ["version-update:semver-major"]
     groups:
       runtime:
         dependency-type: production
