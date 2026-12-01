@@ -13,7 +13,8 @@ class MigrationDeprecations(EsctlLister):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
-        response = self.request("GET", "/_migration/deprecations", None)
+        with self.elasticsearch_only("/_migration/deprecations"):
+            response = self.request("GET", "/_migration/deprecations", None)
         if not isinstance(response, dict):
             msg = f"Unexpected deprecations response: {response!r}"
             raise TypeError(msg)

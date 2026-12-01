@@ -46,3 +46,21 @@ def test_elasticsearch_requests_keep_the_compatibility_media_types(run_esctl, fa
     assert [r.method for r in fake_es.requests] == ["PUT", "GET"]
     assert fake_es.last("PUT", "/_cluster/settings").headers["content-type"] == COMPATIBILITY_MEDIA_TYPE
     assert fake_es.last("GET", "/_cluster/settings").headers["accept"] == COMPATIBILITY_MEDIA_TYPE
+
+
+@pytest.mark.parametrize(
+    ("argv", "path"),
+    [
+        (("migration", "deprecations"), "/_migration/deprecations"),
+        (("users", "get"), "/_security/user"),
+        (("roles", "get"), "/_security/role"),
+    ],
+)
+def test_elasticsearch_only_commands_explain_why_they_fail_on_opensearch(run_esctl, opensearch, argv, path):
+    error = f"no handler found for uri [{path}] and method [GET]"
+    opensearch.on("GET", path, {"error": error, "status": 400}, status=400)
+
+    result = run_esctl(*argv)
+
+    assert result.code == 1
+    assert f"This command needs Elasticsearch: the server has no {path} API" in result.err

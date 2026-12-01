@@ -1,7 +1,8 @@
 import argparse
 import logging
 import sys
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Generator, Iterable, Mapping, Sequence
+from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
@@ -12,10 +13,11 @@ from cliff.formatters.table import TableFormatter
 from cliff.lister import Lister
 from cliff.show import ShowOne
 from elastic_transport import ObjectApiResponse, TextApiResponse
-from elasticsearch import Elasticsearch
+from elasticsearch import BadRequestError, Elasticsearch
 from typing_extensions import override
 
 from esctl.elasticsearch import Client
+from esctl.exceptions import UnsupportedApiError
 from esctl.settings import ClusterSettings, IndexSettings, Persistency
 from esctl.utils import Color
 
@@ -82,6 +84,17 @@ class EsctlCommon:
             return Path(path).expanduser().read_text()
         # typeshed types sys.stdin as possibly missing (`TextIO | Any`)
         return str(sys.stdin.read())
+
+    @contextmanager
+    def elasticsearch_only(self, api: str) -> Generator[None]:
+        """Explain the error of an API that OpenSearch doesn't have, instead of its `no handler found for uri`."""
+        try:
+            yield
+        except BadRequestError as err:
+            if "no handler found for uri" not in str(err):
+                raise
+            msg = f"This command needs Elasticsearch: the server has no {api} API (OpenSearch doesn't have it)"
+            raise UnsupportedApiError(msg) from err
 
     def request(
         self,
