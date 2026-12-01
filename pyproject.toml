@@ -1,6 +1,6 @@
 [build-system]
 # setuptools 77 is the first version to support license expressions (PEP 639)
-requires = ["setuptools>=77", "setuptools-scm>=9"]
+requires = ["setuptools>=84.2.1", "setuptools-scm>=10.3.4"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -139,13 +139,13 @@ include = ["esctl", "tests"]
 [dependency-groups]
 dev = [
     "deptry>=0.25.1",
-    "pre-commit>=4.0.1",
+    "pre-commit>=4.7.0",
     "pytest-cov>=7",
     "pytest-icdiff>=0.9",
     "pytest>=9.2",
-    "pyupgrade>=3.19.0",
+    "pyupgrade>=3.22.0",
     "ruff>=0.17.6",
-    "ty==0.0.108",
+    "ty==0.0.109",
 ]
 
 [tool.uv]
