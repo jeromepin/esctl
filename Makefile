@@ -1,7 +1,7 @@
 SHELL:=bash
 # Same uv as CI (.github/workflows)
 UV_VERSION = 0.13.10
-ESCTL_VERSION = $(shell \grep version pyproject.toml | \egrep -oh "[.0-9]+")
+ESCTL_VERSION = $(shell uv version --short --color never)
 
 install:
 	@rm -rf dist/*
