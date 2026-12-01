@@ -32,11 +32,11 @@ maintainers = [
   {name = "Jérôme Pin", email = "jeromepin@users.noreply.github.com"}
 ]
 dependencies = [
-    "cerberus>=1.3.8",
     "cliff>=4.14",
     "elastic-transport==8.*",
     "elasticsearch==8.*",
     "jmespath>=1.0.1",
+    "pydantic>=2.12",
     "pyyaml>=6.0",
     "typing-extensions>=4.4",
 ]
@@ -70,6 +70,7 @@ esctl = "esctl.main:main"
 "config cluster list" = "esctl.cmd.config:ConfigClusterList"
 "config context list" = "esctl.cmd.config:ConfigContextList"
 "config context set" = "esctl.cmd.config:ConfigContextSet"
+"config schema" = "esctl.cmd.config:ConfigSchema"
 "config show" = "esctl.cmd.config:ConfigShow"
 "config user list" = "esctl.cmd.config:ConfigUserList"
 "document get" = "esctl.cmd.document:DocumentGet"

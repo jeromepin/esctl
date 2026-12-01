@@ -1,19 +1,23 @@
 import pytest
+import yaml
 
-from esctl.config import ConfigFileParser
+from esctl.config import ConfigFileParser, Settings
 from esctl.exceptions import ConfigurationError
 
 
 @pytest.mark.parametrize(
     ("content", "expected"),
     [
-        ("clusters: {}\ncontexts: {}\nfoo: 1\n", "Invalid configuration at 'foo': unknown field"),
+        ("clusters: {}\ncontexts: {}\nfoo: 1\n", "Invalid configuration at 'foo': Extra inputs are not permitted"),
         (
             "clusters:\n  c:\n    servers: nope\ncontexts: {}\n",
-            "Invalid configuration at 'clusters.c.servers': must be of list type",
+            "Invalid configuration at 'clusters.c.servers': Input should be a valid list",
         ),
-        ("contexts: {}\n", "Invalid configuration at 'clusters': required field"),
-        ("settings:\n  timeout: soon\nclusters: {}\ncontexts: {}\n", "'settings.timeout': must be of integer type"),
+        ("contexts: {}\n", "Invalid configuration at 'clusters': Field required"),
+        (
+            "settings:\n  timeout: soon\nclusters: {}\ncontexts: {}\n",
+            "'settings.timeout': Input should be a valid integer",
+        ),
     ],
 )
 def test_schema_errors_are_reported_with_their_path(tmp_path, caplog, content, expected):
@@ -93,8 +97,8 @@ def test_context_without_user_has_no_user(tmp_path):
 @pytest.mark.parametrize(
     ("cluster", "expected"),
     [
-        ("settings: {}", "'clusters.c.servers': required field"),
-        ("servers: []", "'clusters.c.servers': min length is 1"),
+        ("settings: {}", "'clusters.c.servers': Field required"),
+        ("servers: []", "'clusters.c.servers': List should have at least 1 item"),
     ],
 )
 def test_clusters_need_at_least_one_server(tmp_path, caplog, cluster, expected):
@@ -105,3 +109,70 @@ def test_clusters_need_at_least_one_server(tmp_path, caplog, cluster, expected):
         ConfigFileParser().load_configuration(str(path))
 
     assert expected in caplog.text
+
+
+def test_contexts_require_a_cluster(tmp_path, caplog):
+    path = tmp_path / "esctlrc"
+    path.write_text(BASE + "contexts:\n  a:\n    user: u\n")
+
+    with pytest.raises(ConfigurationError):
+        ConfigFileParser().load_configuration(path)
+
+    assert "'contexts.a.cluster': Field required" in caplog.text
+
+
+def test_booleans_are_not_read_from_strings(tmp_path, caplog):
+    path = tmp_path / "esctlrc"
+    path.write_text(BASE + "contexts: {}\nsettings:\n  no_check_certificate: 'yes'\n")
+
+    with pytest.raises(ConfigurationError):
+        ConfigFileParser().load_configuration(path)
+
+    assert "'settings.no_check_certificate': Input should be a valid boolean" in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("global_settings", "cluster_settings", "expected"),
+    [
+        ({"timeout": 5}, {}, Settings(timeout=5)),
+        ({"timeout": 5}, {"timeout": 10}, Settings(timeout=10)),
+        # A setting the cluster doesn't set keeps the global value, even when it has a default
+        ({"no_check_certificate": True}, {"timeout": 10}, Settings(no_check_certificate=True, timeout=10)),
+        ({"no_check_certificate": True}, {"no_check_certificate": False}, Settings(no_check_certificate=False)),
+    ],
+)
+def test_cluster_settings_override_global_settings(tmp_path, global_settings, cluster_settings, expected):
+    path = tmp_path / "esctlrc"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "settings": global_settings,
+                "clusters": {"c": {"servers": ["https://localhost:9200"], "settings": cluster_settings}},
+                "contexts": {"a": {"cluster": "c"}},
+            }
+        )
+    )
+    parser = ConfigFileParser()
+    parser.load_configuration(path)
+
+    assert parser.create_context("a").settings == expected
+
+
+def test_passwords_are_kept_out_of_the_logs(run_esctl, tmp_path):
+    log_file = tmp_path / "esctl.log"
+
+    run_esctl("--log-file", str(log_file), "-v", "-v", "-v", "config", "context", "list")
+
+    assert "Using default context" in log_file.read_text()
+    assert "secret" not in log_file.read_text()
+
+
+def test_config_schema_describes_the_config_file(run_esctl):
+    result = run_esctl("config", "schema")
+
+    assert result.code == 0, result.err
+    schema = result.json()
+    assert schema["title"] == "esctl configuration"
+    assert set(schema["required"]) == {"clusters", "contexts"}
+    assert "default-context" in schema["properties"]
+    assert schema["additionalProperties"] is False

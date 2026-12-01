@@ -1,8 +1,5 @@
-from collections import OrderedDict
 from collections.abc import Mapping
 from typing import Any
-
-import yaml
 
 
 class Color:
@@ -32,14 +29,3 @@ def flatten_dict(dictionary: Mapping[str, Any]) -> dict[str, Any]:
     items = [item for k, v in dictionary.items() for item in expand(k, v)]
 
     return dict(items)
-
-
-def setup_yaml() -> None:
-    """https://stackoverflow.com/a/8661021"""
-    yaml.add_representer(
-        OrderedDict,
-        lambda self, data: self.represent_mapping(
-            "tag:yaml.org,2002:map",
-            data.items(),
-        ),
-    )

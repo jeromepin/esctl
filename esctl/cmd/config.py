@@ -1,12 +1,14 @@
 import argparse
+import json
 from typing import Any
 
 import yaml
 from typing_extensions import override
 
 from esctl.commands import EsctlCommand, EsctlLister, ListerResult
+from esctl.config import Config
 from esctl.formatter import JSONToCliffFormatter
-from esctl.utils import Color, setup_yaml
+from esctl.utils import Color
 
 
 class ConfigClusterList(EsctlLister):
@@ -17,11 +19,8 @@ class ConfigClusterList(EsctlLister):
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
         clusters = [
-            {
-                "name": cluster_name,
-                "servers": "\n".join(cluster_definition.get("servers")),
-            }
-            for cluster_name, cluster_definition in self.esctl.config["clusters"].items()
+            {"name": name, "servers": "\n".join(cluster.servers)}
+            for name, cluster in self.esctl.config.clusters.items()
         ]
 
         return JSONToCliffFormatter(clusters).format_for_lister(
@@ -37,12 +36,8 @@ class ConfigContextList(EsctlLister):
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
         contexts = [
-            {
-                "name": context_name,
-                "user": context_definition.get("user"),
-                "cluster": context_definition.get("cluster"),
-            }
-            for context_name, context_definition in self.esctl.config["contexts"].items()
+            {"name": name, "user": context.user, "cluster": context.cluster}
+            for name, context in self.esctl.config.contexts.items()
         ]
 
         return JSONToCliffFormatter(self.transform(contexts)).format_for_lister(
@@ -56,7 +51,7 @@ class ConfigContextList(EsctlLister):
         modified_contexts = []
 
         for context in raw_contexts:
-            if context.get("name") == self.esctl.config.get("default-context"):
+            if context.get("name") == self.esctl.config.default_context:
                 for context_attribute_name, context_attribute_value in context.items():
                     context[context_attribute_name] = Color.colorize(
                         context_attribute_value,
@@ -75,8 +70,9 @@ class ConfigContextSet(EsctlCommand):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
-        self.esctl.config["default-context"] = parsed_args.context
-        self.esctl.config_file_parser.write_config_file(dict(self.esctl.config))
+        parser = self.esctl.config_file_parser
+        # Change the file as written by the user, not the loaded configuration
+        parser.write_config_file({**parser.document, "default-context": parsed_args.context})
 
     @override
     def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
@@ -84,10 +80,20 @@ class ConfigContextSet(EsctlCommand):
         parser.add_argument(
             "context",
             help=("Context to set as default"),
-            choices=self.esctl.config.get("contexts"),
+            choices=list(self.esctl.config.contexts),
         )
 
         return parser
+
+
+class ConfigSchema(EsctlCommand):
+    """Print the JSON Schema of the config file, for editors to validate and complete it."""
+
+    requires_cluster = False
+
+    @override
+    def take_action(self, parsed_args: argparse.Namespace) -> None:
+        self.print_output(json.dumps(Config.model_json_schema(by_alias=True), indent=2))
 
 
 class ConfigShow(EsctlCommand):
@@ -97,12 +103,12 @@ class ConfigShow(EsctlCommand):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
-        setup_yaml()
         self.print_output(
             yaml.safe_dump(
-                dict(self.esctl.config),
+                self.esctl.config_file_parser.document,
                 None,
                 default_flow_style=False,
+                sort_keys=False,
                 width=500,
             ),
         )
@@ -116,13 +122,8 @@ class ConfigUserList(EsctlLister):
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
         users = [
-            {
-                "name": user_name,
-                "username": user_definition.get("username"),
-                "password": user_definition.get("password"),
-            }
-            # `users` is optional
-            for user_name, user_definition in (self.esctl.config.get("users") or {}).items()
+            {"name": name, "username": user.username, "password": user.password}
+            for name, user in self.esctl.config.users.items()
         ]
 
         return JSONToCliffFormatter(users).format_for_lister(

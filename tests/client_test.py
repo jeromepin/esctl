@@ -5,12 +5,12 @@ from elastic_transport import ConnectionError as TransportConnectionError
 from elastic_transport import Urllib3HttpNode
 
 from esctl.commands import EsctlCommon
-from esctl.config import Context
+from esctl.config import Cluster, Context, Settings
 from esctl.elasticsearch import Client, ClientNotConfiguredError
 
 
 def make_context(servers=("https://localhost:9200",), settings=None):
-    return Context("test", None, {"servers": list(servers)}, settings or {})
+    return Context("test", Cluster(servers=list(servers)), None, Settings(**(settings or {})), [])
 
 
 @pytest.fixture(autouse=True)
