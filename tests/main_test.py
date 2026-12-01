@@ -1,3 +1,4 @@
+import argparse
 import importlib.metadata
 import io
 import logging
@@ -165,3 +166,23 @@ def test_interactive_prompt_shows_the_context(write_config, monkeypatch):
 
     # NAME comes from the executable name: `esctl` when installed, `pytest` here
     assert shell.prompt == f"({Esctl.NAME} local) "
+
+
+def option_strings(parser: argparse.ArgumentParser) -> set[str]:
+    # argparse has no public API listing the options of a parser
+    return {option for action in parser._actions for option in action.option_strings}  # noqa: SLF001
+
+
+def test_command_options_do_not_collide_with_global_options(write_config):
+    # The global parser reads its options anywhere on the command line: a command option with the same name never gets its value
+    app = Esctl()
+    app.run(["--config", str(write_config()), "config", "show"])
+    global_options = option_strings(app.parser)
+
+    collisions = {}
+    for entry_point in importlib.metadata.entry_points(group="esctl"):
+        command = entry_point.load()(app, None, cmd_name=entry_point.name)
+        if clashing := (option_strings(command.get_parser(entry_point.name)) - {"-h", "--help"}) & global_options:
+            collisions[entry_point.name] = sorted(clashing)
+
+    assert collisions == {}
