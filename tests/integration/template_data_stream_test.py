@@ -1,15 +1,8 @@
 import json
-import uuid
 
 import pytest
 
 ES_ONLY = "This command needs Elasticsearch: the server has no"
-
-
-@pytest.fixture
-def unique():
-    """A prefix unique to the test, for the names of what it creates."""
-    return f"esctl-c-{uuid.uuid4().hex[:8]}"
 
 
 class DataStreamTemplates:

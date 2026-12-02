@@ -13,8 +13,9 @@ install:
 	uv build
 	uv tool install --force --reinstall dist/esctl-*-py3-none-any.whl
 
+# ESCTL_TEST_COMMAND_COVERAGE: fail when a command never runs (tests/command_coverage.py)
 test:
-	uv run pytest --cov
+	ESCTL_TEST_COMMAND_COVERAGE=1 uv run pytest --cov
 
 # Start a disposable server in Docker, run the integration tests against it, then remove it.
 # $(1): the image, $(2): the options disabling its security (TLS and authentication)
@@ -30,7 +31,7 @@ define run-integration-tests
 		$(2) $(1)
 	trap 'docker stop $(TEST_CONTAINER) >/dev/null' EXIT; \
 	for _ in {1..90}; do curl -fs http://localhost:$(TEST_PORT)/_cluster/health >/dev/null && break; sleep 2; done; \
-	ESCTL_TEST_URL=http://localhost:$(TEST_PORT) uv run pytest -m integration
+	ESCTL_TEST_URL=http://localhost:$(TEST_PORT) ESCTL_TEST_COMMAND_COVERAGE=1 uv run pytest -m integration
 endef
 
 test-integration:

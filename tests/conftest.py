@@ -9,6 +9,7 @@ mapping and client-side argument validation all behave like in production.
 import copy
 import json
 import logging
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, NamedTuple
@@ -22,7 +23,7 @@ from esctl.commands import EsctlCommon
 from esctl.elasticsearch import Client
 from esctl.main import Esctl
 from esctl.settings import Settings
-from tests import api_contract
+from tests import api_contract, command_coverage
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "clusters": {"local": {"servers": ["https://localhost:9200"]}},
@@ -204,9 +205,24 @@ def run_esctl(write_config, fake_es, capsys):  # noqa: ARG001 - fake_es is only 
         except SystemExit as exit_:
             code = exit_.code if isinstance(exit_.code, int) else 1
         out, err = capsys.readouterr()
+        command_coverage.record("fake", argv, code, err)
         return Result(code, out, err)
 
     return run
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    """Fail the session when a command never ran (see tests/command_coverage.py)."""
+    if os.environ.get(command_coverage.VARIABLE, "") == "" or session.exitstatus != pytest.ExitCode.OK:
+        return
+    missing = command_coverage.missing()
+    if missing:
+        reporter = session.config.pluginmanager.getplugin("terminalreporter")
+        assert reporter is not None
+        for kind, commands in missing.items():
+            where = "against the fake server" if kind == "fake" else "against the server"
+            reporter.write_line(f"Commands never run {where}: {', '.join(commands)}", red=True)
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
 
 
 @pytest.fixture(autouse=True)
