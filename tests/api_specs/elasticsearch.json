@@ -1,0 +1,8423 @@
+{
+ "source": "v8.json",
+ "sha256": "5a4a945766adc8da2ab1a85cefa6959ce60e91aa0e2967d14962ae45e0dcb4b5",
+ "version": "",
+ "operations": [
+  {
+   "method": "GET",
+   "path": "/",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "HEAD",
+   "path": "/",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_alias",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_alias/{name}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "HEAD",
+   "path": "/_alias/{name}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_aliases",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_analyze",
+   "query": [
+    "index"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_analyze",
+   "query": [
+    "index"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_application/analytics",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_application/analytics/{collection_name}/event/{event_type}",
+   "query": [
+    "debug"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_application/analytics/{name}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_application/analytics/{name}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_application/analytics/{name}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_application/search_application",
+   "query": [
+    "from",
+    "q",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_application/search_application/{name}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_application/search_application/{name}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_application/search_application/{name}",
+   "query": [
+    "create"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_application/search_application/{name}/_render_query",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_application/search_application/{name}/_search",
+   "query": [
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_application/search_application/{name}/_search",
+   "query": [
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_async_search",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "analyze_wildcard",
+    "analyzer",
+    "batched_reduce_size",
+    "ccs_minimize_roundtrips",
+    "default_operator",
+    "df",
+    "docvalue_fields",
+    "expand_wildcards",
+    "explain",
+    "from",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "keep_alive",
+    "keep_on_completion",
+    "lenient",
+    "max_concurrent_shard_requests",
+    "preference",
+    "q",
+    "request_cache",
+    "rest_total_hits_as_int",
+    "routing",
+    "search_type",
+    "seq_no_primary_term",
+    "size",
+    "sort",
+    "stats",
+    "stored_fields",
+    "suggest_field",
+    "suggest_mode",
+    "suggest_size",
+    "suggest_text",
+    "terminate_after",
+    "timeout",
+    "track_scores",
+    "track_total_hits",
+    "typed_keys",
+    "version",
+    "wait_for_completion_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_async_search/status/{id}",
+   "query": [
+    "keep_alive"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_async_search/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_async_search/{id}",
+   "query": [
+    "keep_alive",
+    "typed_keys",
+    "wait_for_completion_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_autoscaling/capacity",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_autoscaling/policy/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_autoscaling/policy/{name}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_autoscaling/policy/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_bulk",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "include_source_on_error",
+    "list_executed_pipelines",
+    "pipeline",
+    "refresh",
+    "require_alias",
+    "require_data_stream",
+    "routing",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_bulk",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "include_source_on_error",
+    "list_executed_pipelines",
+    "pipeline",
+    "refresh",
+    "require_alias",
+    "require_data_stream",
+    "routing",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_cache/clear",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "fielddata",
+    "fields",
+    "ignore_unavailable",
+    "index",
+    "query",
+    "request"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/aliases",
+   "query": [
+    "bytes",
+    "expand_wildcards",
+    "format",
+    "h",
+    "help",
+    "local",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/aliases/{name}",
+   "query": [
+    "bytes",
+    "expand_wildcards",
+    "format",
+    "h",
+    "help",
+    "local",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/allocation",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/allocation/{node_id}",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/component_templates",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/component_templates/{name}",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/count",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/count/{index}",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/fielddata",
+   "query": [
+    "bytes",
+    "fields",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/fielddata/{fields}",
+   "query": [
+    "bytes",
+    "fields",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/health",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "ts",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/indices",
+   "query": [
+    "bytes",
+    "expand_wildcards",
+    "format",
+    "h",
+    "health",
+    "help",
+    "include_unloaded_segments",
+    "master_timeout",
+    "pri",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/indices/{index}",
+   "query": [
+    "bytes",
+    "expand_wildcards",
+    "format",
+    "h",
+    "health",
+    "help",
+    "include_unloaded_segments",
+    "master_timeout",
+    "pri",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/master",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/ml/anomaly_detectors",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/ml/anomaly_detectors/{job_id}",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/ml/data_frame/analytics",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/ml/data_frame/analytics/{id}",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/ml/datafeeds",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/ml/datafeeds/{datafeed_id}",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/ml/trained_models",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "from",
+    "h",
+    "help",
+    "s",
+    "size",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/ml/trained_models/{model_id}",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "from",
+    "h",
+    "help",
+    "s",
+    "size",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/nodeattrs",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/nodes",
+   "query": [
+    "bytes",
+    "format",
+    "full_id",
+    "h",
+    "help",
+    "include_unloaded_segments",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/pending_tasks",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/plugins",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "include_bootstrap",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/recovery",
+   "query": [
+    "active_only",
+    "bytes",
+    "detailed",
+    "format",
+    "h",
+    "help",
+    "index",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/recovery/{index}",
+   "query": [
+    "active_only",
+    "bytes",
+    "detailed",
+    "format",
+    "h",
+    "help",
+    "index",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/repositories",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/segments",
+   "query": [
+    "allow_closed",
+    "allow_no_indices",
+    "bytes",
+    "expand_wildcards",
+    "format",
+    "h",
+    "help",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/segments/{index}",
+   "query": [
+    "allow_closed",
+    "allow_no_indices",
+    "bytes",
+    "expand_wildcards",
+    "format",
+    "h",
+    "help",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/shards",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/shards/{index}",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/snapshots",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "ignore_unavailable",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/snapshots/{repository}",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "ignore_unavailable",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/tasks",
+   "query": [
+    "actions",
+    "bytes",
+    "detailed",
+    "format",
+    "h",
+    "help",
+    "nodes",
+    "parent_task_id",
+    "s",
+    "time",
+    "timeout",
+    "v",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/templates",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/templates/{name}",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/thread_pool",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/thread_pool/{thread_pool_patterns}",
+   "query": [
+    "bytes",
+    "format",
+    "h",
+    "help",
+    "local",
+    "master_timeout",
+    "s",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/transforms",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "from",
+    "h",
+    "help",
+    "s",
+    "size",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cat/transforms/{transform_id}",
+   "query": [
+    "allow_no_match",
+    "bytes",
+    "format",
+    "from",
+    "h",
+    "help",
+    "s",
+    "size",
+    "time",
+    "v"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ccr/auto_follow",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ccr/auto_follow/{name}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ccr/auto_follow/{name}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ccr/auto_follow/{name}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ccr/auto_follow/{name}/pause",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ccr/auto_follow/{name}/resume",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ccr/stats",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/allocation/explain",
+   "query": [
+    "include_disk_info",
+    "include_yes_decisions",
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_cluster/allocation/explain",
+   "query": [
+    "include_disk_info",
+    "include_yes_decisions",
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/health",
+   "query": [
+    "expand_wildcards",
+    "level",
+    "local",
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards",
+    "wait_for_events",
+    "wait_for_no_initializing_shards",
+    "wait_for_no_relocating_shards",
+    "wait_for_nodes",
+    "wait_for_status"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/health/{index}",
+   "query": [
+    "expand_wildcards",
+    "level",
+    "local",
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards",
+    "wait_for_events",
+    "wait_for_no_initializing_shards",
+    "wait_for_no_relocating_shards",
+    "wait_for_nodes",
+    "wait_for_status"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/pending_tasks",
+   "query": [
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_cluster/reroute",
+   "query": [
+    "dry_run",
+    "explain",
+    "master_timeout",
+    "metric",
+    "retry_failed",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/settings",
+   "query": [
+    "flat_settings",
+    "include_defaults",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_cluster/settings",
+   "query": [
+    "flat_settings",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/state",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "local",
+    "master_timeout",
+    "wait_for_metadata_version",
+    "wait_for_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/state/{metric}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "local",
+    "master_timeout",
+    "wait_for_metadata_version",
+    "wait_for_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/state/{metric}/{index}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "local",
+    "master_timeout",
+    "wait_for_metadata_version",
+    "wait_for_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/stats",
+   "query": [
+    "include_remotes",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_cluster/stats/nodes/{node_id}",
+   "query": [
+    "include_remotes",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_cluster/voting_config_exclusions",
+   "query": [
+    "master_timeout",
+    "wait_for_removal"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_cluster/voting_config_exclusions",
+   "query": [
+    "master_timeout",
+    "node_ids",
+    "node_names",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_component_template",
+   "query": [
+    "flat_settings",
+    "include_defaults",
+    "local",
+    "master_timeout",
+    "settings_filter"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_component_template/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_component_template/{name}",
+   "query": [
+    "flat_settings",
+    "include_defaults",
+    "local",
+    "master_timeout",
+    "settings_filter"
+   ],
+   "body": false
+  },
+  {
+   "method": "HEAD",
+   "path": "/_component_template/{name}",
+   "query": [
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_component_template/{name}",
+   "query": [
+    "cause",
+    "create",
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_component_template/{name}",
+   "query": [
+    "cause",
+    "create",
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_connector",
+   "query": [
+    "connector_name",
+    "from",
+    "index_name",
+    "query",
+    "service_type",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_connector",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_connector/_sync_job",
+   "query": [
+    "connector_id",
+    "from",
+    "job_type",
+    "size",
+    "status"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_connector/_sync_job",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_connector/_sync_job/{connector_sync_job_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_connector/_sync_job/{connector_sync_job_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/_sync_job/{connector_sync_job_id}/_cancel",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/_sync_job/{connector_sync_job_id}/_check_in",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/_sync_job/{connector_sync_job_id}/_claim",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/_sync_job/{connector_sync_job_id}/_error",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/_sync_job/{connector_sync_job_id}/_stats",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_connector/{connector_id}",
+   "query": [
+    "delete_sync_jobs"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_connector/{connector_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_api_key_id",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_check_in",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_configuration",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_error",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_features",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_filtering",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_filtering/_activate",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_filtering/_validation",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_index_name",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_name",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_native",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_pipeline",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_scheduling",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_service_type",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_connector/{connector_id}/_status",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_count",
+   "query": [
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "lenient",
+    "min_score",
+    "preference",
+    "q",
+    "routing",
+    "terminate_after"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_count",
+   "query": [
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "lenient",
+    "min_score",
+    "preference",
+    "q",
+    "routing",
+    "terminate_after"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_create_from/{source}/{dest}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_create_from/{source}/{dest}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_dangling",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_dangling/{index_uuid}",
+   "query": [
+    "accept_data_loss",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_dangling/{index_uuid}",
+   "query": [
+    "accept_data_loss",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_data_stream",
+   "query": [
+    "expand_wildcards",
+    "include_defaults",
+    "master_timeout",
+    "verbose"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_data_stream/_migrate/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_data_stream/_modify",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_data_stream/_promote/{name}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_data_stream/_stats",
+   "query": [
+    "expand_wildcards"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_data_stream/{name}",
+   "query": [
+    "expand_wildcards",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_data_stream/{name}",
+   "query": [
+    "expand_wildcards",
+    "include_defaults",
+    "master_timeout",
+    "verbose"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_data_stream/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_data_stream/{name}/_lifecycle",
+   "query": [
+    "expand_wildcards",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_data_stream/{name}/_lifecycle",
+   "query": [
+    "expand_wildcards",
+    "include_defaults",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_data_stream/{name}/_lifecycle",
+   "query": [
+    "expand_wildcards",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_data_stream/{name}/_options",
+   "query": [
+    "expand_wildcards",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_data_stream/{name}/_options",
+   "query": [
+    "expand_wildcards",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_data_stream/{name}/_options",
+   "query": [
+    "expand_wildcards",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_data_stream/{name}/_settings",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_data_stream/{name}/_settings",
+   "query": [
+    "dry_run",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_data_stream/{name}/_stats",
+   "query": [
+    "expand_wildcards"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_delete_by_query/{task_id}/_rethrottle",
+   "query": [
+    "requests_per_second"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_enrich/_stats",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_enrich/policy",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_enrich/policy/{name}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_enrich/policy/{name}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_enrich/policy/{name}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_enrich/policy/{name}/_execute",
+   "query": [
+    "master_timeout",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_eql/search/status/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_eql/search/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_eql/search/{id}",
+   "query": [
+    "keep_alive",
+    "wait_for_completion_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_features",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_features/_reset",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_field_caps",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "fields",
+    "filters",
+    "ignore_unavailable",
+    "include_empty_fields",
+    "include_unmapped",
+    "types"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_field_caps",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "fields",
+    "filters",
+    "ignore_unavailable",
+    "include_empty_fields",
+    "include_unmapped",
+    "types"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_fleet/_fleet_msearch",
+   "query": [
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "max_concurrent_searches",
+    "max_concurrent_shard_requests",
+    "pre_filter_shard_size",
+    "rest_total_hits_as_int",
+    "search_type",
+    "typed_keys",
+    "wait_for_checkpoints"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_fleet/_fleet_msearch",
+   "query": [
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "max_concurrent_searches",
+    "max_concurrent_shard_requests",
+    "pre_filter_shard_size",
+    "rest_total_hits_as_int",
+    "search_type",
+    "typed_keys",
+    "wait_for_checkpoints"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_flush",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "force",
+    "ignore_unavailable",
+    "wait_if_ongoing"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_flush",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "force",
+    "ignore_unavailable",
+    "wait_if_ongoing"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_forcemerge",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flush",
+    "ignore_unavailable",
+    "max_num_segments",
+    "only_expunge_deletes",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_health_report",
+   "query": [
+    "size",
+    "timeout",
+    "verbose"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_health_report/{feature}",
+   "query": [
+    "size",
+    "timeout",
+    "verbose"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ilm/migrate_to_data_tiers",
+   "query": [
+    "dry_run"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ilm/move/{index}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ilm/policy",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ilm/policy/{policy}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ilm/policy/{policy}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ilm/policy/{policy}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ilm/start",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ilm/status",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ilm/stop",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_index_template",
+   "query": [
+    "flat_settings",
+    "include_defaults",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_index_template/_simulate",
+   "query": [
+    "cause",
+    "create",
+    "include_defaults",
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_index_template/_simulate/{name}",
+   "query": [
+    "cause",
+    "create",
+    "include_defaults",
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_index_template/_simulate_index/{name}",
+   "query": [
+    "cause",
+    "create",
+    "include_defaults",
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_index_template/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_index_template/{name}",
+   "query": [
+    "flat_settings",
+    "include_defaults",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "HEAD",
+   "path": "/_index_template/{name}",
+   "query": [
+    "flat_settings",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_index_template/{name}",
+   "query": [
+    "cause",
+    "create",
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_index_template/{name}",
+   "query": [
+    "cause",
+    "create",
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_inference",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_inference/chat_completion/{inference_id}/_stream",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_inference/completion/{inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_inference/completion/{inference_id}/_stream",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_inference/rerank/{inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_inference/sparse_embedding/{inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_inference/text_embedding/{inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_inference/{inference_id}",
+   "query": [
+    "dry_run",
+    "force"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_inference/{inference_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_inference/{inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{inference_id}/_update",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_inference/{task_type}/_all",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{alibabacloud_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{amazonbedrock_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{amazonsagemaker_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{anthropic_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{azureaistudio_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{azureopenai_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{cohere_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{custom_inference_id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{deepseek_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{elasticsearch_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{elser_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{googleaistudio_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{googlevertexai_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{huggingface_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_inference/{task_type}/{inference_id}",
+   "query": [
+    "dry_run",
+    "force"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_inference/{task_type}/{inference_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_inference/{task_type}/{inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{inference_id}/_update",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{jinaai_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{mistral_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{openai_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{voyageai_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_inference/{task_type}/{watsonx_inference_id}",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_info/{target}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/_simulate",
+   "query": [
+    "pipeline"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ingest/_simulate",
+   "query": [
+    "pipeline"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/geoip/database",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ingest/geoip/database/{id}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/geoip/database/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ingest/geoip/database/{id}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/geoip/stats",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/ip_location/database",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ingest/ip_location/database/{id}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/ip_location/database/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ingest/ip_location/database/{id}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/pipeline",
+   "query": [
+    "master_timeout",
+    "summary"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/pipeline/_simulate",
+   "query": [
+    "verbose"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ingest/pipeline/_simulate",
+   "query": [
+    "verbose"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ingest/pipeline/{id}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/pipeline/{id}",
+   "query": [
+    "master_timeout",
+    "summary"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ingest/pipeline/{id}",
+   "query": [
+    "if_version",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/pipeline/{id}/_simulate",
+   "query": [
+    "verbose"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ingest/pipeline/{id}/_simulate",
+   "query": [
+    "verbose"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/processor/grok",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ingest/{index}/_simulate",
+   "query": [
+    "pipeline"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ingest/{index}/_simulate",
+   "query": [
+    "pipeline"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_license",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_license",
+   "query": [
+    "accept_enterprise",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_license",
+   "query": [
+    "acknowledge",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_license",
+   "query": [
+    "acknowledge",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_license/basic_status",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_license/start_basic",
+   "query": [
+    "acknowledge",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_license/start_trial",
+   "query": [
+    "acknowledge",
+    "master_timeout",
+    "type"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_license/trial_status",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_lifecycle/stats",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_logstash/pipeline",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_logstash/pipeline/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_logstash/pipeline/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_logstash/pipeline/{id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_mapping",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_mapping/field/{fields}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "include_defaults",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_mget",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "preference",
+    "realtime",
+    "refresh",
+    "routing",
+    "stored_fields"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_mget",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "preference",
+    "realtime",
+    "refresh",
+    "routing",
+    "stored_fields"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_migration/deprecations",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_migration/reindex",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_migration/reindex/{index}/_cancel",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_migration/reindex/{index}/_status",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_migration/system_features",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_migration/system_features",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/_delete_expired_data",
+   "query": [
+    "requests_per_second",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/_delete_expired_data/{job_id}",
+   "query": [
+    "requests_per_second",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors",
+   "query": [
+    "allow_no_match",
+    "exclude_generated"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/_estimate_model_memory",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/_stats",
+   "query": [
+    "allow_no_match"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/anomaly_detectors/{job_id}",
+   "query": [
+    "delete_user_annotations",
+    "force",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}",
+   "query": [
+    "allow_no_match",
+    "exclude_generated"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/anomaly_detectors/{job_id}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/_close",
+   "query": [
+    "allow_no_match",
+    "force",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/_data",
+   "query": [
+    "reset_end",
+    "reset_start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/_flush",
+   "query": [
+    "advance_time",
+    "calc_interim",
+    "end",
+    "skip_time",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/anomaly_detectors/{job_id}/_forecast",
+   "query": [
+    "allow_no_forecasts",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/_forecast",
+   "query": [
+    "duration",
+    "expires_in",
+    "max_model_memory"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/anomaly_detectors/{job_id}/_forecast/{forecast_id}",
+   "query": [
+    "allow_no_forecasts",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/_open",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/_reset",
+   "query": [
+    "delete_user_annotations",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/_stats",
+   "query": [
+    "allow_no_match"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/_update",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/model_snapshots",
+   "query": [
+    "desc",
+    "end",
+    "from",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/model_snapshots",
+   "query": [
+    "desc",
+    "end",
+    "from",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/anomaly_detectors/{job_id}/model_snapshots/{snapshot_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/model_snapshots/{snapshot_id}",
+   "query": [
+    "desc",
+    "end",
+    "from",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/model_snapshots/{snapshot_id}",
+   "query": [
+    "desc",
+    "end",
+    "from",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/model_snapshots/{snapshot_id}/_revert",
+   "query": [
+    "delete_intervening_results"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/model_snapshots/{snapshot_id}/_update",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/model_snapshots/{snapshot_id}/_upgrade",
+   "query": [
+    "timeout",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/model_snapshots/{snapshot_id}/_upgrade/_stats",
+   "query": [
+    "allow_no_match"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/buckets",
+   "query": [
+    "anomaly_score",
+    "desc",
+    "end",
+    "exclude_interim",
+    "expand",
+    "from",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/buckets",
+   "query": [
+    "anomaly_score",
+    "desc",
+    "end",
+    "exclude_interim",
+    "expand",
+    "from",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/buckets/{timestamp}",
+   "query": [
+    "anomaly_score",
+    "desc",
+    "end",
+    "exclude_interim",
+    "expand",
+    "from",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/buckets/{timestamp}",
+   "query": [
+    "anomaly_score",
+    "desc",
+    "end",
+    "exclude_interim",
+    "expand",
+    "from",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/categories",
+   "query": [
+    "from",
+    "partition_field_value",
+    "size"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/categories",
+   "query": [
+    "from",
+    "partition_field_value",
+    "size"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/categories/{category_id}",
+   "query": [
+    "from",
+    "partition_field_value",
+    "size"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/categories/{category_id}",
+   "query": [
+    "from",
+    "partition_field_value",
+    "size"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/influencers",
+   "query": [
+    "desc",
+    "end",
+    "exclude_interim",
+    "from",
+    "influencer_score",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/influencers",
+   "query": [
+    "desc",
+    "end",
+    "exclude_interim",
+    "from",
+    "influencer_score",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/overall_buckets",
+   "query": [
+    "allow_no_match",
+    "bucket_span",
+    "end",
+    "exclude_interim",
+    "overall_score",
+    "start",
+    "top_n"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/overall_buckets",
+   "query": [
+    "allow_no_match",
+    "bucket_span",
+    "end",
+    "exclude_interim",
+    "overall_score",
+    "start",
+    "top_n"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/records",
+   "query": [
+    "desc",
+    "end",
+    "exclude_interim",
+    "from",
+    "record_score",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/anomaly_detectors/{job_id}/results/records",
+   "query": [
+    "desc",
+    "end",
+    "exclude_interim",
+    "from",
+    "record_score",
+    "size",
+    "sort",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/calendars",
+   "query": [
+    "from",
+    "size"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/calendars",
+   "query": [
+    "from",
+    "size"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/calendars/{calendar_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/calendars/{calendar_id}",
+   "query": [
+    "from",
+    "size"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/calendars/{calendar_id}",
+   "query": [
+    "from",
+    "size"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/calendars/{calendar_id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/calendars/{calendar_id}/events",
+   "query": [
+    "end",
+    "from",
+    "job_id",
+    "size",
+    "start"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/calendars/{calendar_id}/events",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/calendars/{calendar_id}/events/{event_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/calendars/{calendar_id}/jobs/{job_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/calendars/{calendar_id}/jobs/{job_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/data_frame/_evaluate",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/data_frame/analytics",
+   "query": [
+    "allow_no_match",
+    "exclude_generated",
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/data_frame/analytics/_explain",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/data_frame/analytics/_explain",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/data_frame/analytics/_preview",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/data_frame/analytics/_preview",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/data_frame/analytics/_stats",
+   "query": [
+    "allow_no_match",
+    "from",
+    "size",
+    "verbose"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/data_frame/analytics/{id}",
+   "query": [
+    "force",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/data_frame/analytics/{id}",
+   "query": [
+    "allow_no_match",
+    "exclude_generated",
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/data_frame/analytics/{id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/data_frame/analytics/{id}/_explain",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/data_frame/analytics/{id}/_explain",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/data_frame/analytics/{id}/_preview",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/data_frame/analytics/{id}/_preview",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/data_frame/analytics/{id}/_start",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/data_frame/analytics/{id}/_stats",
+   "query": [
+    "allow_no_match",
+    "from",
+    "size",
+    "verbose"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/data_frame/analytics/{id}/_stop",
+   "query": [
+    "allow_no_match",
+    "force",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/data_frame/analytics/{id}/_update",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/datafeeds",
+   "query": [
+    "allow_no_match",
+    "exclude_generated"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/datafeeds/_preview",
+   "query": [
+    "end",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/datafeeds/_preview",
+   "query": [
+    "end",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/datafeeds/_stats",
+   "query": [
+    "allow_no_match"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/datafeeds/{datafeed_id}",
+   "query": [
+    "force"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/datafeeds/{datafeed_id}",
+   "query": [
+    "allow_no_match",
+    "exclude_generated"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/datafeeds/{datafeed_id}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/datafeeds/{datafeed_id}/_preview",
+   "query": [
+    "end",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/datafeeds/{datafeed_id}/_preview",
+   "query": [
+    "end",
+    "start"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/datafeeds/{datafeed_id}/_start",
+   "query": [
+    "end",
+    "start",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/datafeeds/{datafeed_id}/_stats",
+   "query": [
+    "allow_no_match"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/datafeeds/{datafeed_id}/_stop",
+   "query": [
+    "allow_no_match",
+    "force",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/datafeeds/{datafeed_id}/_update",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/filters",
+   "query": [
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/filters/{filter_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/filters/{filter_id}",
+   "query": [
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/filters/{filter_id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/filters/{filter_id}/_update",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/info",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/memory/_stats",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/memory/{node_id}/_stats",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/set_upgrade_mode",
+   "query": [
+    "enabled",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/trained_models",
+   "query": [
+    "allow_no_match",
+    "decompress_definition",
+    "exclude_generated",
+    "from",
+    "include",
+    "include_model_definition",
+    "size",
+    "tags"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/trained_models/_stats",
+   "query": [
+    "allow_no_match",
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/trained_models/{model_id}",
+   "query": [
+    "force",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/trained_models/{model_id}",
+   "query": [
+    "allow_no_match",
+    "decompress_definition",
+    "exclude_generated",
+    "from",
+    "include",
+    "include_model_definition",
+    "size",
+    "tags"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/trained_models/{model_id}",
+   "query": [
+    "defer_definition_decompression",
+    "wait_for_completion"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/trained_models/{model_id}/_infer",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ml/trained_models/{model_id}/_stats",
+   "query": [
+    "allow_no_match",
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/trained_models/{model_id}/definition/{part}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/trained_models/{model_id}/deployment/_infer",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/trained_models/{model_id}/deployment/_start",
+   "query": [
+    "cache_size",
+    "deployment_id",
+    "number_of_allocations",
+    "priority",
+    "queue_capacity",
+    "threads_per_allocation",
+    "timeout",
+    "wait_for"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/trained_models/{model_id}/deployment/_stop",
+   "query": [
+    "allow_no_match",
+    "force"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/trained_models/{model_id}/deployment/_update",
+   "query": [
+    "number_of_allocations"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_ml/trained_models/{model_id}/deployment/cache/_clear",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_ml/trained_models/{model_id}/model_aliases/{model_alias}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/trained_models/{model_id}/model_aliases/{model_alias}",
+   "query": [
+    "reassign"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_ml/trained_models/{model_id}/vocabulary",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_msearch",
+   "query": [
+    "allow_no_indices",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "include_named_queries_score",
+    "index",
+    "max_concurrent_searches",
+    "max_concurrent_shard_requests",
+    "pre_filter_shard_size",
+    "rest_total_hits_as_int",
+    "routing",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_msearch",
+   "query": [
+    "allow_no_indices",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "include_named_queries_score",
+    "index",
+    "max_concurrent_searches",
+    "max_concurrent_shard_requests",
+    "pre_filter_shard_size",
+    "rest_total_hits_as_int",
+    "routing",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_msearch/template",
+   "query": [
+    "ccs_minimize_roundtrips",
+    "max_concurrent_searches",
+    "rest_total_hits_as_int",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_msearch/template",
+   "query": [
+    "ccs_minimize_roundtrips",
+    "max_concurrent_searches",
+    "rest_total_hits_as_int",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_mtermvectors",
+   "query": [
+    "field_statistics",
+    "fields",
+    "ids",
+    "offsets",
+    "payloads",
+    "positions",
+    "preference",
+    "realtime",
+    "routing",
+    "term_statistics",
+    "version",
+    "version_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_mtermvectors",
+   "query": [
+    "field_statistics",
+    "fields",
+    "ids",
+    "offsets",
+    "payloads",
+    "positions",
+    "preference",
+    "realtime",
+    "routing",
+    "term_statistics",
+    "version",
+    "version_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes",
+   "query": [
+    "flat_settings",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/hot_threads",
+   "query": [
+    "ignore_idle_threads",
+    "interval",
+    "snapshots",
+    "sort",
+    "threads",
+    "timeout",
+    "type"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_nodes/reload_secure_settings",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/shutdown",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/stats",
+   "query": [
+    "completion_fields",
+    "fielddata_fields",
+    "fields",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level",
+    "timeout",
+    "types"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/stats/{metric}",
+   "query": [
+    "completion_fields",
+    "fielddata_fields",
+    "fields",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level",
+    "timeout",
+    "types"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/stats/{metric}/{index_metric}",
+   "query": [
+    "completion_fields",
+    "fielddata_fields",
+    "fields",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level",
+    "timeout",
+    "types"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/usage",
+   "query": [
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/usage/{metric}",
+   "query": [
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{metric}",
+   "query": [
+    "flat_settings",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}",
+   "query": [
+    "flat_settings",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}/_repositories_metering",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_nodes/{node_id}/_repositories_metering/{max_archive_version}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}/hot_threads",
+   "query": [
+    "ignore_idle_threads",
+    "interval",
+    "snapshots",
+    "sort",
+    "threads",
+    "timeout",
+    "type"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_nodes/{node_id}/reload_secure_settings",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_nodes/{node_id}/shutdown",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}/shutdown",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_nodes/{node_id}/shutdown",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}/stats",
+   "query": [
+    "completion_fields",
+    "fielddata_fields",
+    "fields",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level",
+    "timeout",
+    "types"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}/stats/{metric}",
+   "query": [
+    "completion_fields",
+    "fielddata_fields",
+    "fields",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level",
+    "timeout",
+    "types"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}/stats/{metric}/{index_metric}",
+   "query": [
+    "completion_fields",
+    "fielddata_fields",
+    "fields",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level",
+    "timeout",
+    "types"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}/usage",
+   "query": [
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}/usage/{metric}",
+   "query": [
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_nodes/{node_id}/{metric}",
+   "query": [
+    "flat_settings",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_pit",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_query",
+   "query": [
+    "allow_partial_results",
+    "delimiter",
+    "drop_null_columns",
+    "format"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_query/async",
+   "query": [
+    "allow_partial_results",
+    "delimiter",
+    "drop_null_columns",
+    "format"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_query/async/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_query/async/{id}",
+   "query": [
+    "drop_null_columns",
+    "format",
+    "keep_alive",
+    "wait_for_completion_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_query/async/{id}/stop",
+   "query": [
+    "drop_null_columns"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_query_rules",
+   "query": [
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_query_rules/{ruleset_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_query_rules/{ruleset_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_query_rules/{ruleset_id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_query_rules/{ruleset_id}/_rule/{rule_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_query_rules/{ruleset_id}/_rule/{rule_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_query_rules/{ruleset_id}/_rule/{rule_id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_query_rules/{ruleset_id}/_test",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_rank_eval",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "search_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_rank_eval",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "search_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_recovery",
+   "query": [
+    "active_only",
+    "allow_no_indices",
+    "detailed",
+    "expand_wildcards",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_refresh",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_refresh",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_reindex",
+   "query": [
+    "max_docs",
+    "refresh",
+    "requests_per_second",
+    "require_alias",
+    "scroll",
+    "slices",
+    "timeout",
+    "wait_for_active_shards",
+    "wait_for_completion"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_reindex/{task_id}/_rethrottle",
+   "query": [
+    "requests_per_second"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_remote/info",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_render/template",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_render/template",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_render/template/{id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_render/template/{id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_resolve/cluster",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_resolve/cluster/{name}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_resolve/index/{name}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_rollup/data",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_rollup/data/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_rollup/job",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_rollup/job/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_rollup/job/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_rollup/job/{id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_rollup/job/{id}/_start",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_rollup/job/{id}/_stop",
+   "query": [
+    "timeout",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_script_context",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_script_language",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_scripts/painless/_execute",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_scripts/painless/_execute",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_scripts/{id}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_scripts/{id}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_scripts/{id}",
+   "query": [
+    "context",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_scripts/{id}",
+   "query": [
+    "context",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_scripts/{id}/{context}",
+   "query": [
+    "context",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_scripts/{id}/{context}",
+   "query": [
+    "context",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_search",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "analyze_wildcard",
+    "analyzer",
+    "batched_reduce_size",
+    "ccs_minimize_roundtrips",
+    "default_operator",
+    "df",
+    "docvalue_fields",
+    "expand_wildcards",
+    "explain",
+    "from",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "include_named_queries_score",
+    "lenient",
+    "max_concurrent_shard_requests",
+    "min_compatible_shard_node",
+    "pre_filter_shard_size",
+    "preference",
+    "q",
+    "request_cache",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "seq_no_primary_term",
+    "size",
+    "sort",
+    "stats",
+    "stored_fields",
+    "suggest_field",
+    "suggest_mode",
+    "suggest_size",
+    "suggest_text",
+    "terminate_after",
+    "timeout",
+    "track_scores",
+    "track_total_hits",
+    "typed_keys",
+    "version"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_search",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "analyze_wildcard",
+    "analyzer",
+    "batched_reduce_size",
+    "ccs_minimize_roundtrips",
+    "default_operator",
+    "df",
+    "docvalue_fields",
+    "expand_wildcards",
+    "explain",
+    "from",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "include_named_queries_score",
+    "lenient",
+    "max_concurrent_shard_requests",
+    "min_compatible_shard_node",
+    "pre_filter_shard_size",
+    "preference",
+    "q",
+    "request_cache",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "seq_no_primary_term",
+    "size",
+    "sort",
+    "stats",
+    "stored_fields",
+    "suggest_field",
+    "suggest_mode",
+    "suggest_size",
+    "suggest_text",
+    "terminate_after",
+    "timeout",
+    "track_scores",
+    "track_total_hits",
+    "typed_keys",
+    "version"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_search/scroll",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_search/scroll",
+   "query": [
+    "rest_total_hits_as_int",
+    "scroll",
+    "scroll_id"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_search/scroll",
+   "query": [
+    "rest_total_hits_as_int",
+    "scroll",
+    "scroll_id"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_search/scroll/{scroll_id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_search/scroll/{scroll_id}",
+   "query": [
+    "rest_total_hits_as_int",
+    "scroll",
+    "scroll_id"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_search/scroll/{scroll_id}",
+   "query": [
+    "rest_total_hits_as_int",
+    "scroll",
+    "scroll_id"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_search/template",
+   "query": [
+    "allow_no_indices",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "explain",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "preference",
+    "profile",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_search/template",
+   "query": [
+    "allow_no_indices",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "explain",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "preference",
+    "profile",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_search_shards",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local",
+    "master_timeout",
+    "preference",
+    "routing"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_search_shards",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local",
+    "master_timeout",
+    "preference",
+    "routing"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_searchable_snapshots/cache/clear",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_searchable_snapshots/cache/stats",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_searchable_snapshots/stats",
+   "query": [
+    "level"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_searchable_snapshots/{node_id}/cache/stats",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/_authenticate",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/_query/api_key",
+   "query": [
+    "typed_keys",
+    "with_limited_by",
+    "with_profile_uid"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/_query/api_key",
+   "query": [
+    "typed_keys",
+    "with_limited_by",
+    "with_profile_uid"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/_query/role",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/_query/role",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/_query/user",
+   "query": [
+    "with_profile_uid"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/_query/user",
+   "query": [
+    "with_profile_uid"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_security/api_key",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/api_key",
+   "query": [
+    "active_only",
+    "id",
+    "name",
+    "owner",
+    "realm_name",
+    "username",
+    "with_limited_by",
+    "with_profile_uid"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/api_key",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/api_key",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/api_key/_bulk_update",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/api_key/grant",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/api_key/{ids}/_clear_cache",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/api_key/{id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/cross_cluster/api_key",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/cross_cluster/api_key/{id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/delegate_pki",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/enroll/kibana",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/enroll/node",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_security/oauth2/token",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/oauth2/token",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/oidc/authenticate",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/oidc/logout",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/oidc/prepare",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/privilege",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/privilege",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/privilege",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/privilege/_builtin",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/privilege/{application}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/privilege/{application}/_clear_cache",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_security/privilege/{application}/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/privilege/{application}/{name}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/profile/_activate",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/profile/_has_privileges",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/profile/_has_privileges",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/profile/_suggest",
+   "query": [
+    "data"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/profile/_suggest",
+   "query": [
+    "data"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/profile/{uid}",
+   "query": [
+    "data"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/profile/{uid}/_data",
+   "query": [
+    "if_primary_term",
+    "if_seq_no",
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/profile/{uid}/_data",
+   "query": [
+    "if_primary_term",
+    "if_seq_no",
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/profile/{uid}/_disable",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/profile/{uid}/_disable",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/profile/{uid}/_enable",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/profile/{uid}/_enable",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/realm/{realms}/_clear_cache",
+   "query": [
+    "usernames"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_security/role",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/role",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/role",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_security/role/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/role/{name}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/role/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/role/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/role/{name}/_clear_cache",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/role_mapping",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_security/role_mapping/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/role_mapping/{name}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/role_mapping/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/role_mapping/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/saml/authenticate",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/saml/complete_logout",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/saml/invalidate",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/saml/logout",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/saml/metadata/{realm_name}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/saml/prepare",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/service",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/service/{namespace}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/service/{namespace}/{service}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/service/{namespace}/{service}/credential",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/service/{namespace}/{service}/credential/token",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_security/service/{namespace}/{service}/credential/token/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/service/{namespace}/{service}/credential/token/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/service/{namespace}/{service}/credential/token/{name}",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/service/{namespace}/{service}/credential/token/{name}/_clear_cache",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/settings",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/settings",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/user",
+   "query": [
+    "with_profile_uid"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/user/_has_privileges",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/user/_has_privileges",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/user/_password",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/user/_password",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/user/_privileges",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_security/user/{username}",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_security/user/{username}",
+   "query": [
+    "with_profile_uid"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/user/{username}",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/user/{username}",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/user/{username}/_disable",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/user/{username}/_disable",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/user/{username}/_enable",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/user/{username}/_enable",
+   "query": [
+    "refresh"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_security/user/{username}/_password",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_security/user/{username}/_password",
+   "query": [
+    "refresh"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_security/user/{user}/_has_privileges",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_security/user/{user}/_has_privileges",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_segments",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "verbose"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_settings",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "include_defaults",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_settings",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "master_timeout",
+    "preserve_existing",
+    "reopen",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_settings/{name}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "include_defaults",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_shard_stores",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "status"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_slm/_execute_retention",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_slm/policy",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_slm/policy/{policy_id}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_slm/policy/{policy_id}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_slm/policy/{policy_id}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_slm/policy/{policy_id}/_execute",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_slm/start",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_slm/stats",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_slm/status",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_slm/stop",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_snapshot",
+   "query": [
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_snapshot/_status",
+   "query": [
+    "ignore_unavailable",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_snapshot/{repository}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_snapshot/{repository}",
+   "query": [
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_snapshot/{repository}",
+   "query": [
+    "master_timeout",
+    "timeout",
+    "verify"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_snapshot/{repository}",
+   "query": [
+    "master_timeout",
+    "timeout",
+    "verify"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_snapshot/{repository}/_analyze",
+   "query": [
+    "blob_count",
+    "concurrency",
+    "detailed",
+    "early_read_node_count",
+    "max_blob_size",
+    "max_total_data_size",
+    "rare_action_probability",
+    "rarely_abort_writes",
+    "read_node_count",
+    "register_operation_count",
+    "seed",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_snapshot/{repository}/_cleanup",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_snapshot/{repository}/_status",
+   "query": [
+    "ignore_unavailable",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_snapshot/{repository}/_verify",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_snapshot/{repository}/{snapshot}",
+   "query": [
+    "master_timeout",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_snapshot/{repository}/{snapshot}",
+   "query": [
+    "after",
+    "from_sort_value",
+    "ignore_unavailable",
+    "include_repository",
+    "index_details",
+    "index_names",
+    "master_timeout",
+    "offset",
+    "order",
+    "size",
+    "slm_policy_filter",
+    "sort",
+    "verbose"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_snapshot/{repository}/{snapshot}",
+   "query": [
+    "master_timeout",
+    "wait_for_completion"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_snapshot/{repository}/{snapshot}",
+   "query": [
+    "master_timeout",
+    "wait_for_completion"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_snapshot/{repository}/{snapshot}/_clone/{target_snapshot}",
+   "query": [
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_snapshot/{repository}/{snapshot}/_mount",
+   "query": [
+    "master_timeout",
+    "storage",
+    "wait_for_completion"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_snapshot/{repository}/{snapshot}/_restore",
+   "query": [
+    "master_timeout",
+    "wait_for_completion"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_snapshot/{repository}/{snapshot}/_status",
+   "query": [
+    "ignore_unavailable",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_sql",
+   "query": [
+    "format"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_sql",
+   "query": [
+    "format"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_sql/async/delete/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_sql/async/status/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_sql/async/{id}",
+   "query": [
+    "delimiter",
+    "format",
+    "keep_alive",
+    "wait_for_completion_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_sql/close",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_sql/translate",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_sql/translate",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_ssl/certificates",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_stats",
+   "query": [
+    "completion_fields",
+    "expand_wildcards",
+    "fielddata_fields",
+    "fields",
+    "forbid_closed_indices",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_stats/{metric}",
+   "query": [
+    "completion_fields",
+    "expand_wildcards",
+    "fielddata_fields",
+    "fields",
+    "forbid_closed_indices",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_synonyms",
+   "query": [
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_synonyms/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_synonyms/{id}",
+   "query": [
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_synonyms/{id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_synonyms/{set_id}/{rule_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_synonyms/{set_id}/{rule_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_synonyms/{set_id}/{rule_id}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_tasks",
+   "query": [
+    "actions",
+    "detailed",
+    "group_by",
+    "nodes",
+    "parent_task_id",
+    "timeout",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_tasks/_cancel",
+   "query": [
+    "actions",
+    "nodes",
+    "parent_task_id",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_tasks/{task_id}",
+   "query": [
+    "timeout",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_tasks/{task_id}/_cancel",
+   "query": [
+    "actions",
+    "nodes",
+    "parent_task_id",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_template",
+   "query": [
+    "flat_settings",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_template/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_template/{name}",
+   "query": [
+    "flat_settings",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "HEAD",
+   "path": "/_template/{name}",
+   "query": [
+    "flat_settings",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_template/{name}",
+   "query": [
+    "cause",
+    "create",
+    "master_timeout",
+    "order"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_template/{name}",
+   "query": [
+    "cause",
+    "create",
+    "master_timeout",
+    "order"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_text_structure/find_field_structure",
+   "query": [
+    "column_names",
+    "delimiter",
+    "documents_to_sample",
+    "ecs_compatibility",
+    "explain",
+    "field",
+    "format",
+    "grok_pattern",
+    "index",
+    "quote",
+    "should_trim_fields",
+    "timeout",
+    "timestamp_field",
+    "timestamp_format"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_text_structure/find_message_structure",
+   "query": [
+    "column_names",
+    "delimiter",
+    "ecs_compatibility",
+    "explain",
+    "format",
+    "grok_pattern",
+    "quote",
+    "should_trim_fields",
+    "timeout",
+    "timestamp_field",
+    "timestamp_format"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_text_structure/find_message_structure",
+   "query": [
+    "column_names",
+    "delimiter",
+    "ecs_compatibility",
+    "explain",
+    "format",
+    "grok_pattern",
+    "quote",
+    "should_trim_fields",
+    "timeout",
+    "timestamp_field",
+    "timestamp_format"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_text_structure/find_structure",
+   "query": [
+    "charset",
+    "column_names",
+    "delimiter",
+    "ecs_compatibility",
+    "explain",
+    "format",
+    "grok_pattern",
+    "has_header_row",
+    "line_merge_size_limit",
+    "lines_to_sample",
+    "quote",
+    "should_trim_fields",
+    "timeout",
+    "timestamp_field",
+    "timestamp_format"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_text_structure/test_grok_pattern",
+   "query": [
+    "ecs_compatibility"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_text_structure/test_grok_pattern",
+   "query": [
+    "ecs_compatibility"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_transform",
+   "query": [
+    "allow_no_match",
+    "exclude_generated",
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_transform/_node_stats",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_transform/_preview",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_transform/_preview",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_transform/_upgrade",
+   "query": [
+    "dry_run",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_transform/set_upgrade_mode",
+   "query": [
+    "enabled",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/_transform/{transform_id}",
+   "query": [
+    "delete_dest_index",
+    "force",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_transform/{transform_id}",
+   "query": [
+    "allow_no_match",
+    "exclude_generated",
+    "from",
+    "size"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_transform/{transform_id}",
+   "query": [
+    "defer_validation",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_transform/{transform_id}/_preview",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_transform/{transform_id}/_preview",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_transform/{transform_id}/_reset",
+   "query": [
+    "force",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_transform/{transform_id}/_schedule_now",
+   "query": [
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_transform/{transform_id}/_start",
+   "query": [
+    "from",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_transform/{transform_id}/_stats",
+   "query": [
+    "allow_no_match",
+    "basic",
+    "from",
+    "size",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_transform/{transform_id}/_stop",
+   "query": [
+    "allow_no_match",
+    "force",
+    "timeout",
+    "wait_for_checkpoint",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_transform/{transform_id}/_update",
+   "query": [
+    "defer_validation",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_update_by_query/{task_id}/_rethrottle",
+   "query": [
+    "requests_per_second"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_validate/query",
+   "query": [
+    "all_shards",
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "explain",
+    "ignore_unavailable",
+    "lenient",
+    "q",
+    "rewrite"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_validate/query",
+   "query": [
+    "all_shards",
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "explain",
+    "ignore_unavailable",
+    "lenient",
+    "q",
+    "rewrite"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_watcher/_query/watches",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/_query/watches",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/_start",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/_stop",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_watcher/settings",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_watcher/settings",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/_watcher/stats",
+   "query": [
+    "emit_stacktraces",
+    "metric"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_watcher/stats/{metric}",
+   "query": [
+    "emit_stacktraces",
+    "metric"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/watch/_execute",
+   "query": [
+    "debug"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_watcher/watch/_execute",
+   "query": [
+    "debug"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/_watcher/watch/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_watcher/watch/{id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/watch/{id}",
+   "query": [
+    "active",
+    "if_primary_term",
+    "if_seq_no",
+    "version"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_watcher/watch/{id}",
+   "query": [
+    "active",
+    "if_primary_term",
+    "if_seq_no",
+    "version"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/watch/{id}/_execute",
+   "query": [
+    "debug"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/_watcher/watch/{id}/_execute",
+   "query": [
+    "debug"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/watch/{watch_id}/_ack",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_watcher/watch/{watch_id}/_ack",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/watch/{watch_id}/_ack/{action_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_watcher/watch/{watch_id}/_ack/{action_id}",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/watch/{watch_id}/_activate",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_watcher/watch/{watch_id}/_activate",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/_watcher/watch/{watch_id}/_deactivate",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/_watcher/watch/{watch_id}/_deactivate",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_xpack",
+   "query": [
+    "accept_enterprise",
+    "categories",
+    "human"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/_xpack/usage",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{alias}/_rollover",
+   "query": [
+    "dry_run",
+    "lazy",
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{alias}/_rollover/{new_index}",
+   "query": [
+    "dry_run",
+    "lazy",
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/{index}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "features",
+    "flat_settings",
+    "ignore_unavailable",
+    "include_defaults",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "HEAD",
+   "path": "/{index}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "include_defaults",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}",
+   "query": [
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_alias",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/{index}/_alias/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_alias/{name}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "HEAD",
+   "path": "/{index}/_alias/{name}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_alias/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_alias/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/{index}/_aliases/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_aliases/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_aliases/{name}",
+   "query": [
+    "master_timeout",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_analyze",
+   "query": [
+    "index"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_analyze",
+   "query": [
+    "index"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_async_search",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "analyze_wildcard",
+    "analyzer",
+    "batched_reduce_size",
+    "ccs_minimize_roundtrips",
+    "default_operator",
+    "df",
+    "docvalue_fields",
+    "expand_wildcards",
+    "explain",
+    "from",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "keep_alive",
+    "keep_on_completion",
+    "lenient",
+    "max_concurrent_shard_requests",
+    "preference",
+    "q",
+    "request_cache",
+    "rest_total_hits_as_int",
+    "routing",
+    "search_type",
+    "seq_no_primary_term",
+    "size",
+    "sort",
+    "stats",
+    "stored_fields",
+    "suggest_field",
+    "suggest_mode",
+    "suggest_size",
+    "suggest_text",
+    "terminate_after",
+    "timeout",
+    "track_scores",
+    "track_total_hits",
+    "typed_keys",
+    "version",
+    "wait_for_completion_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_block/{block}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "master_timeout",
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_bulk",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "include_source_on_error",
+    "list_executed_pipelines",
+    "pipeline",
+    "refresh",
+    "require_alias",
+    "require_data_stream",
+    "routing",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_bulk",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "include_source_on_error",
+    "list_executed_pipelines",
+    "pipeline",
+    "refresh",
+    "require_alias",
+    "require_data_stream",
+    "routing",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_cache/clear",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "fielddata",
+    "fields",
+    "ignore_unavailable",
+    "index",
+    "query",
+    "request"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_ccr/follow",
+   "query": [
+    "master_timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_ccr/forget_follower",
+   "query": [
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_ccr/info",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_ccr/pause_follow",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_ccr/resume_follow",
+   "query": [
+    "master_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_ccr/stats",
+   "query": [
+    "timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_ccr/unfollow",
+   "query": [
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_clone/{target}",
+   "query": [
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_clone/{target}",
+   "query": [
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_close",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_count",
+   "query": [
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "lenient",
+    "min_score",
+    "preference",
+    "q",
+    "routing",
+    "terminate_after"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_count",
+   "query": [
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "lenient",
+    "min_score",
+    "preference",
+    "q",
+    "routing",
+    "terminate_after"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_create/{id}",
+   "query": [
+    "include_source_on_error",
+    "pipeline",
+    "refresh",
+    "require_alias",
+    "require_data_stream",
+    "routing",
+    "timeout",
+    "version",
+    "version_type",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_create/{id}",
+   "query": [
+    "include_source_on_error",
+    "pipeline",
+    "refresh",
+    "require_alias",
+    "require_data_stream",
+    "routing",
+    "timeout",
+    "version",
+    "version_type",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_delete_by_query",
+   "query": [
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "conflicts",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "from",
+    "ignore_unavailable",
+    "lenient",
+    "max_docs",
+    "preference",
+    "q",
+    "refresh",
+    "request_cache",
+    "requests_per_second",
+    "routing",
+    "scroll",
+    "scroll_size",
+    "search_timeout",
+    "search_type",
+    "slices",
+    "sort",
+    "stats",
+    "terminate_after",
+    "timeout",
+    "version",
+    "wait_for_active_shards",
+    "wait_for_completion"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_disk_usage",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flush",
+    "ignore_unavailable",
+    "run_expensive_tasks"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_doc",
+   "query": [
+    "if_primary_term",
+    "if_seq_no",
+    "include_source_on_error",
+    "op_type",
+    "pipeline",
+    "refresh",
+    "require_alias",
+    "require_data_stream",
+    "routing",
+    "timeout",
+    "version",
+    "version_type",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "DELETE",
+   "path": "/{index}/_doc/{id}",
+   "query": [
+    "if_primary_term",
+    "if_seq_no",
+    "refresh",
+    "routing",
+    "timeout",
+    "version",
+    "version_type",
+    "wait_for_active_shards"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_doc/{id}",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "preference",
+    "realtime",
+    "refresh",
+    "routing",
+    "stored_fields",
+    "version",
+    "version_type"
+   ],
+   "body": false
+  },
+  {
+   "method": "HEAD",
+   "path": "/{index}/_doc/{id}",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "preference",
+    "realtime",
+    "refresh",
+    "routing",
+    "stored_fields",
+    "version",
+    "version_type"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_doc/{id}",
+   "query": [
+    "if_primary_term",
+    "if_seq_no",
+    "include_source_on_error",
+    "op_type",
+    "pipeline",
+    "refresh",
+    "require_alias",
+    "require_data_stream",
+    "routing",
+    "timeout",
+    "version",
+    "version_type",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_doc/{id}",
+   "query": [
+    "if_primary_term",
+    "if_seq_no",
+    "include_source_on_error",
+    "op_type",
+    "pipeline",
+    "refresh",
+    "require_alias",
+    "require_data_stream",
+    "routing",
+    "timeout",
+    "version",
+    "version_type",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_downsample/{target_index}",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_eql/search",
+   "query": [
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "allow_partial_sequence_results",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "keep_alive",
+    "keep_on_completion",
+    "wait_for_completion_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_eql/search",
+   "query": [
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "allow_partial_sequence_results",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "keep_alive",
+    "keep_on_completion",
+    "wait_for_completion_timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_explain/{id}",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "lenient",
+    "preference",
+    "q",
+    "routing",
+    "stored_fields"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_explain/{id}",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "lenient",
+    "preference",
+    "q",
+    "routing",
+    "stored_fields"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_field_caps",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "fields",
+    "filters",
+    "ignore_unavailable",
+    "include_empty_fields",
+    "include_unmapped",
+    "types"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_field_caps",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "fields",
+    "filters",
+    "ignore_unavailable",
+    "include_empty_fields",
+    "include_unmapped",
+    "types"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_field_usage_stats",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "fields",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_fleet/_fleet_msearch",
+   "query": [
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "max_concurrent_searches",
+    "max_concurrent_shard_requests",
+    "pre_filter_shard_size",
+    "rest_total_hits_as_int",
+    "search_type",
+    "typed_keys",
+    "wait_for_checkpoints"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_fleet/_fleet_msearch",
+   "query": [
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "max_concurrent_searches",
+    "max_concurrent_shard_requests",
+    "pre_filter_shard_size",
+    "rest_total_hits_as_int",
+    "search_type",
+    "typed_keys",
+    "wait_for_checkpoints"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_fleet/_fleet_search",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "analyze_wildcard",
+    "analyzer",
+    "batched_reduce_size",
+    "ccs_minimize_roundtrips",
+    "default_operator",
+    "df",
+    "docvalue_fields",
+    "expand_wildcards",
+    "explain",
+    "from",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "lenient",
+    "max_concurrent_shard_requests",
+    "min_compatible_shard_node",
+    "pre_filter_shard_size",
+    "preference",
+    "q",
+    "request_cache",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "seq_no_primary_term",
+    "size",
+    "sort",
+    "stats",
+    "stored_fields",
+    "suggest_field",
+    "suggest_mode",
+    "suggest_size",
+    "suggest_text",
+    "terminate_after",
+    "timeout",
+    "track_scores",
+    "track_total_hits",
+    "typed_keys",
+    "version",
+    "wait_for_checkpoints"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_fleet/_fleet_search",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "analyze_wildcard",
+    "analyzer",
+    "batched_reduce_size",
+    "ccs_minimize_roundtrips",
+    "default_operator",
+    "df",
+    "docvalue_fields",
+    "expand_wildcards",
+    "explain",
+    "from",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "lenient",
+    "max_concurrent_shard_requests",
+    "min_compatible_shard_node",
+    "pre_filter_shard_size",
+    "preference",
+    "q",
+    "request_cache",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "seq_no_primary_term",
+    "size",
+    "sort",
+    "stats",
+    "stored_fields",
+    "suggest_field",
+    "suggest_mode",
+    "suggest_size",
+    "suggest_text",
+    "terminate_after",
+    "timeout",
+    "track_scores",
+    "track_total_hits",
+    "typed_keys",
+    "version",
+    "wait_for_checkpoints"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_fleet/global_checkpoints",
+   "query": [
+    "checkpoints",
+    "timeout",
+    "wait_for_advance",
+    "wait_for_index"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_flush",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "force",
+    "ignore_unavailable",
+    "wait_if_ongoing"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_flush",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "force",
+    "ignore_unavailable",
+    "wait_if_ongoing"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_forcemerge",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flush",
+    "ignore_unavailable",
+    "max_num_segments",
+    "only_expunge_deletes",
+    "wait_for_completion"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_graph/explore",
+   "query": [
+    "routing",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_graph/explore",
+   "query": [
+    "routing",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_ilm/explain",
+   "query": [
+    "expand_wildcards",
+    "master_timeout",
+    "only_errors",
+    "only_managed"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_ilm/remove",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_ilm/retry",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_knn_search",
+   "query": [
+    "routing"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_knn_search",
+   "query": [
+    "routing"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_lifecycle/explain",
+   "query": [
+    "include_defaults",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_mapping",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_mapping",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "master_timeout",
+    "timeout",
+    "write_index_only"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_mapping",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "master_timeout",
+    "timeout",
+    "write_index_only"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_mapping/field/{fields}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "include_defaults",
+    "local"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_mget",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "preference",
+    "realtime",
+    "refresh",
+    "routing",
+    "stored_fields"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_mget",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "preference",
+    "realtime",
+    "refresh",
+    "routing",
+    "stored_fields"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_migration/deprecations",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_msearch",
+   "query": [
+    "allow_no_indices",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "include_named_queries_score",
+    "index",
+    "max_concurrent_searches",
+    "max_concurrent_shard_requests",
+    "pre_filter_shard_size",
+    "rest_total_hits_as_int",
+    "routing",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_msearch",
+   "query": [
+    "allow_no_indices",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "include_named_queries_score",
+    "index",
+    "max_concurrent_searches",
+    "max_concurrent_shard_requests",
+    "pre_filter_shard_size",
+    "rest_total_hits_as_int",
+    "routing",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_msearch/template",
+   "query": [
+    "ccs_minimize_roundtrips",
+    "max_concurrent_searches",
+    "rest_total_hits_as_int",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_msearch/template",
+   "query": [
+    "ccs_minimize_roundtrips",
+    "max_concurrent_searches",
+    "rest_total_hits_as_int",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_mtermvectors",
+   "query": [
+    "field_statistics",
+    "fields",
+    "ids",
+    "offsets",
+    "payloads",
+    "positions",
+    "preference",
+    "realtime",
+    "routing",
+    "term_statistics",
+    "version",
+    "version_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_mtermvectors",
+   "query": [
+    "field_statistics",
+    "fields",
+    "ids",
+    "offsets",
+    "payloads",
+    "positions",
+    "preference",
+    "realtime",
+    "routing",
+    "term_statistics",
+    "version",
+    "version_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_mvt/{field}/{zoom}/{x}/{y}",
+   "query": [
+    "exact_bounds",
+    "extent",
+    "grid_agg",
+    "grid_precision",
+    "grid_type",
+    "size",
+    "track_total_hits",
+    "with_labels"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_mvt/{field}/{zoom}/{x}/{y}",
+   "query": [
+    "exact_bounds",
+    "extent",
+    "grid_agg",
+    "grid_precision",
+    "grid_type",
+    "size",
+    "track_total_hits",
+    "with_labels"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_open",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_pit",
+   "query": [
+    "allow_partial_search_results",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "keep_alive",
+    "max_concurrent_shard_requests",
+    "preference",
+    "routing"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_rank_eval",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "search_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_rank_eval",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "search_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_recovery",
+   "query": [
+    "active_only",
+    "allow_no_indices",
+    "detailed",
+    "expand_wildcards",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_refresh",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_refresh",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_reload_search_analyzers",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "resource"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_reload_search_analyzers",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "resource"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_rollup/data",
+   "query": [],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_rollup_search",
+   "query": [
+    "rest_total_hits_as_int",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_rollup_search",
+   "query": [
+    "rest_total_hits_as_int",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_search",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "analyze_wildcard",
+    "analyzer",
+    "batched_reduce_size",
+    "ccs_minimize_roundtrips",
+    "default_operator",
+    "df",
+    "docvalue_fields",
+    "expand_wildcards",
+    "explain",
+    "from",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "include_named_queries_score",
+    "lenient",
+    "max_concurrent_shard_requests",
+    "min_compatible_shard_node",
+    "pre_filter_shard_size",
+    "preference",
+    "q",
+    "request_cache",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "seq_no_primary_term",
+    "size",
+    "sort",
+    "stats",
+    "stored_fields",
+    "suggest_field",
+    "suggest_mode",
+    "suggest_size",
+    "suggest_text",
+    "terminate_after",
+    "timeout",
+    "track_scores",
+    "track_total_hits",
+    "typed_keys",
+    "version"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_search",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "allow_no_indices",
+    "allow_partial_search_results",
+    "analyze_wildcard",
+    "analyzer",
+    "batched_reduce_size",
+    "ccs_minimize_roundtrips",
+    "default_operator",
+    "df",
+    "docvalue_fields",
+    "expand_wildcards",
+    "explain",
+    "from",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "include_named_queries_score",
+    "lenient",
+    "max_concurrent_shard_requests",
+    "min_compatible_shard_node",
+    "pre_filter_shard_size",
+    "preference",
+    "q",
+    "request_cache",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "seq_no_primary_term",
+    "size",
+    "sort",
+    "stats",
+    "stored_fields",
+    "suggest_field",
+    "suggest_mode",
+    "suggest_size",
+    "suggest_text",
+    "terminate_after",
+    "timeout",
+    "track_scores",
+    "track_total_hits",
+    "typed_keys",
+    "version"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_search/template",
+   "query": [
+    "allow_no_indices",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "explain",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "preference",
+    "profile",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_search/template",
+   "query": [
+    "allow_no_indices",
+    "ccs_minimize_roundtrips",
+    "expand_wildcards",
+    "explain",
+    "ignore_throttled",
+    "ignore_unavailable",
+    "preference",
+    "profile",
+    "rest_total_hits_as_int",
+    "routing",
+    "scroll",
+    "search_type",
+    "typed_keys"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_search_shards",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local",
+    "master_timeout",
+    "preference",
+    "routing"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_search_shards",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "local",
+    "master_timeout",
+    "preference",
+    "routing"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_searchable_snapshots/cache/clear",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_searchable_snapshots/stats",
+   "query": [
+    "level"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_segments",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "verbose"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_settings",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "include_defaults",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_settings",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "master_timeout",
+    "preserve_existing",
+    "reopen",
+    "timeout"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_settings/{name}",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "flat_settings",
+    "ignore_unavailable",
+    "include_defaults",
+    "local",
+    "master_timeout"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_shard_stores",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "status"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_shrink/{target}",
+   "query": [
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_shrink/{target}",
+   "query": [
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_source/{id}",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "preference",
+    "realtime",
+    "refresh",
+    "routing",
+    "version",
+    "version_type"
+   ],
+   "body": false
+  },
+  {
+   "method": "HEAD",
+   "path": "/{index}/_source/{id}",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "preference",
+    "realtime",
+    "refresh",
+    "routing",
+    "version",
+    "version_type"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_split/{target}",
+   "query": [
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "PUT",
+   "path": "/{index}/_split/{target}",
+   "query": [
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_stats",
+   "query": [
+    "completion_fields",
+    "expand_wildcards",
+    "fielddata_fields",
+    "fields",
+    "forbid_closed_indices",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_stats/{metric}",
+   "query": [
+    "completion_fields",
+    "expand_wildcards",
+    "fielddata_fields",
+    "fields",
+    "forbid_closed_indices",
+    "groups",
+    "include_segment_file_sizes",
+    "include_unloaded_segments",
+    "level"
+   ],
+   "body": false
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_terms_enum",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_terms_enum",
+   "query": [],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_termvectors",
+   "query": [
+    "field_statistics",
+    "fields",
+    "offsets",
+    "payloads",
+    "positions",
+    "preference",
+    "realtime",
+    "routing",
+    "term_statistics",
+    "version",
+    "version_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_termvectors",
+   "query": [
+    "field_statistics",
+    "fields",
+    "offsets",
+    "payloads",
+    "positions",
+    "preference",
+    "realtime",
+    "routing",
+    "term_statistics",
+    "version",
+    "version_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_termvectors/{id}",
+   "query": [
+    "field_statistics",
+    "fields",
+    "offsets",
+    "payloads",
+    "positions",
+    "preference",
+    "realtime",
+    "routing",
+    "term_statistics",
+    "version",
+    "version_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_termvectors/{id}",
+   "query": [
+    "field_statistics",
+    "fields",
+    "offsets",
+    "payloads",
+    "positions",
+    "preference",
+    "realtime",
+    "routing",
+    "term_statistics",
+    "version",
+    "version_type"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_unfreeze",
+   "query": [
+    "allow_no_indices",
+    "expand_wildcards",
+    "ignore_unavailable",
+    "master_timeout",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": false
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_update/{id}",
+   "query": [
+    "_source",
+    "_source_excludes",
+    "_source_includes",
+    "if_primary_term",
+    "if_seq_no",
+    "include_source_on_error",
+    "lang",
+    "refresh",
+    "require_alias",
+    "retry_on_conflict",
+    "routing",
+    "timeout",
+    "wait_for_active_shards"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_update_by_query",
+   "query": [
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "conflicts",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "from",
+    "ignore_unavailable",
+    "lenient",
+    "max_docs",
+    "pipeline",
+    "preference",
+    "q",
+    "refresh",
+    "request_cache",
+    "requests_per_second",
+    "routing",
+    "scroll",
+    "scroll_size",
+    "search_timeout",
+    "search_type",
+    "slices",
+    "sort",
+    "stats",
+    "terminate_after",
+    "timeout",
+    "version",
+    "version_type",
+    "wait_for_active_shards",
+    "wait_for_completion"
+   ],
+   "body": true
+  },
+  {
+   "method": "GET",
+   "path": "/{index}/_validate/query",
+   "query": [
+    "all_shards",
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "explain",
+    "ignore_unavailable",
+    "lenient",
+    "q",
+    "rewrite"
+   ],
+   "body": true
+  },
+  {
+   "method": "POST",
+   "path": "/{index}/_validate/query",
+   "query": [
+    "all_shards",
+    "allow_no_indices",
+    "analyze_wildcard",
+    "analyzer",
+    "default_operator",
+    "df",
+    "expand_wildcards",
+    "explain",
+    "ignore_unavailable",
+    "lenient",
+    "q",
+    "rewrite"
+   ],
+   "body": true
+  }
+ ]
+}

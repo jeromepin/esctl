@@ -214,6 +214,8 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Tests are pragmatic: plain asserts, literal expected values, unannotated, as many fixtures as needed, running esctl
 "tests/**" = ["S101", "PLR2004", "ANN", "PLR0913", "PLR0917", "S603"]
+# Standalone scripts, run with `uv run python scripts/<script>.py`: not a package
+"scripts/**" = ["INP001"]
 
 [tool.ruff.lint.pycodestyle]
 # The formatter wraps code at `line-length`; comments and docstrings, which it doesn't wrap, may go up to 200 columns
@@ -270,6 +272,7 @@ strict = true
 testpaths = ["tests"]
 addopts = ["-ra"]
 markers = [
+  "no_api_contract: the test sends requests that don't follow the API specifications on purpose (see tests/api_contract.py)",
   "integration: runs esctl against a real Elasticsearch, set by ESCTL_TEST_URL (see `make test-integration`)",
 ]
 filterwarnings = [
