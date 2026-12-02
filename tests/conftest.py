@@ -22,6 +22,7 @@ from esctl.commands import EsctlCommon
 from esctl.elasticsearch import Client
 from esctl.main import Esctl
 from esctl.settings import Settings
+from tests import api_contract
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "clusters": {"local": {"servers": ["https://localhost:9200"]}},
@@ -131,7 +132,12 @@ class FakeElasticsearch:
 
 
 @pytest.fixture
-def fake_es(monkeypatch):
+def fake_es(monkeypatch, request):
+    """The HTTP node of the client, answering the routes declared with `on()`.
+
+    Every request must follow the API specifications of Elasticsearch and OpenSearch (tests/api_contract.py), unless the test is
+    marked `no_api_contract` (like the tests of `raw`, which sends any request).
+    """
     fake = FakeElasticsearch()
 
     def perform_request(node_self, method, target, body=None, headers=None, **kwargs):
@@ -142,6 +148,12 @@ def fake_es(monkeypatch):
 
     unexpected = [(r.method, r.path) for r in fake.unexpected]
     assert not unexpected, f"requests without a fake route: {unexpected}"
+
+    if request.node.get_closest_marker("no_api_contract") is None:
+        problems = [
+            problem for r in fake.requests for problem in api_contract.violations(r.method, r.path, set(r.query))
+        ]
+        assert not problems, "requests not following the API specifications:\n" + "\n".join(dict.fromkeys(problems))
 
 
 @pytest.fixture
