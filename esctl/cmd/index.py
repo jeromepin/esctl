@@ -42,7 +42,7 @@ class IndexCreate(EsctlCommand):
             raise ValueError(msg)
 
         self.log.info("Creating index %s", parsed_args.index)
-        self.print_output(self.es.indices.create(index=parsed_args.index, **configuration))
+        self.print_json(self.es.indices.create(index=parsed_args.index, **configuration))
 
     @override
     def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
@@ -113,7 +113,7 @@ class IndexClose(EsctlCommandIndex):
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
         self.log.info("Closing index %s", parsed_args.index)
-        self.print_output(self.es.indices.close(index=parsed_args.index))
+        self.print_json(self.es.indices.close(index=parsed_args.index))
 
 
 class IndexDelete(EsctlCommandIndex):
@@ -122,7 +122,7 @@ class IndexDelete(EsctlCommandIndex):
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
         self.log.info("Deleting index %s", parsed_args.index)
-        self.print_output(self.es.indices.delete(index=parsed_args.index))
+        self.print_json(self.es.indices.delete(index=parsed_args.index))
 
 
 class IndexOpen(EsctlCommandIndex):
@@ -131,7 +131,7 @@ class IndexOpen(EsctlCommandIndex):
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
         self.log.info("Opening index %s", parsed_args.index)
-        self.print_output(self.es.indices.open(index=parsed_args.index))
+        self.print_json(self.es.indices.open(index=parsed_args.index))
 
 
 class IndexReindex(EsctlCommand):
@@ -152,7 +152,7 @@ class IndexReindex(EsctlCommand):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
-        self.print_output(self.es.reindex(**self._build_request_body(vars(parsed_args))))
+        self.print_json(self.es.reindex(**self._build_request_body(vars(parsed_args))))
 
     @override
     def get_parser(self, prog_name: str) -> argparse.ArgumentParser:

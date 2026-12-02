@@ -79,3 +79,40 @@ def test_index_create_with_an_empty_configuration_uses_defaults(run_esctl, fake_
 
     assert result.code == 0, result.err
     assert fake_es.last("PUT", "/logs").body is None
+
+
+ACKNOWLEDGED = {"acknowledged": True}
+
+
+@pytest.mark.parametrize(
+    ("argv", "method", "path"),
+    [
+        (("index", "close", "logs"), "POST", "/logs/_close"),
+        (("index", "open", "logs"), "POST", "/logs/_open"),
+        (("index", "delete", "logs"), "DELETE", "/logs"),
+        (("index", "settings", "set", "logs", "number_of_replicas", "2"), "PUT", "/logs/_settings"),
+        (("logging", "set", "org.elasticsearch.discovery", "DEBUG"), "PUT", "/_cluster/settings"),
+        (("logging", "reset", "org.elasticsearch.discovery"), "PUT", "/_cluster/settings"),
+        (("repository", "verify", "backups"), "POST", "/_snapshot/backups/_verify"),
+        (("index", "reindex", "old", "new"), "POST", "/_reindex"),
+    ],
+    ids=lambda value: " ".join(value) if isinstance(value, tuple) else None,
+)
+def test_write_commands_print_the_json_response(run_esctl, fake_es, argv, method, path):
+    fake_es.on(method, path, ACKNOWLEDGED)
+
+    result = run_esctl(*argv)
+
+    assert result.code == 0, result.err
+    # Only the response: the description of the change goes to the logs
+    assert result.json() == ACKNOWLEDGED
+
+
+def test_index_create_prints_the_json_response(run_esctl, fake_es, monkeypatch):
+    monkeypatch.setattr("sys.stdin", io.StringIO(""))
+    fake_es.on("PUT", "/logs", {"acknowledged": True, "shards_acknowledged": True, "index": "logs"})
+
+    result = run_esctl("index", "create", "logs")
+
+    assert result.code == 0, result.err
+    assert result.json() == {"acknowledged": True, "shards_acknowledged": True, "index": "logs"}

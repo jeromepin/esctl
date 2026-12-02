@@ -61,7 +61,7 @@ class RepositoryVerify(EsctlCommand):
             name=parsed_args.repository,
         )
 
-        self.print_output(repository)
+        self.print_json(repository)
 
     @override
     def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
