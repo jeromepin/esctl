@@ -25,7 +25,7 @@ class OpenSearchCompatibleNode(Urllib3HttpNode):
     - it sends `compatible-with=8` media types, which OpenSearch refuses on requests with a body (406 Not Acceptable).
 
     The node recognizes OpenSearch by the missing header, on a 2XX or on this 406. From then on, it sends plain JSON media types,
-    retries the refused request, and adds the header to the responses.
+    retries the refused request, and adds the header to its successful responses.
     """
 
     def __init__(self, config: NodeConfig) -> None:
@@ -71,7 +71,9 @@ class OpenSearchCompatibleNode(Urllib3HttpNode):
                     method, target, body=body, headers=headers, request_timeout=request_timeout
                 )
 
-        if self.is_opensearch and "x-elastic-product" not in response.meta.headers:
+        # Only on successes, the responses the client checks: errors keep telling which product answered
+        is_success = HTTPStatus.OK <= response.meta.status < HTTPStatus.MULTIPLE_CHOICES
+        if self.is_opensearch and is_success and "x-elastic-product" not in response.meta.headers:
             response.meta.headers["X-Elastic-Product"] = "Elasticsearch"
 
         return response

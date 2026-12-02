@@ -6,13 +6,16 @@ from typing_extensions import override
 from esctl.commands import EsctlLister, ListerResult
 from esctl.formatter import JSONToCliffFormatter
 
+# Elasticsearch has no security API when its security is disabled
+SECURITY_FEATURES = "the Elasticsearch security features, disabled on this cluster (`xpack.security.enabled`)"
+
 
 class SecurityUsersGet(EsctlLister):
     """Retrieves information about users in the native realm and built-in users."""
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
-        with self.elasticsearch_only("/_security/user"):
+        with self.elasticsearch_only("/_security/user", elasticsearch_requirement=SECURITY_FEATURES):
             response = self.es.security.get_user(username=parsed_args.username)
         users = self.transform(self._sort_and_order_dict(response.body))
 
