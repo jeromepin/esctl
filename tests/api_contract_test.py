@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from tests import api_contract
@@ -40,3 +42,49 @@ def test_elasticsearch_only_routes_are_only_in_elasticsearch(method, template):
 
     assert has("elasticsearch")
     assert not has("opensearch")
+
+
+@pytest.mark.parametrize(
+    "correction", api_contract.CORRECTIONS, ids=lambda c: f"{c.product} {c.method} {c.template} {'/'.join(c.pointer)}"
+)
+def test_specification_corrections_are_still_needed(correction):
+    # Read the stored specification, without the corrections
+    data = json.loads((api_contract.SPECS / f"{correction.product}.json").read_text())
+    operation = next(
+        o for o in data["operations"] if (o["method"], o["path"]) == (correction.method, correction.template)
+    )
+    node = operation["body_schema"]
+    for key in correction.pointer:
+        node = node[key]
+
+    assert node == correction.wrong, f"the specification was fixed: remove the correction ({correction.reason})"
+
+
+@pytest.mark.parametrize(
+    ("method", "path", "body", "expected"),
+    [
+        ("PUT", "/_cluster/settings", {"persistent": {"indices.recovery.max_bytes_per_sec": "50mb"}}, []),
+        ("POST", "/_reindex", {"source": {"index": "a"}, "dest": {"index": "b"}}, []),
+        ("POST", "/_reindex", {"source": {"index": "a"}}, ["'dest' is a required property"]),
+        ("PUT", "/_cluster/settings", {"persistent": "nope"}, ["'nope' is not of type 'object'"]),
+    ],
+)
+def test_bodies_built_by_esctl_are_checked_against_the_schemas(method, path, body, expected):
+    problems = api_contract.violations(method, path, set(), body)
+
+    for message in expected:
+        assert any(message in problem for problem in problems), problems
+    if not expected:
+        assert problems == []
+
+
+def test_body_checked_routes_have_a_schema():
+    for method, template in api_contract.BODY_CHECKED:
+        products = (
+            ["elasticsearch"]
+            if (method, template) in api_contract.ELASTICSEARCH_ONLY
+            else ["elasticsearch", "opensearch"]
+        )
+        for product in products:
+            route = next(r for r in api_contract.load(product).routes if (r.method, r.template) == (method, template))
+            assert route.body_schema is not None, f"{product} {method} {template}"
