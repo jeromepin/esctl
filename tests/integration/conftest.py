@@ -6,6 +6,7 @@ in Docker and set it.
 
 import os
 import re
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,7 @@ import pytest
 import yaml
 
 from esctl.main import Esctl
+from tests import command_coverage
 from tests.conftest import Result
 
 URL_VARIABLE = "ESCTL_TEST_URL"
@@ -44,12 +46,21 @@ def run_esctl(server_url, tmp_path, capsys):
     config_path = tmp_path / "esctlrc.yml"
     config_path.write_text(yaml.safe_dump(config))
 
-    def run(*argv: str) -> Result:
+    def run(*argv: str, expected_error: str | None = None) -> Result:
+        """`expected_error`: the command must fail with this error of the server. For commands the test servers can't run
+        successfully (no dangling index, no cross-cluster replication): it still checks that the request reaches the API.
+        """
         try:
             code = Esctl().run(["--config", str(config_path), *argv])
         except SystemExit as exit_:
             code = exit_.code if isinstance(exit_.code, int) else 1
         out, err = capsys.readouterr()
+        if expected_error is not None:
+            assert code == 1, f"expected {expected_error!r}, got exit code {code}: {err}"
+            assert expected_error in err, err
+            # The API answered: the command is covered
+            code = 0
+        command_coverage.record("server", argv, code, err)
         return Result(code, out, err)
 
     return run
@@ -62,6 +73,12 @@ def index_name(request, run_esctl):
     yield name
     # Elasticsearch refuses to delete indices by wildcard
     run_esctl("raw", "-X", "DELETE", f"/{name},{name}-copy?ignore_unavailable=true")
+
+
+@pytest.fixture
+def unique() -> str:
+    """A prefix unique to the test, for the names of what it creates: the servers keep what a failed test didn't delete."""
+    return f"esctl-{uuid.uuid4().hex[:8]}"
 
 
 @pytest.fixture

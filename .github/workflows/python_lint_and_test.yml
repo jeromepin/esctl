@@ -92,6 +92,9 @@ jobs:
 
       - name: Test with pytest
         run: uv run pytest --cov
+        env:
+          # Fail when a command never runs (tests/command_coverage.py)
+          ESCTL_TEST_COMMAND_COVERAGE: "1"
 
   integration:
     name: Integration (${{ matrix.server.name }})
@@ -152,3 +155,4 @@ jobs:
         run: uv run pytest -m integration
         env:
           ESCTL_TEST_URL: http://localhost:9200
+          ESCTL_TEST_COMMAND_COVERAGE: "1"
