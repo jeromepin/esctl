@@ -152,7 +152,9 @@ def fake_es(monkeypatch, request):
 
     if request.node.get_closest_marker("no_api_contract") is None:
         problems = [
-            problem for r in fake.requests for problem in api_contract.violations(r.method, r.path, set(r.query))
+            problem
+            for r in fake.requests
+            for problem in api_contract.violations(r.method, r.path, set(r.query), r.body)
         ]
         assert not problems, "requests not following the API specifications:\n" + "\n".join(dict.fromkeys(problems))
 

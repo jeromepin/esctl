@@ -236,6 +236,7 @@ include = ["esctl", "tests"]
 [dependency-groups]
 dev = [
     "deptry>=0.25.1",
+    "jsonschema>=4.23",
     "pre-commit>=4.0.1",
     "pytest-cov>=7",
     "pytest-icdiff>=0.9",
@@ -259,7 +260,8 @@ publish-url = "https://test.pypi.org/legacy/"
 explicit = true
 
 [tool.typos.files]
-extend-exclude = ["*.png"]
+# The API specifications come from upstream (scripts/update_api_specs.py)
+extend-exclude = ["*.png", "tests/api_specs/*.json"]
 
 [tool.typos.default]
 # Opt a line out with a trailing `# spellchecker:disable-line` (random node IDs, misspellings on purpose)
