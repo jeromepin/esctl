@@ -120,11 +120,15 @@ class EsctlCommon:
             yield
 
     @contextmanager
-    def elasticsearch_only(self, api: str, requirement: str = "Elasticsearch") -> Generator[None]:
-        """Explain the error of an API the server doesn't have (OpenSearch lacks some Elasticsearch APIs).
+    def elasticsearch_only(
+        self, api: str, requirement: str = "Elasticsearch", elasticsearch_requirement: str | None = None
+    ) -> Generator[None]:
+        """Explain the error of an API the server doesn't have, instead of `no handler found for uri` (400), or
+        `Incorrect HTTP method for uri` (405) when the path matches another route (`/_data_stream/_modify`, `/_data_stream/{name}`).
 
-        Instead of `no handler found for uri` (400), or `Incorrect HTTP method for uri` (405) when the path matches another route,
-        like `/_data_stream/_modify` matching `/_data_stream/{name}`.
+        OpenSearch lacks some Elasticsearch APIs: the error says the command needs `requirement`. Elasticsearch lacks the APIs of
+        its disabled features (like security): the error says the command needs `elasticsearch_requirement`. Elasticsearch puts
+        its product header on its errors too.
         """
         try:
             yield
@@ -135,8 +139,12 @@ class EsctlCommon:
                 or (status == HTTPStatus.METHOD_NOT_ALLOWED and "Incorrect HTTP method for uri" in message)
             ):
                 raise
-            detail = " (OpenSearch doesn't have it)" if requirement == "Elasticsearch" else ""
-            msg = f"This command needs {requirement}: the server has no {api} API{detail}"
+            if err.meta.headers.get("x-elastic-product") == "Elasticsearch":
+                needed = elasticsearch_requirement or "a feature disabled on this Elasticsearch, or a newer version"
+                msg = f"This command needs {needed}: the server has no {api} API"
+            else:
+                detail = " (OpenSearch doesn't have it)" if requirement == "Elasticsearch" else ""
+                msg = f"This command needs {requirement}: the server has no {api} API{detail}"
             raise UnsupportedApiError(msg) from err
 
     def request(
