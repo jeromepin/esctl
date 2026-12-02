@@ -62,7 +62,7 @@ class NodeHotThreads(EsctlCommand):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
-        self.print_output(self.es.nodes.hot_threads(type=parsed_args.type))
+        self.print_output(self.es.nodes.hot_threads(type=parsed_args.type).body)
 
     @override
     def get_parser(self, prog_name: str) -> argparse.ArgumentParser:

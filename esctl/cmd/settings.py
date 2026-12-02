@@ -14,7 +14,6 @@ from esctl.commands import (
 )
 from esctl.formatter import JSONToCliffFormatter
 from esctl.settings import ClusterSettings, IndexSettings, Persistency
-from esctl.utils import Color
 
 
 def displayed_value(value: object) -> object:
@@ -188,14 +187,9 @@ class IndexSettingsSet(EsctlCommandIndex):
         if not setting_name.startswith("index."):
             setting_name = f"index.{setting_name}"
 
-        setting = Color.colorize(setting_name, Color.ITALIC)
-        value = Color.colorize(parsed_args.value, Color.ITALIC)
-        index = Color.colorize(parsed_args.index, Color.ITALIC)
-        self.print_output(f"Changing {setting} to {value} in index {index}")
-
-        self.print_output(
-            self.index_settings.set(setting_name, parsed_args.value, parsed_args.index),
-        )
+        # Logged, not printed: the output is the JSON response
+        self.log.info("Changing %s to %s in index %s", setting_name, parsed_args.value, parsed_args.index)
+        self.print_json(self.index_settings.set(setting_name, parsed_args.value, parsed_args.index))
 
     @override
     def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
