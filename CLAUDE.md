@@ -44,6 +44,14 @@ uv run pytest tests/cmd/node_test.py -k stats   # One test
   CI runs them against the latest Elasticsearch 8.x and 9.x, and OpenSearch 2.x and 3.x. The `distribution` fixture tells which one runs.
 - `fake_es.opensearch = True` makes the unit tests' fake answer like OpenSearch.
 - Every warning fails the tests, deprecation warnings from Elasticsearch included.
+- **API contract**: every request reaching the fake must follow the API specifications (`tests/api_contract.py`): an existing route,
+  in Elasticsearch and in OpenSearch (unless listed in `ELASTICSEARCH_ONLY`), with declared query parameters only. The specifications
+  are compact versions of the official ones (`tests/api_specs`): update them with `scripts/update_api_specs.py`.
+  Mark a test sending invalid requests on purpose with `@pytest.mark.no_api_contract`.
+- **Command coverage**: with `ESCTL_TEST_COMMAND_COVERAGE=1` (CI, `make test`, `make test-integration*`), the session fails when a
+  command talking to a cluster never ran, against the fake or against the server (`tests/command_coverage.py`). A new command needs
+  a unit test and an integration test. When the test servers can't run it successfully, check that it reaches its API with
+  `run_esctl(..., expected_error="...")` (see `tests/integration/unusual_commands_test.py`).
 
 ## Conventions
 
