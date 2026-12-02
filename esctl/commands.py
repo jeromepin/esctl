@@ -69,6 +69,10 @@ class EsctlCommon:
     def print_success(self, message: object) -> None:
         self.print_output(f"{Color.colorize('==>', Color.GREEN)} {message}")
 
+    def print_json(self, response: object) -> None:
+        """Print an API response, or any JSON value, as indented JSON."""
+        self.print_output(json.dumps(getattr(response, "body", response), indent=2))
+
     def print_output(self, message: object) -> None:
         # Write where cliff expects commands to write, instead of sys.stdout
         self.app.stdout.write(f"{message}\n")
@@ -458,4 +462,4 @@ class EsctlAction(EsctlCommand):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
-        self.print_output(json.dumps(self.perform(parsed_args).body, indent=2))
+        self.print_json(self.perform(parsed_args))
