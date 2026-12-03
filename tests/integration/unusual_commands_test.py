@@ -1,4 +1,4 @@
-"""Commands the test servers can't run successfully: no dangling index, no cross-cluster replication, no security.
+"""Commands the test servers can't always run successfully: no dangling index, no cross-cluster replication, security disabled.
 
 The tests check that each request reaches its API, which answers with the expected error, or that esctl explains why the server
 doesn't have the API.
@@ -35,13 +35,21 @@ def test_data_stream_promote_reaches_its_api(run_esctl, distribution, unique):
         run_esctl("data-stream", "promote", unique, expected_error=f"data stream [{unique}] does not exist")
 
 
-@pytest.mark.parametrize("argv", [("users", "get"), ("roles", "get")], ids=" ".join)
-def test_security_commands_explain_why_they_fail(run_esctl, distribution, argv):
-    # The test servers run without security
-    result = run_esctl(*argv)
+@pytest.mark.parametrize(
+    ("argv", "column", "expected"),
+    [(("users", "get"), "Username", "elastic"), (("roles", "get"), "Role", "superuser")],
+    ids=["users get", "roles get"],
+)
+def test_security_commands(run_esctl, distribution, secured, argv, column, expected):
+    result = run_esctl(*argv, "-f", "json")
 
-    assert result.code == 1
     if distribution == "opensearch":
+        # Its security plugin has other APIs
+        assert result.code == 1
         assert "This command needs Elasticsearch" in result.err
+    elif secured:
+        assert result.code == 0, result.err
+        assert expected in [row[column] for row in result.json()]
     else:
+        assert result.code == 1
         assert "This command needs the Elasticsearch security features, disabled on this cluster" in result.err
