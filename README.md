@@ -207,8 +207,8 @@ the release notes are grouped by type and show the scope. See [CLAUDE.md](CLAUDE
 
 ```bash
 make test               # Unit tests, against a faked Elasticsearch, with the coverage
-make test-integration              # Integration tests, against a real Elasticsearch in Docker, without then with security (ES_VERSION=8.19.26 for 8.x)
-make test-integration-opensearch   # Same against OpenSearch (OPENSEARCH_VERSION=2.19.8 for 2.x)
+make test-integration   # Integration tests, against real Elasticsearch and OpenSearch servers in Docker, each without then with security
+                        # (ES_VERSION=8.19.26 OPENSEARCH_VERSION=2.19.8 for the older major versions)
 ```
 
 ### Format and lint code
