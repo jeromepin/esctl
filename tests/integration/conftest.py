@@ -1,8 +1,8 @@
 """Run esctl against a real Elasticsearch or OpenSearch, at ESCTL_TEST_URL.
 
 The tests are skipped when the variable is not set. When the server runs with its security features (TLS and authentication),
-ESCTL_TEST_USER and ESCTL_TEST_PASSWORD are its credentials. `make test-integration` and `make test-integration-opensearch` start
-the server in Docker, without then with security, and set them.
+ESCTL_TEST_USER and ESCTL_TEST_PASSWORD are its credentials. `make test-integration` starts Elasticsearch then OpenSearch in Docker,
+each without then with security, and sets them.
 """
 
 import os

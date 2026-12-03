@@ -10,8 +10,8 @@ Supports Elasticsearch 8 and 9, and OpenSearch 2 and 3, with the elasticsearch-p
 
 ```bash
 make test               # Unit tests with coverage (90% minimum)
-make test-integration              # Integration tests against Elasticsearch in Docker, without then with security (ES_VERSION=8.19.26 for 8.x)
-make test-integration-opensearch   # Same against OpenSearch (OPENSEARCH_VERSION=2.19.8 for 2.x)
+make test-integration   # Integration tests against Elasticsearch then OpenSearch in Docker, each without then with security
+                        # (ES_VERSION=8.19.26 OPENSEARCH_VERSION=2.19.8 for the older major versions)
 make lint               # pre-commit hooks (ruff, typos, uv-lock, zizmor), ty, deptry: same as CI
 make format
 uv run pytest tests/cmd/node_test.py -k stats   # One test
@@ -52,7 +52,7 @@ uv run pytest tests/cmd/node_test.py -k stats   # One test
   `CORRECTIONS` fixes the mistakes of the specifications, each with its reason. The specifications are compact versions of the
   official ones (`tests/api_specs`): update them with `scripts/update_api_specs.py`.
   Mark a test sending invalid requests on purpose with `@pytest.mark.no_api_contract`.
-- **Command coverage**: with `ESCTL_TEST_COMMAND_COVERAGE=1` (CI, `make test`, `make test-integration*`), the session fails when a
+- **Command coverage**: with `ESCTL_TEST_COMMAND_COVERAGE=1` (CI, `make test`, `make test-integration`), the session fails when a
   command talking to a cluster never ran, against the fake or against the server (`tests/command_coverage.py`). A new command needs
   a unit test and an integration test. When the test servers can't run it successfully, check that it reaches its API with
   `run_esctl(..., expected_error="...")` (see `tests/integration/unusual_commands_test.py`).
