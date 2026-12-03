@@ -36,7 +36,7 @@ dependencies = [
     "cliff>=4.14",
     "elastic-transport==8.*",
     "elasticsearch==8.*",
-    "jmespath>=1.0.1",
+    "jmespath>=1.1.0",
     "pydantic>=2.12",
     "pyyaml>=6.0",
     "typing-extensions>=4.4",
