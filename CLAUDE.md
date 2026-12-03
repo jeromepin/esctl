@@ -10,7 +10,7 @@ Supports Elasticsearch 8 and 9, and OpenSearch 2 and 3, with the elasticsearch-p
 
 ```bash
 make test               # Unit tests with coverage (90% minimum)
-make test-integration              # Integration tests against Elasticsearch in Docker (ES_VERSION=8.19.26 for 8.x)
+make test-integration              # Integration tests against Elasticsearch in Docker, without then with security (ES_VERSION=8.19.26 for 8.x)
 make test-integration-opensearch   # Same against OpenSearch (OPENSEARCH_VERSION=2.19.8 for 2.x)
 make lint               # pre-commit hooks (ruff, typos, uv-lock, zizmor), ty, deptry: same as CI
 make format
@@ -42,6 +42,8 @@ uv run pytest tests/cmd/node_test.py -k stats   # One test
   `fake_es.on("GET", "/_cluster/health", {...})`. A request without a declared response fails the test.
 - **Integration tests** (`tests/integration/`) run against the Elasticsearch or OpenSearch at `ESCTL_TEST_URL`, skipped when it is not set.
   CI runs them against the latest Elasticsearch 8.x and 9.x, and OpenSearch 2.x and 3.x. The `distribution` fixture tells which one runs.
+  Each server runs twice, in CI and in the Makefile: without security, then with TLS and authentication (`ESCTL_TEST_USER` and
+  `ESCTL_TEST_PASSWORD`). The `secured` fixture tells which: a test must pass in both modes.
 - `fake_es.opensearch = True` makes the unit tests' fake answer like OpenSearch.
 - Every warning fails the tests, deprecation warnings from Elasticsearch included.
 - **API contract**: every request reaching the fake must follow the API specifications (`tests/api_contract.py`): an existing route,
