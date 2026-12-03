@@ -1,13 +1,15 @@
 import argparse
 import datetime as dt
-import warnings
 from typing import Any
 
-from elasticsearch.exceptions import GeneralAvailabilityWarning
+from elastic_transport import ObjectApiResponse
 from typing_extensions import override
 
-from esctl.commands import EsctlLister, ListerResult
+from esctl.commands import EsctlAction, EsctlLister, EsctlShowJson, ListerResult
 from esctl.formatter import JSONToCliffFormatter
+
+# Node IDs, so task IDs, can start with a dash, which argparse reads as an option
+TASK_ID_HELP = "The task ID, like `oTUltX4IQMOUUVeiohTt8A:12345`. When it starts with `-`, put it last, after `--`"
 
 
 class TaskList(EsctlLister):
@@ -15,10 +17,7 @@ class TaskList(EsctlLister):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
-        with warnings.catch_warnings():
-            # The client warns on every call that the task management API is in
-            # technical preview: that's not actionable for esctl users
-            warnings.simplefilter("ignore", GeneralAvailabilityWarning)
+        with self.preview_api():
             response = self.es.tasks.list(
                 actions=parsed_args.actions,
                 detailed=parsed_args.detailed,
@@ -84,4 +83,46 @@ class TaskList(EsctlLister):
             help="Return tasks with specified parent task id (node_id:task_number)",
         )
 
+        return parser
+
+
+class TaskCancel(EsctlAction):
+    """Cancel a task, or the tasks matching --actions or --nodes. Only cancellable tasks stop."""
+
+    @override
+    def perform(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        with self.preview_api():
+            return self.es.tasks.cancel(
+                task_id=parsed_args.task_id, actions=parsed_args.actions, nodes=parsed_args.nodes
+            )
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = super().get_parser(prog_name)
+        parser.add_argument("task_id", nargs="?", help=TASK_ID_HELP)
+        parser.add_argument(
+            "--actions", help="Comma-separated list or wildcard expression of the actions of the tasks to cancel"
+        )
+        parser.add_argument("--nodes", help="Comma-separated list of the node IDs or names of the tasks to cancel")
+        return parser
+
+
+class TaskShow(EsctlShowJson):
+    """Show a task: its status, its progress, and its result once completed (for tasks run with `wait_for_completion=false`)."""
+
+    @override
+    def fetch(self, parsed_args: argparse.Namespace) -> ObjectApiResponse[Any]:
+        with self.preview_api():
+            return self.es.tasks.get(
+                task_id=parsed_args.task_id,
+                wait_for_completion=parsed_args.wait_for_completion or None,
+                timeout=parsed_args.timeout,
+            )
+
+    @override
+    def get_parser(self, prog_name: str) -> argparse.ArgumentParser:
+        parser = super().get_parser(prog_name)
+        parser.add_argument("task_id", help=TASK_ID_HELP)
+        parser.add_argument("--wait-for-completion", action="store_true", help="Wait for the task to complete")
+        parser.add_argument("--timeout", help="How long to wait for the task to complete, like `30s`")
         return parser

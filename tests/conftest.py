@@ -9,10 +9,11 @@ mapping and client-side argument validation all behave like in production.
 import copy
 import json
 import logging
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, NamedTuple
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import pytest
 import yaml
@@ -22,6 +23,7 @@ from esctl.commands import EsctlCommon
 from esctl.elasticsearch import Client
 from esctl.main import Esctl
 from esctl.settings import Settings
+from tests import api_contract, command_coverage
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "clusters": {"local": {"servers": ["https://localhost:9200"]}},
@@ -65,6 +67,7 @@ class Response:
     body: Any
     status: int = 200
     content_type: str = "application/json"
+    headers: dict[str, str] = field(default_factory=dict)
 
     def encode(self) -> bytes:
         if isinstance(self.body, bytes):
@@ -83,8 +86,10 @@ class FakeElasticsearch:
     # requests with a body (observed on OpenSearch 2.19 and 3.10)
     opensearch: bool = False
 
-    def on(self, method: str, path: str, body: Any = None, status: int = 200, content_type="application/json"):
-        self.routes[(method.upper(), path)] = Response(copy.deepcopy(body), status, content_type)
+    def on(
+        self, method: str, path: str, body: Any = None, status: int = 200, content_type="application/json", headers=None
+    ):
+        self.routes[(method.upper(), path)] = Response(copy.deepcopy(body), status, content_type, dict(headers or {}))
 
     def last(self, method: str, path: str) -> Request:
         matching = [r for r in self.requests if r.method == method.upper() and r.path == path]
@@ -95,7 +100,8 @@ class FakeElasticsearch:
         url = urlsplit(target)
         request = Request(
             method=method,
-            path=url.path,
+            # Decoded: routes are declared as written, like `/_tasks/node:1`
+            path=unquote(url.path),
             query=parse_qs(url.query),
             headers={k.lower(): v for k, v in (headers or {}).items()},
             raw_body=body,
@@ -103,7 +109,7 @@ class FakeElasticsearch:
         self.requests.append(request)
 
         content_type = request.headers.get("content-type", "")
-        response = self.routes.get((method, url.path))
+        response = self.routes.get((method, request.path))
         if self.opensearch and body is not None and content_type.startswith("application/vnd.elasticsearch+json"):
             response = Response(
                 {"error": f"Content-Type header [{content_type}] is not supported", "status": 406}, status=406
@@ -112,7 +118,7 @@ class FakeElasticsearch:
             self.unexpected.append(request)
             response = Response({"error": f"no fake route for {method} {url.path}"}, status=404)
 
-        headers = {"content-type": response.content_type}
+        headers = {"content-type": response.content_type, **response.headers}
         if not self.opensearch:
             headers["x-elastic-product"] = "Elasticsearch"
 
@@ -127,7 +133,12 @@ class FakeElasticsearch:
 
 
 @pytest.fixture
-def fake_es(monkeypatch):
+def fake_es(monkeypatch, request):
+    """The HTTP node of the client, answering the routes declared with `on()`.
+
+    Every request must follow the API specifications of Elasticsearch and OpenSearch (tests/api_contract.py), unless the test is
+    marked `no_api_contract` (like the tests of `raw`, which sends any request).
+    """
     fake = FakeElasticsearch()
 
     def perform_request(node_self, method, target, body=None, headers=None, **kwargs):
@@ -139,6 +150,14 @@ def fake_es(monkeypatch):
     unexpected = [(r.method, r.path) for r in fake.unexpected]
     assert not unexpected, f"requests without a fake route: {unexpected}"
 
+    if request.node.get_closest_marker("no_api_contract") is None:
+        problems = [
+            problem
+            for r in fake.requests
+            for problem in api_contract.violations(r.method, r.path, set(r.query), r.body)
+        ]
+        assert not problems, "requests not following the API specifications:\n" + "\n".join(dict.fromkeys(problems))
+
 
 @pytest.fixture
 def write_config(tmp_path: Path):
@@ -146,6 +165,18 @@ def write_config(tmp_path: Path):
         path = tmp_path / name
         path.write_text(yaml.safe_dump(DEFAULT_CONFIG if config is None else config))
         return path
+
+    return write
+
+
+@pytest.fixture
+def body_file(tmp_path: Path):
+    """Write a JSON request body to a file, and return its path for `--body`."""
+
+    def write(body: Any, name: str = "body.json") -> str:
+        path = tmp_path / name
+        path.write_text(json.dumps(body))
+        return str(path)
 
     return write
 
@@ -176,9 +207,24 @@ def run_esctl(write_config, fake_es, capsys):  # noqa: ARG001 - fake_es is only 
         except SystemExit as exit_:
             code = exit_.code if isinstance(exit_.code, int) else 1
         out, err = capsys.readouterr()
+        command_coverage.record("fake", argv, code, err)
         return Result(code, out, err)
 
     return run
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    """Fail the session when a command never ran (see tests/command_coverage.py)."""
+    if os.environ.get(command_coverage.VARIABLE, "") == "" or session.exitstatus != pytest.ExitCode.OK:
+        return
+    missing = command_coverage.missing()
+    if missing:
+        reporter = session.config.pluginmanager.getplugin("terminalreporter")
+        assert reporter is not None
+        for kind, commands in missing.items():
+            where = "against the fake server" if kind == "fake" else "against the server"
+            reporter.write_line(f"Commands never run {where}: {', '.join(commands)}", red=True)
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
 
 
 @pytest.fixture(autouse=True)

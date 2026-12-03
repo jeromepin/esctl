@@ -1,5 +1,7 @@
 import argparse
+import warnings
 
+from elasticsearch import ElasticsearchWarning
 from typing_extensions import override
 
 from esctl.commands import EsctlLister, ListerResult
@@ -13,7 +15,9 @@ class MigrationDeprecations(EsctlLister):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> ListerResult:
-        with self.elasticsearch_only("/_migration/deprecations"):
+        with self.elasticsearch_only("/_migration/deprecations"), warnings.catch_warnings():
+            # The API itself reads the system indices (like `.tasks`), and Elasticsearch warns about it: not actionable for users
+            warnings.filterwarnings("ignore", "this request accesses system indices", ElasticsearchWarning)
             response = self.request("GET", "/_migration/deprecations", None)
         if not isinstance(response, dict):
             msg = f"Unexpected deprecations response: {response!r}"

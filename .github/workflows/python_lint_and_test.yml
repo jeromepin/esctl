@@ -92,9 +92,12 @@ jobs:
 
       - name: Test with pytest
         run: uv run pytest --cov
+        env:
+          # Fail when a command never runs (tests/command_coverage.py)
+          ESCTL_TEST_COMMAND_COVERAGE: "1"
 
   integration:
-    name: Integration (${{ matrix.server.name }})
+    name: Integration (${{ matrix.server.name }}, security ${{ matrix.security }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -102,19 +105,31 @@ jobs:
         # The latest Elasticsearch 8.x and 9.x, and OpenSearch 2.x and 3.x, pinned by digest.
         # Keep them in sync with ES_VERSION and OPENSEARCH_VERSION in the Makefile.
         # Digest of an image: `docker buildx imagetools inspect <image>:<version>`
+        # The security settings differ: an Elasticsearch setting given to OpenSearch prevents it from starting.
         server:
           - name: Elasticsearch 8.19.26
             image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26@sha256:d71769f4e1145dca3794a04ddcd67e12f1299048b3232025e55feda799904a5d
-            security: --env xpack.security.enabled=false
+            disabled: --env xpack.security.enabled=false
+            enabled: --env ELASTIC_PASSWORD=Esctl-Integration-Tests-2026
+            user: elastic
           - name: Elasticsearch 9.4.10
             image: docker.elastic.co/elasticsearch/elasticsearch:9.4.10@sha256:401a04e427e2e12465fd2f2ef9cd0f75f42418a9455ad5214602d7b66f187a0c
-            security: --env xpack.security.enabled=false
+            disabled: --env xpack.security.enabled=false
+            enabled: --env ELASTIC_PASSWORD=Esctl-Integration-Tests-2026
+            user: elastic
           - name: OpenSearch 2.19.8
             image: opensearchproject/opensearch:2.19.8@sha256:0171f36eee4c50f5251e858458216612c4b86bbf4cba4eb28e3b0708944266cf
-            security: --env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true
+            disabled: --env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true
+            enabled: --env OPENSEARCH_INITIAL_ADMIN_PASSWORD=Esctl-Integration-Tests-2026
+            user: admin
           - name: OpenSearch 3.10.1
             image: opensearchproject/opensearch:3.10.1@sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464
-            security: --env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true
+            disabled: --env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true
+            enabled: --env OPENSEARCH_INITIAL_ADMIN_PASSWORD=Esctl-Integration-Tests-2026
+            user: admin
+        # Enabled: TLS with certificates the server generates, and authentication.
+        # The password of the throwaway test servers, not a secret: OpenSearch requires a strong one. Same in the Makefile.
+        security: [disabled, enabled]
     services:
       server:
         image: ${{ matrix.server.image }}
@@ -128,10 +143,10 @@ jobs:
           OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
         ports:
           - 9200:9200
-        # The security settings differ: an Elasticsearch setting given to OpenSearch prevents it from starting
         options: >-
-          ${{ matrix.server.security }}
-          --health-cmd "curl -fs http://localhost:9200/_cluster/health"
+          ${{ matrix.security == 'enabled' && matrix.server.enabled || matrix.server.disabled }}
+          --health-cmd "curl -fsk -u ${{ matrix.security == 'enabled' && matrix.server.user || '' }}:Esctl-Integration-Tests-2026
+          ${{ matrix.security == 'enabled' && 'https' || 'http' }}://localhost:9200/_cluster/health"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 30
@@ -151,4 +166,7 @@ jobs:
       - name: Test against ${{ matrix.server.name }}
         run: uv run pytest -m integration
         env:
-          ESCTL_TEST_URL: http://localhost:9200
+          ESCTL_TEST_URL: ${{ matrix.security == 'enabled' && 'https' || 'http' }}://localhost:9200
+          ESCTL_TEST_USER: ${{ matrix.security == 'enabled' && matrix.server.user || '' }}
+          ESCTL_TEST_PASSWORD: Esctl-Integration-Tests-2026
+          ESCTL_TEST_COMMAND_COVERAGE: "1"

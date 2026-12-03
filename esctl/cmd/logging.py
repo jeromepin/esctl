@@ -32,10 +32,9 @@ class LoggingReset(EsctlCommandLogging):
         if not parsed_args.logger.startswith("logger"):
             parsed_args.logger = "logger." + parsed_args.logger
 
-        self.print_output(f"Resetting logger {parsed_args.logger}")
-        self.print_output(
-            self.cluster_settings.set(parsed_args.logger, None, persistency=persistency),
-        )
+        # Logged, not printed: the output is the JSON response
+        self.log.info("Resetting logger %s", parsed_args.logger)
+        self.print_json(self.cluster_settings.set(parsed_args.logger, None, persistency=persistency))
 
 
 class LoggingSet(EsctlCommandLogging):
@@ -49,15 +48,9 @@ class LoggingSet(EsctlCommandLogging):
         if not parsed_args.logger.startswith("logger"):
             parsed_args.logger = "logger." + parsed_args.logger
 
-        self.print_output(f"Changing logger {parsed_args.logger} to {parsed_args.level}")
-
-        self.print_output(
-            self.cluster_settings.set(
-                parsed_args.logger,
-                parsed_args.level,
-                persistency=persistency,
-            ),
-        )
+        # Logged, not printed: the output is the JSON response
+        self.log.info("Changing logger %s to %s", parsed_args.logger, parsed_args.level)
+        self.print_json(self.cluster_settings.set(parsed_args.logger, parsed_args.level, persistency=persistency))
 
     @override
     def get_parser(self, prog_name: str) -> argparse.ArgumentParser:

@@ -73,3 +73,20 @@ def test_node_list_shows_the_opensearch_cluster_manager(run_esctl, opensearch):
 
     assert result.code == 0, result.err
     assert result.json() == [{"Name": "n1", "Master": "*"}]
+
+
+@pytest.mark.parametrize(
+    ("argv", "path"), [(("users", "get"), "/_security/user"), (("roles", "get"), "/_security/role")]
+)
+def test_security_commands_explain_disabled_elasticsearch_security(run_esctl, fake_es, argv, path):
+    # Not OpenSearch: Elasticsearch has no security API when its security is disabled, and says so with its product header
+    fake_es.on("GET", path, {"error": f"no handler found for uri [{path}] and method [GET]", "status": 400}, status=400)
+
+    result = run_esctl(*argv)
+
+    assert result.code == 1
+    assert (
+        f"This command needs the Elasticsearch security features, disabled on this cluster (`xpack.security.enabled`): the server has no {path} API"
+        in result.err
+    )
+    assert "OpenSearch" not in result.err

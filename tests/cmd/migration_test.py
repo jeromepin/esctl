@@ -115,3 +115,16 @@ def test_migration_deprecations_grouped_by_resource(run_esctl, fake_es):
         ("templates", "[logs-template] template"),
         ("ilm_policies", "[hot-warm] policy"),
     ]
+
+
+def test_migration_deprecations_hide_the_system_indices_warning(run_esctl, fake_es):
+    # Elasticsearch warns that the deprecation API itself reads the system indices, like `.tasks`
+    warning = (
+        '299 Elasticsearch-9.4.10 "this request accesses system indices: [.tasks], but in a future major version, ..."'
+    )
+    fake_es.on("GET", "/_migration/deprecations", DEPRECATIONS, headers={"warning": warning})
+
+    result = run_esctl("migration", "deprecations", "-f", "json")
+
+    assert result.code == 0, result.err
+    assert "system indices" not in result.err

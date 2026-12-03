@@ -7,17 +7,20 @@ ES_VERSION = 9.4.10
 OPENSEARCH_VERSION = 3.10.1
 TEST_CONTAINER = esctl-test-server
 TEST_PORT = 9201
+# Password of the secured test servers: OpenSearch requires a strong one. Same in CI.
+TEST_PASSWORD = Esctl-Integration-Tests-2026
 
 install:
 	@rm -rf dist/*
 	uv build
 	uv tool install --force --reinstall dist/esctl-*-py3-none-any.whl
 
+# ESCTL_TEST_COMMAND_COVERAGE: fail when a command never runs (tests/command_coverage.py)
 test:
-	uv run pytest --cov
+	ESCTL_TEST_COMMAND_COVERAGE=1 uv run pytest --cov
 
 # Start a disposable server in Docker, run the integration tests against it, then remove it.
-# $(1): the image, $(2): the options disabling its security (TLS and authentication)
+# $(1): the image, $(2): the options of its security, $(3): `http`, or `https` when secured, $(4): the user when secured
 define run-integration-tests
 	@# A container of a previous run may still be being removed
 	docker rm --force $(TEST_CONTAINER) >/dev/null 2>&1 || true
@@ -29,15 +32,17 @@ define run-integration-tests
 		--env "OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g" \
 		$(2) $(1)
 	trap 'docker stop $(TEST_CONTAINER) >/dev/null' EXIT; \
-	for _ in {1..90}; do curl -fs http://localhost:$(TEST_PORT)/_cluster/health >/dev/null && break; sleep 2; done; \
-	ESCTL_TEST_URL=http://localhost:$(TEST_PORT) uv run pytest -m integration
+	for _ in {1..90}; do curl -fsk -u "$(4):$(TEST_PASSWORD)" $(3)://localhost:$(TEST_PORT)/_cluster/health >/dev/null && break; sleep 2; done; \
+	ESCTL_TEST_URL=$(3)://localhost:$(TEST_PORT) ESCTL_TEST_USER=$(4) ESCTL_TEST_PASSWORD=$(TEST_PASSWORD) ESCTL_TEST_COMMAND_COVERAGE=1 \
+		uv run pytest -m integration
 endef
 
+# Elasticsearch, then OpenSearch: each without security, then with TLS and authentication. Stops at the first failing run.
 test-integration:
-	$(call run-integration-tests,docker.elastic.co/elasticsearch/elasticsearch:$(ES_VERSION),--env xpack.security.enabled=false)
-
-test-integration-opensearch:
-	$(call run-integration-tests,opensearchproject/opensearch:$(OPENSEARCH_VERSION),--env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true)
+	$(call run-integration-tests,docker.elastic.co/elasticsearch/elasticsearch:$(ES_VERSION),--env xpack.security.enabled=false,http,)
+	$(call run-integration-tests,docker.elastic.co/elasticsearch/elasticsearch:$(ES_VERSION),--env ELASTIC_PASSWORD=$(TEST_PASSWORD),https,elastic)
+	$(call run-integration-tests,opensearchproject/opensearch:$(OPENSEARCH_VERSION),--env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true,http,)
+	$(call run-integration-tests,opensearchproject/opensearch:$(OPENSEARCH_VERSION),--env OPENSEARCH_INITIAL_ADMIN_PASSWORD=$(TEST_PASSWORD),https,admin)
 
 # The uv image puts tool executables in /usr/local/bin: no PATH setup needed
 test-install:
