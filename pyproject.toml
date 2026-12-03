@@ -275,7 +275,7 @@ testpaths = ["tests"]
 addopts = ["-ra"]
 markers = [
   "no_api_contract: the test sends requests that don't follow the API specifications on purpose (see tests/api_contract.py)",
-  "integration: runs esctl against a real Elasticsearch, set by ESCTL_TEST_URL (see `make test-integration`)",
+  "integration: runs esctl against a real Elasticsearch or OpenSearch, set by ESCTL_TEST_URL (see `make test-integration`)",
 ]
 filterwarnings = [
   # Fail on every warning: deprecations from Elasticsearch or the Python libraries show up before they break esctl

@@ -37,12 +37,10 @@ define run-integration-tests
 		uv run pytest -m integration
 endef
 
-# Without security, then with: TLS and authentication
+# Elasticsearch, then OpenSearch: each without security, then with TLS and authentication. Stops at the first failing run.
 test-integration:
 	$(call run-integration-tests,docker.elastic.co/elasticsearch/elasticsearch:$(ES_VERSION),--env xpack.security.enabled=false,http,)
 	$(call run-integration-tests,docker.elastic.co/elasticsearch/elasticsearch:$(ES_VERSION),--env ELASTIC_PASSWORD=$(TEST_PASSWORD),https,elastic)
-
-test-integration-opensearch:
 	$(call run-integration-tests,opensearchproject/opensearch:$(OPENSEARCH_VERSION),--env DISABLE_SECURITY_PLUGIN=true --env DISABLE_INSTALL_DEMO_CONFIG=true,http,)
 	$(call run-integration-tests,opensearchproject/opensearch:$(OPENSEARCH_VERSION),--env OPENSEARCH_INITIAL_ADMIN_PASSWORD=$(TEST_PASSWORD),https,admin)
 
