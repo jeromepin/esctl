@@ -8,6 +8,7 @@ from typing import Any
 import pydantic
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
+from ruamel.yaml import YAML, CommentedMap
 
 from esctl.exceptions import ConfigurationError
 
@@ -122,6 +123,17 @@ class ConfigFileParser:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open("w") as config_file:
             yaml.safe_dump(dict(document), config_file, default_flow_style=False, sort_keys=False, width=500)
+
+    def set_default_context(self, context_name: str) -> None:
+        """Change `default-context` in the file, keeping the user's comments, key order, quoting and anchors."""
+        round_trip = YAML()
+        round_trip.preserve_quotes = True
+        # Never wrap the user's long lines
+        round_trip.width = 4096
+        # An empty file loads as None
+        document = round_trip.load(self.path) or CommentedMap()
+        document["default-context"] = context_name
+        round_trip.dump(document, self.path)
 
     def _read_document(self) -> dict[str, Any]:
         if not self.path.is_file():
