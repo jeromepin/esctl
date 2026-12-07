@@ -52,6 +52,23 @@ def test_background_pre_commands_are_stopped_and_reaped(run_esctl, fake_es, defa
     assert not is_running(int(pid_file.read_text()))
 
 
+def test_pre_commands_ignoring_sigterm_are_killed(run_esctl, fake_es, default_config, tmp_path, monkeypatch):
+    monkeypatch.setattr("esctl.main.PRE_COMMAND_STOP_TIMEOUT", 0.5)
+    fake_es.on("GET", "/_cluster/health", {"status": "green"})
+    pid_file = tmp_path / "pid"
+    # An ignored signal stays ignored across exec: sleep ignores SIGTERM too
+    pre_command = {
+        "command": f"sh -c 'trap \"\" TERM; echo $$ > {pid_file}; echo ready; exec sleep 30'",
+        "wait_for_exit": False,
+        "wait_for_output": "ready",
+    }
+
+    result = run_esctl("cluster", "health", config=config_with_pre_commands(default_config, pre_command))
+
+    assert result.code == 0, result.err
+    assert not is_running(int(pid_file.read_text()))
+
+
 def test_started_pre_commands_are_stopped_when_a_later_one_cannot_start(run_esctl, default_config, tmp_path):
     pid_file = tmp_path / "pid"
     config = config_with_pre_commands(

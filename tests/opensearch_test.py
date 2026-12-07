@@ -90,3 +90,14 @@ def test_security_commands_explain_disabled_elasticsearch_security(run_esctl, fa
         in result.err
     )
     assert "OpenSearch" not in result.err
+
+
+def test_other_bad_requests_are_not_reported_as_missing_apis(run_esctl, opensearch):
+    error = {"type": "illegal_argument_exception", "reason": "bad username"}
+    opensearch.on("GET", "/_security/user", {"error": error, "status": 400}, status=400)
+
+    result = run_esctl("users", "get")
+
+    assert result.code == 1
+    assert "illegal_argument_exception" in result.err
+    assert "This command needs" not in result.err
