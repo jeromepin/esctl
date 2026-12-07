@@ -87,3 +87,14 @@ def test_allocation_explain_reports_other_errors(run_esctl, fake_es):
 
     assert result.code == 1
     assert "AuthorizationException" in result.err or "403" in result.err
+
+
+def test_cluster_stats_flattens_lists_of_objects(run_esctl, fake_es):
+    fake_es.on(
+        "GET", "/_cluster/stats", {"nodes": {"jvm": {"versions": [{"version": "21.0.2", "count": 3}]}, "plugins": []}}
+    )
+
+    result = run_esctl("cluster", "stats", "-f", "json")
+
+    assert result.code == 0, result.err
+    assert result.json() == {"nodes.jvm.versions[0].count": 3, "nodes.jvm.versions[0].version": "21.0.2"}
