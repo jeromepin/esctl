@@ -145,7 +145,7 @@ class CatShards(EsctlLister):
 class CatThreadpool(EsctlLister):
     """Show cluster-wide thread pool statistics per node.
 
-    Thread pools reference : https://www.elastic.co/guide/en/elasticsearch/reference/6.8/modules-threadpool.html  # noqa
+    Thread pools reference: https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-threadpool.html
     """
 
     _default_headers = "node_name,name,active,queue,rejected,type"
