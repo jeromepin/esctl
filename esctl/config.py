@@ -120,8 +120,9 @@ class ConfigFileParser:
         self.config = Config(clusters={}, contexts={})
 
     def write_config_file(self, document: Mapping[str, Any]) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("w") as config_file:
+        # Users add their cluster credentials to this file: readable by its owner only
+        self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with os.fdopen(os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as config_file:
             yaml.safe_dump(dict(document), config_file, default_flow_style=False, sort_keys=False, width=500)
 
     def set_default_context(self, context_name: str) -> None:
