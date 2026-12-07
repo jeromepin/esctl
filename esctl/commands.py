@@ -26,7 +26,7 @@ from esctl.elasticsearch import Client
 from esctl.exceptions import UnsupportedApiError
 from esctl.formatter import JSONToCliffFormatter, TableKey
 from esctl.settings import ClusterSettings, IndexSettings, Persistency
-from esctl.utils import Color, flatten_dict
+from esctl.utils import flatten_dict
 
 # What cliff's Lister.take_action() returns: column names, then one sequence of values per row
 ListerResult = tuple[tuple[str, ...], Iterable[Sequence[Any]]]
@@ -65,9 +65,6 @@ class EsctlCommon:
 
     def _sort_and_order_dict(self, dct: Mapping[str, Any]) -> dict[str, Any]:
         return {e[0]: e[1] for e in sorted(dct.items())}
-
-    def print_success(self, message: object) -> None:
-        self.print_output(f"{Color.colorize('==>', Color.GREEN)} {message}")
 
     def print_json(self, response: object) -> None:
         """Print an API response, or any JSON value, as indented JSON."""

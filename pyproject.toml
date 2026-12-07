@@ -242,7 +242,6 @@ dev = [
     "pytest-cov>=7",
     "pytest-icdiff>=0.9",
     "pytest>=9.2",
-    "pyupgrade>=3.19.0",
     "ruff>=0.17.6",
     "ty==1.0.0",
 ]
