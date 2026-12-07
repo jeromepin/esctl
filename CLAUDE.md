@@ -31,8 +31,8 @@ uv run pytest tests/cmd/node_test.py -k stats   # One test
 - **Elasticsearch client**: `Client.get()` (`esctl/elasticsearch.py`), or `self.es` in commands. It is configured after the configuration
   is loaded: never use it at import time.
 - **Configuration** (`esctl/config.py`): pydantic models validate the YAML file. `ConfigFileParser.document` is the file as written:
-  show only this one, never resolved credentials. Change the file with ruamel.yaml in round-trip mode (`set_default_context`):
-  PyYAML would drop the user's comments and rename their anchors.
+  show only this one, never resolved credentials. YAML goes through ruamel.yaml: `load_yaml` and `dump_yaml` (YAML 1.1 rules,
+  as users write `yes` for booleans), and round-trip mode to change the file (`set_default_context`), which keeps the user's comments.
 - **Output**: `JSONToCliffFormatter` turns API responses into cliff rows, `TableKey` makes column names readable (`docs.count` to `Docs Count`).
   Colorize values only when `uses_table_formatter()` is true: colors must not reach JSON, CSV or YAML output.
   `EsctlShowOne` commands store the API response in `self.response` for `--jmespath`.

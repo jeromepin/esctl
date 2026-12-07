@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-import yaml
+from ruamel.yaml import YAML
 
 # The routes whose request body schemas to keep
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -128,7 +128,7 @@ def operations(spec: dict[str, Any]) -> list[dict[str, Any]]:
 
 def main(product: str, source: str) -> None:
     raw = read(source)
-    spec = json.loads(raw) if raw.lstrip().startswith(b"{") else yaml.safe_load(raw)
+    spec = json.loads(raw) if raw.lstrip().startswith(b"{") else YAML(typ="safe").load(raw.decode())
     kept = operations(spec)
     compact = {
         "source": source if source.startswith("https://") else Path(source).name,

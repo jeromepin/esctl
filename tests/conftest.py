@@ -16,10 +16,10 @@ from typing import Any, NamedTuple
 from urllib.parse import parse_qs, unquote, urlsplit
 
 import pytest
-import yaml
 from elastic_transport import ApiResponseMeta, HttpHeaders, Urllib3HttpNode
 
 from esctl.commands import EsctlCommon
+from esctl.config import dump_yaml
 from esctl.elasticsearch import Client
 from esctl.main import Esctl
 from esctl.settings import Settings
@@ -163,7 +163,7 @@ def fake_es(monkeypatch, request):
 def write_config(tmp_path: Path):
     def write(config: dict[str, Any] | None = None, name: str = "esctlrc.yml") -> Path:
         path = tmp_path / name
-        path.write_text(yaml.safe_dump(DEFAULT_CONFIG if config is None else config))
+        path.write_text(dump_yaml(DEFAULT_CONFIG if config is None else config))
         return path
 
     return write
