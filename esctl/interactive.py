@@ -33,5 +33,6 @@ class InteractiveApp(CliffInteractiveApp):
             sys.argv = argv
         # cliff leaves the prompt empty in batch/pipe mode
         if self.prompt:
-            context = cast("Esctl", parent_app).context
-            self.prompt = f"({parent_app.NAME} {context.name}) "
+            # No context when the configuration selects none: only local commands work then
+            context = getattr(cast("Esctl", parent_app), "context", None)
+            self.prompt = f"({parent_app.NAME} {context.name}) " if context is not None else f"({parent_app.NAME}) "

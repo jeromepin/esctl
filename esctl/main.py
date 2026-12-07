@@ -17,7 +17,7 @@ from typing_extensions import override
 from esctl import utils
 from esctl.config import Config, ConfigFileParser, User
 from esctl.elasticsearch import Client
-from esctl.exceptions import ExternalCommandError
+from esctl.exceptions import ConfigurationError, ExternalCommandError
 
 # `configure_logging` and `build_option_parser` methods comes from cliff
 # and are modified
@@ -66,6 +66,8 @@ class Esctl(App):
         self.config_file_parser = ConfigFileParser()
         # Loaded by initialize_app(), before any command runs
         self.config = Config(clusters={}, contexts={})
+        # Raised by connect(): local commands, like `config context set` which fixes it, must still run
+        self._context_error: ConfigurationError | None = None
         self._connected = False
         self._pre_command_processes: list[subprocess.Popen[bytes]] = []
         self._pre_command_drains: list[threading.Thread] = []
@@ -114,7 +116,10 @@ class Esctl(App):
         self.config = self.config_file_parser.load_configuration(
             self.options.config_file,
         )
-        self.context = self.config_file_parser.create_context(self.options.context)
+        try:
+            self.context = self.config_file_parser.create_context(self.options.context)
+        except ConfigurationError as err:
+            self._context_error = err
 
     @override
     def interact(self) -> None:
@@ -135,6 +140,8 @@ class Esctl(App):
         """Resolve the credentials and configure the Elasticsearch client, once."""
         if self._connected:
             return
+        if self._context_error is not None:
+            raise self._context_error
 
         http_auth: tuple[str, str] | None = None
 

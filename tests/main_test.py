@@ -186,3 +186,17 @@ def test_command_options_do_not_collide_with_global_options(write_config):
             collisions[entry_point.name] = sorted(clashing)
 
     assert collisions == {}
+
+
+def test_interactive_prompt_without_a_context(write_config, default_config, monkeypatch):
+    from esctl.interactive import InteractiveApp  # noqa: PLC0415 - loads cmd2, slow to import
+
+    default_config["default-context"] = "deleted"
+    app = Esctl()
+    app.run(["--config", str(write_config(default_config)), "config", "show"])
+    monkeypatch.setattr(sys, "stdin", io.StringIO())
+    monkeypatch.setattr(sys.stdin, "isatty", lambda: True)
+
+    shell = InteractiveApp(app, app.command_manager, io.StringIO(), io.StringIO())
+
+    assert shell.prompt == f"({Esctl.NAME}) "
