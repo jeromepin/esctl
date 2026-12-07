@@ -38,7 +38,6 @@ dependencies = [
     "elasticsearch==8.*",
     "jmespath>=1.0.1",
     "pydantic>=2.12",
-    "pyyaml>=6.0",
     "ruamel-yaml>=0.18",
     "typing-extensions>=4.4",
 ]

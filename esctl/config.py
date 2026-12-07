@@ -1,3 +1,4 @@
+import io
 import logging
 import os
 from collections.abc import Mapping
@@ -6,9 +7,8 @@ from pathlib import Path
 from typing import Any
 
 import pydantic
-import yaml
 from pydantic import BaseModel, ConfigDict, Field
-from ruamel.yaml import YAML, CommentedMap
+from ruamel.yaml import YAML, CommentedMap, YAMLError
 
 from esctl.exceptions import ConfigurationError
 
@@ -99,6 +99,32 @@ class Context:
     pre_commands: list[PreCommand]
 
 
+def load_yaml(path: Path) -> dict[str, Any]:
+    """The mapping in a YAML file, with plain Python values: empty for an empty file."""
+    reader = YAML(typ="safe", pure=True)
+    # YAML 1.1: YAML 1.2 reads `yes`, `on` and `off` as strings, and users write them for boolean settings
+    reader.version = (1, 1)
+    document = reader.load(path)
+    if document is None:
+        return {}
+    if not isinstance(document, dict):
+        msg = f"{path} doesn't hold a YAML mapping"
+        raise ConfigurationError(msg)
+    return document
+
+
+def dump_yaml(data: object) -> str:
+    """Block-style YAML, keeping the key order."""
+    # No version on the writer: it would print a `%YAML 1.1` directive
+    writer = YAML(typ="safe", pure=True)
+    writer.default_flow_style = False
+    writer.sort_base_mapping_type_on_output = False
+    writer.width = 500
+    output = io.StringIO()
+    writer.dump(data, output)
+    return output.getvalue()
+
+
 def default_configuration() -> dict[str, Any]:
     return {
         "settings": {},
@@ -123,7 +149,7 @@ class ConfigFileParser:
         # Users add their cluster credentials to this file: readable by its owner only
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         with os.fdopen(os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as config_file:
-            yaml.safe_dump(dict(document), config_file, default_flow_style=False, sort_keys=False, width=500)
+            config_file.write(dump_yaml(dict(document)))
 
     def set_default_context(self, context_name: str) -> None:
         """Change `default-context` in the file, keeping the user's comments, key order, quoting and anchors."""
@@ -143,15 +169,13 @@ class ConfigFileParser:
             self.write_config_file(document)
             return document
 
-        with self.path.open() as config_file:
-            try:
-                document = yaml.safe_load(config_file)
-            except yaml.YAMLError as err:
-                msg = f"Cannot read YAML from {self.path}: {err}"
-                raise ConfigurationError(msg) from err
+        try:
+            document = load_yaml(self.path)
+        except YAMLError as err:
+            msg = f"Cannot read YAML from {self.path}: {err}"
+            raise ConfigurationError(msg) from err
 
-        # An empty file loads as None
-        return document or {}
+        return document
 
     def load_configuration(self, path: str | Path | None = None) -> Config:
         self.path = default_configuration_path() if path is None else Path(path).expanduser()

@@ -12,8 +12,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
+from esctl.config import dump_yaml
 from esctl.main import Esctl
 from tests import command_coverage
 from tests.conftest import Result
@@ -59,7 +59,7 @@ def run_esctl(server_url, secured, tmp_path, capsys):
         # The test servers generate their certificates
         config["settings"]["no_check_certificate"] = True
     config_path = tmp_path / "esctlrc.yml"
-    config_path.write_text(yaml.safe_dump(config))
+    config_path.write_text(dump_yaml(config))
 
     def run(*argv: str, expected_error: str | None = None) -> Result:
         """`expected_error`: the command must fail with this error of the server. For commands the test servers can't run

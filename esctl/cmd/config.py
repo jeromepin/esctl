@@ -2,11 +2,10 @@ import argparse
 import json
 from typing import Any
 
-import yaml
 from typing_extensions import override
 
 from esctl.commands import EsctlCommand, EsctlLister, ListerResult
-from esctl.config import Config
+from esctl.config import Config, dump_yaml
 from esctl.formatter import JSONToCliffFormatter
 from esctl.utils import Color
 
@@ -101,15 +100,7 @@ class ConfigShow(EsctlCommand):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
-        self.print_output(
-            yaml.safe_dump(
-                self.esctl.config_file_parser.document,
-                None,
-                default_flow_style=False,
-                sort_keys=False,
-                width=500,
-            ),
-        )
+        self.print_output(dump_yaml(self.esctl.config_file_parser.document))
 
 
 class ConfigUserList(EsctlLister):

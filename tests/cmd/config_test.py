@@ -1,7 +1,7 @@
 import subprocess
 import sys
 
-import yaml
+from esctl.config import load_yaml
 
 
 def config_with_external_password(default_config):
@@ -23,7 +23,7 @@ def test_config_context_set_does_not_write_resolved_secrets(run_esctl, write_con
     result = run_esctl("config", "context", "set", "other", config=path)
 
     assert result.code == 0, result.err
-    written = yaml.safe_load(path.read_text())
+    written = load_yaml(path)
     assert written["default-context"] == "other"
     assert written["users"] == config["users"]
     assert written["contexts"] == config["contexts"]
@@ -69,7 +69,7 @@ def test_config_context_set_adds_a_missing_default_context(run_esctl, tmp_path):
     result = run_esctl("--context", "local", "config", "context", "set", "local", config=path)
 
     assert result.code == 0, result.err
-    assert yaml.safe_load(path.read_text())["default-context"] == "local"
+    assert load_yaml(path)["default-context"] == "local"
 
 
 def test_config_show_prints_the_file_not_resolved_secrets(run_esctl, default_config):
@@ -156,7 +156,7 @@ def test_an_unknown_default_context_can_be_fixed_with_config_context_set(run_esc
     fixed = run_esctl("config", "context", "set", "local", config=path)
 
     assert fixed.code == 0, fixed.err
-    assert yaml.safe_load(path.read_text())["default-context"] == "local"
+    assert load_yaml(path)["default-context"] == "local"
 
 
 def test_an_unknown_default_context_fails_commands_that_need_the_cluster(run_esctl, fake_es, default_config):

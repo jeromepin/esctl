@@ -1,9 +1,8 @@
 import stat
 
 import pytest
-import yaml
 
-from esctl.config import ConfigFileParser, Settings, default_configuration_path
+from esctl.config import ConfigFileParser, Settings, default_configuration_path, dump_yaml
 from esctl.exceptions import ConfigurationError
 
 
@@ -38,6 +37,23 @@ def test_invalid_yaml_raises_a_configuration_error(tmp_path):
 
     with pytest.raises(ConfigurationError, match="Cannot read YAML"):
         ConfigFileParser().load_configuration(str(path))
+
+
+def test_a_config_file_must_hold_a_mapping(tmp_path):
+    path = tmp_path / "esctlrc"
+    path.write_text("- clusters\n")
+
+    with pytest.raises(ConfigurationError, match="doesn't hold a YAML mapping"):
+        ConfigFileParser().load_configuration(path)
+
+
+def test_yaml_1_1_booleans_are_booleans(tmp_path):
+    path = tmp_path / "esctlrc"
+    path.write_text(BASE + "contexts:\n  a:\n    cluster: c\nsettings:\n  no_check_certificate: yes\n")
+    parser = ConfigFileParser()
+    parser.load_configuration(path)
+
+    assert parser.create_context("a").settings.no_check_certificate is True
 
 
 def test_the_cli_exits_with_1_on_an_invalid_config(run_esctl, tmp_path):
@@ -199,7 +215,7 @@ def test_booleans_are_not_read_from_strings(tmp_path, caplog):
 def test_cluster_settings_override_global_settings(tmp_path, global_settings, cluster_settings, expected):
     path = tmp_path / "esctlrc"
     path.write_text(
-        yaml.safe_dump(
+        dump_yaml(
             {
                 "settings": global_settings,
                 "clusters": {"c": {"servers": ["https://localhost:9200"], "settings": cluster_settings}},
