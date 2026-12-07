@@ -165,7 +165,7 @@ class EsctlCommon:
 
         :Example:
                 node.jvm.versions = [{"version":"12.0.1","vm_name":"OpenJDK 64-Bit Server VM","vm_version":"12.0.1+12",
-                "vm_vendor":"Oracle Corporation","bundled_jdk":true,"using_bundled_jdk":true,"count":1}] # noqa: E501
+                "vm_vendor":"Oracle Corporation","bundled_jdk":true,"using_bundled_jdk":true,"count":1}]
             becomes
                 {
                     "node.jvm.versions[0].version": "12.0.1",
