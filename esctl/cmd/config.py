@@ -70,9 +70,7 @@ class ConfigContextSet(EsctlCommand):
 
     @override
     def take_action(self, parsed_args: argparse.Namespace) -> None:
-        parser = self.esctl.config_file_parser
-        # Change the file as written by the user, not the loaded configuration
-        parser.write_config_file({**parser.document, "default-context": parsed_args.context})
+        self.esctl.config_file_parser.set_default_context(parsed_args.context)
 
     @override
     def get_parser(self, prog_name: str) -> argparse.ArgumentParser:

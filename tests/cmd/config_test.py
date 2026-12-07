@@ -30,6 +30,48 @@ def test_config_context_set_does_not_write_resolved_secrets(run_esctl, write_con
     assert "password: s3cret" not in path.read_text()
 
 
+def test_config_context_set_changes_only_the_default_context(run_esctl, tmp_path):
+    path = tmp_path / "config.yml"
+    path.write_text(
+        "# yaml-language-server: $schema=schema.json\n"
+        "clusters:\n"
+        "  local: &local\n"
+        "    servers: ['https://localhost:9200']  # the tunnel\n"
+        "  copy: *local\n"
+        "contexts:\n"
+        "  local: {cluster: local}\n"
+        "  copy: {cluster: copy}\n"
+        "default-context: local\n"
+    )
+
+    result = run_esctl("config", "context", "set", "copy", config=path)
+
+    assert result.code == 0, result.err
+    assert path.read_text() == (
+        "# yaml-language-server: $schema=schema.json\n"
+        "clusters:\n"
+        "  local: &local\n"
+        "    servers: ['https://localhost:9200']  # the tunnel\n"
+        "  copy: *local\n"
+        "contexts:\n"
+        "  local: {cluster: local}\n"
+        "  copy: {cluster: copy}\n"
+        "default-context: copy\n"
+    )
+
+
+def test_config_context_set_adds_a_missing_default_context(run_esctl, tmp_path):
+    path = tmp_path / "config.yml"
+    path.write_text(
+        "clusters:\n  local:\n    servers: ['https://localhost:9200']\ncontexts:\n  local:\n    cluster: local\n"
+    )
+
+    result = run_esctl("--context", "local", "config", "context", "set", "local", config=path)
+
+    assert result.code == 0, result.err
+    assert yaml.safe_load(path.read_text())["default-context"] == "local"
+
+
 def test_config_show_prints_the_file_not_resolved_secrets(run_esctl, default_config):
     result = run_esctl("config", "show", config=config_with_external_password(default_config))
 
