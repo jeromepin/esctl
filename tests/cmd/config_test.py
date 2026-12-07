@@ -147,3 +147,23 @@ def test_config_user_list_without_users(run_esctl, default_config):
 
     assert result.code == 0, result.err
     assert result.json() == []
+
+
+def test_an_unknown_default_context_can_be_fixed_with_config_context_set(run_esctl, write_config, default_config):
+    default_config["default-context"] = "deleted"
+    path = write_config(default_config)
+
+    fixed = run_esctl("config", "context", "set", "local", config=path)
+
+    assert fixed.code == 0, fixed.err
+    assert yaml.safe_load(path.read_text())["default-context"] == "local"
+
+
+def test_an_unknown_default_context_fails_commands_that_need_the_cluster(run_esctl, fake_es, default_config):
+    default_config["default-context"] = "deleted"
+
+    result = run_esctl("cluster", "health", config=default_config)
+
+    assert result.code == 1
+    assert "Unknown context `deleted`" in result.err
+    assert fake_es.requests == []
