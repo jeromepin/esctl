@@ -1,3 +1,5 @@
+import stat
+
 import pytest
 import yaml
 
@@ -127,6 +129,15 @@ def test_the_default_config_is_created_in_the_xdg_config_directory(home):
     assert parser.path == home / ".config" / "esctl" / "config.yml"
     assert parser.path.is_file()
     assert parser.config.default_context == "localhost"
+
+
+@pytest.mark.usefixtures("home")
+def test_the_default_config_is_readable_by_its_owner_only():
+    parser = ConfigFileParser()
+    parser.load_configuration()
+
+    assert stat.S_IMODE(parser.path.stat().st_mode) == 0o600
+    assert stat.S_IMODE(parser.path.parent.stat().st_mode) == 0o700
 
 
 @pytest.mark.usefixtures("home")
